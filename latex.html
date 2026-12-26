@@ -1,0 +1,1071 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaTeX Projects | Vahid Pasha Zanussi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+		header {
+		    padding: 22px 8%;
+		    border-bottom: 1px solid #222;
+		    display: flex;
+		    justify-content: space-between;
+		    align-items: center;
+			}
+			
+			.logo {
+			    color: #ffffff;
+			    text-decoration: none;
+			    font-size: 22px;
+			    font-weight: bold;
+			    letter-spacing: 2px;
+			}
+			
+			.back-link {
+			    color: #aaa;
+			    text-decoration: none;
+			    font-size: 14px;
+			    transition: color 0.3s;
+			}
+			
+			.back-link:hover {
+			    color: #ffffff;
+			}
+
+        .hero {
+            padding: 80px 0 45px;
+        }
+
+        .section-label {
+            color: #888;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .intro-text {
+            color: #aaa;
+            max-width: 850px;
+            font-size: 1.05rem;
+        }
+
+        .projects-section {
+            padding: 35px 0 80px;
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .project-image {
+            width: 100%;
+            display: block;
+            background: #1b1b1b;
+            object-fit: contain;
+            max-height: 420px;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .project-content p {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        .project-content ul {
+            color: #999;
+            padding-left: 20px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .project-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #777;
+            padding-bottom: 4px;
+        }
+
+        .project-link:hover {
+            color: #bbbbbb;
+        }
+
+        .note-card {
+            margin-top: 35px;
+            padding: 25px;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+        }
+
+        .note-card p {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .note-card strong {
+            color: #ddd;
+        }
+
+        .tools {
+            margin-top: 30px;
+            color: #999;
+        }
+
+        .tools strong {
+            color: #ddd;
+        }
+
+        /* Source Code Section */
+
+        .source-code-section {
+            margin-top: 45px;
+        }
+
+        .source-code-description {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 22px;
+            max-width: 850px;
+        }
+
+        .source-code-card {
+            background: #111c2e;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .source-code-header {
+            background: #1e293b;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .source-code-title {
+            color: #e2e8f0;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .source-code-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .source-code-actions button {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+
+        .source-code-actions button:hover {
+            background: #1d4ed8;
+        }
+
+        .source-code-body {
+            height: 190px;
+            max-height: 190px;
+            overflow: auto;
+            position: relative;
+            transition: height 0.3s ease, max-height 0.3s ease;
+            scrollbar-width: thin;
+            scrollbar-color: #475569 #111c2e;
+        }
+
+        .source-code-body.expanded {
+            height: 600px;
+            max-height: 600px;
+            overflow: auto;
+        }
+
+        .source-code-body pre {
+            padding: 18px;
+            color: #cbd5e1;
+            background: #111c2e;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre;
+            width: max-content;
+            min-width: 100%;
+            margin: 0;
+        }
+
+        .source-code-body code {
+            font-family: inherit;
+            white-space: pre;
+        }
+
+        .source-code-placeholder {
+            color: #94a3b8;
+        }
+
+        footer {
+            border-top: 1px solid #222;
+            padding: 25px 0;
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+				header {
+				    padding: 18px 5%;
+				}
+				
+				.logo {
+				    font-size: 18px;
+				}
+				
+				.back-link {
+				    font-size: 12px;
+				}
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .source-code-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">VAHID</a>
+    <a href="index.html" class="back-link">← Back to Home</a>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="container">
+            <div class="section-label">Document Design & Typesetting</div>
+            <h1>LaTeX Projects</h1>
+
+            <p class="intro-text">
+                A collection of LaTeX-based projects demonstrating
+                document design, scientific typesetting, and
+                customization of professional document templates.
+            </p>
+        </div>
+    </section>
+
+    <section class="projects-section">
+        <div class="container">
+
+            <h2>Projects & Results</h2>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+
+                    <img
+                        src="projects/latex/results/CV.png"
+                        alt="Curriculum Vitae LaTeX preview"
+                        class="project-image"
+                    >
+
+                    <div class="project-content">
+                        <h3>Curriculum Vitae (CV)</h3>
+
+                        <p>
+                            A personal CV designed and typeset using
+                            LaTeX, with source files provided for
+                            compilation and customization.
+                        </p>
+
+						<ul>
+						    <li><code>CV-Template.tex</code> – Complete standalone LaTeX source file</li>
+						</ul>
+
+                        <a
+                            href="projects/latex/results/CV.png"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-link"
+                        >
+                            View Preview →
+                        </a>
+                    </div>
+
+                </div>
+
+                <div class="project-card">
+
+                    <img
+                        src="projects/latex/results/Elsevier_Article.png"
+                        alt="Elsevier scientific article template preview"
+                        class="project-image"
+                    >
+
+                    <div class="project-content">
+                        <h3>Elsevier Scientific Article Template</h3>
+
+                        <p>
+                            A customized LaTeX template designed for
+                            formatting scientific articles according
+                            to Elsevier's publication style.
+                        </p>
+
+                        <p>
+                            The preview uses placeholder content in
+                            place of the original article title,
+                            abstract, and introduction.
+                        </p>
+
+                        <a
+                            href="projects/latex/results/Elsevier_Article.png"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-link"
+                        >
+                            View Preview →
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CV Template Source Code -->
+
+            <div class="source-code-section">
+
+                <h2>CV Template Source Code</h2>
+
+                <p class="source-code-description">
+					The LaTeX source file used to create the CV is
+					provided below. Expand the code section to view
+					the complete file or use the Copy button to copy
+					its contents.
+                </p>
+
+                <!-- CV-Template.tex -->
+
+                <div class="source-code-card">
+
+                    <div class="source-code-header">
+
+                        <span class="source-code-title">
+                            CV-Template.tex
+                        </span>
+
+                        <div class="source-code-actions">
+
+                            <button
+                                type="button"
+                                onclick="copySourceCode('cv-template-source', this)"
+                            >
+                                Copy
+                            </button>
+
+                            <button
+                                type="button"
+                                onclick="toggleSourceCode('cv-template-source', this)"
+                            >
+                                Expand
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="source-code-body" id="cv-template-source">
+                        <pre><code class="source-code-placeholder">
+                        
+\documentclass{article}
+
+\makeatletter
+
+\newif\if@line
+\newif\if@margin
+\@linetrue
+\@marginfalse
+
+\nofiles
+
+% Name and address layout
+\def\@printcentername{\begingroup
+  \leavevmode\hbox to \textwidth{\hfil\@tablebox{\namefont\@name}\hfil}\par
+  \@ifundefined{@addressone}{%
+  }{%
+    \@ifundefined{@addresstwo}{
+      \leavevmode\hbox to \textwidth{\hfil\@tablebox{\@addressone}\hfil}\par
+    }{
+      \leavevmode\hbox to \textwidth{\@tablebox{\@addressone}\hfil
+                                     \@tablebox{\@addresstwo}}\par
+    }%
+  }%
+\endgroup}
+
+\def\namefont{\large\bf}
+\def\@linename{\begingroup
+  \def\\{, }
+  {\namefont\@name}
+  \vskip 2pt
+  \fullline
+  \vskip 2pt
+  \@ifundefined{@addressone}{%
+  }{%
+    \leavevmode\hbox to \textwidth
+      {\hfill\vbox{\hbox{\@addressone}
+                   \hbox{\@addresstwo}
+                  }%
+      }\par
+  }
+\endgroup}
+
+\let\print@name\relax
+\def\ds@centered{\ifx\print@name\relax\let\print@name\@printcentername\fi}
+\def\ds@line{\ifx\print@name\relax\let\print@name\@linename\fi}
+
+% Section dimensions and spacing
+\def\sectionfont{\bf}
+\newdimen\sectionwidth
+\newskip\sectionskip
+\newdimen\resumewidth
+
+\resumewidth=6.5in
+\sectionskip=3.5ex plus 1ex minus -.2ex
+
+\def\newsectionwidth#1{%
+                     \sectionwidth=#1
+                     \textwidth=\resumewidth
+                     \advance\textwidth-\sectionwidth
+                     \hsize=\textwidth
+                     \hoffset=\sectionwidth
+}
+
+% Section titles in the left margin
+\def\boxed@sectiontitle#1{%
+  \ifx\\\@tabcr
+    \@stopfield
+   \else
+     \@@par
+  \fi
+  \begingroup
+  \everypar={}%
+  \def\par{\@@par}%
+  \let\\=\@normalcr
+  \addpenalty{\@secpenalty}
+  \addvspace{\sectionskip}
+  \hbox to 0pt{%
+    \hss
+    \vtop to 0pt{%
+      \leftskip=0pt
+      \hsize=\sectionwidth
+      \textwidth=\sectionwidth
+      \raggedright
+      \sectionfont
+      #1\vss
+    }%
+  }%
+  \addpenalty{-\@secpenalty}
+  \vskip-\baselineskip
+  \endgroup
+  \ifx\\\@tabcr
+    \@startline
+    \ignorespaces
+  \else
+    \vskip-\parskip
+  \fi
+}
+
+% Section titles above the section text
+\def\unboxed@sectiontitle#1{%
+  \ifx\\\@tabcr
+    \@stopfield
+   \else
+     \@@par
+  \fi
+  \begingroup
+  \everypar={}%
+  \def\par{\@@par}%
+  \def\\{ }
+  \addpenalty{\@secpenalty}
+  \addvspace{\sectionskip}
+  \hbox to 0pt{\hss\hbox to \sectionwidth{\sectionfont#1\hss}}
+  \addpenalty{-\@secpenalty}
+  \endgroup
+  \ifx\\\@tabcr
+    \@startline
+  \else
+    \vskip-\parskip
+  \fi
+  \ignorespaces
+}
+
+\let\@@section\relax
+\def\ds@overlapped{\ifx\@@section\relax\newsectionwidth{0.5in}\let
+  \@@section\unboxed@sectiontitle\fi}
+\def\ds@margin{\ifx\@@section\relax\newsectionwidth{1.3in}\let
+  \@@section\boxed@sectiontitle\fi}
+
+\if@line\ds@line\else\ds@centered\fi
+\if@margin\ds@margin\else\ds@overlapped\fi
+
+% Full-width horizontal rule
+\def\fullline{%
+  \nointerlineskip
+  \moveleft\hoffset\vbox{\hrule width\textwidth}
+  \nointerlineskip
+}
+
+% Multiline table box
+\def\@tablebox#1{\begin{tabular}[t]{@{}l@{\extracolsep{\fill}}}#1\end{tabular}}
+
+% Name
+\def\name#1{\def\@name{#1}}
+\def\@name{}
+
+% Address
+\let\@addressone\relax
+\let\@addresstwo\relax
+\def\address#1{
+  \@ifundefined{@addressone}{\def\@addressone{#1}}{\def\@addresstwo{#1}}}
+
+% Opening
+\def\opening{\def\@opening{}
+  \begingroup
+  \leftskip=-\hoffset
+  \advance\textwidth\hoffset
+  \hsize=\textwidth
+  \let\par=\@@par
+  \parindent=0pt
+  \parskip=0pt
+  \print@name
+  \endgroup
+}
+
+% Resume environment
+\newenvironment{resume}{\begingroup
+                       \@ifundefined{@opening}{\opening}{}
+}{\endgroup}
+
+% Page and paragraph dimensions
+\@secpenalty = -500
+\topmargin 0pt
+\headheight 0pt
+\headsep 0pt
+\textheight 9in
+\parindent 0pt
+\topmargin 0in
+\oddsidemargin 0pt
+\evensidemargin 0pt
+\marginparwidth 0pt
+\parindent 0pt
+\parskip \baselineskip
+\setcounter{secnumdepth}{0}
+
+\def\@listI{\leftmargin\leftmargini
+\topsep 0pt
+\parskip 0pt
+\partopsep 2pt plus 2pt
+\parsep 2pt plus 2pt
+\itemsep \parsep}
+
+\pagestyle{empty}
+\let\section\@@section
+
+\makeatother
+
+
+\usepackage{comment}
+\usepackage{pifont}
+\usepackage[latin1]{inputenc}
+\usepackage{textcomp}
+\usepackage[inline]{enumitem}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\hyphenation{}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhf{}
+\renewcommand{\labelitemii}{$\circ$}
+
+\def\changemargin#1#2{\list{}{\rightmargin#2\leftmargin#1}\item[]}
+\let\endchangemargin=\endlist
+
+\newenvironment{list1}{
+  \begin{list}{\ding{113}}{%
+      \setlength{\itemsep}{0in}
+      \setlength{\parsep}{0in} \setlength{\parskip}{0in}
+      \setlength{\topsep}{0in} \setlength{\partopsep}{0in}
+      \setlength{\leftmargin}{0.17in}}}{\end{list}}
+\newenvironment{list2}{
+  \begin{list}{$\bullet$}{%
+      \setlength{\itemsep}{0in}
+      \setlength{\parsep}{0in} \setlength{\parskip}{0in}
+      \setlength{\topsep}{0in} \setlength{\partopsep}{0in}
+      \setlength{\leftmargin}{0.2in}}}{\end{list}}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% Name %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\name{\huge V P Z\vspace*{.1in}}
+\title{CV}
+\rfoot{{\footnotesize Curriculum Vitae, V P Z, \thepage}}
+
+%%%%%%%%%%%%%%% CV %%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{resume}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 1 Contact Information %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{\sc Contact Information}
+
+\vspace{.05in}
+\begin{tabular}{@{}p{2.75in}p{2in}}
+
+\vspace{0.1cm}
+
+Street, \newline
+City, \newline
+Province, \newline
+Country
+
+&
+
+Email:\newline \href{mailto:XXXXXXXX@gmail.com}{XXXXXXXX@gmail.com}
+\newline
+Mobile : +98 (999) 999 99 99 \newline
+Birth Date: Month Day, Year \newline
+\href{https://scholar.google.com/X}{Google Scholar},
+\href{https://www.researchgate.net/profile/X}{ResearchGate},
+\href{https://linkedin.com/in/X}{LinkedIn},
+\href{https://MyEngineeringWorld.com/in/X}{Personal Website}
+
+\end{tabular}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 2 Education %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+
+\begin{changemargin}{-2.2cm}{0.1cm}
+\section{\sc Education}
+\vspace{.08in}
+
+\begin{itemize}
+
+\item {\bf University}, City, Country
+\begin{list1}
+\item[] \textbf{M.Sc.}, Field, Program, 2024-2026
+\begin{itemize}
+\item Thesis Title: XXXXXXXXX.
+\item Advisor: XXXXX XXXXXX (Prof.)
+\item GPA: XX/XX
+\end{itemize}
+\end{list1}
+
+\vspace{+10pt}
+\item {\bf University}, City, Country
+\begin{list2}
+\item[] \textbf{B.Sc.}, Field, Program, 2020-2024
+\begin{itemize}
+\item Project Title: XXXXXXXXX.
+\item Advisor: XXXXX XXXXXX (Associate Prof.)
+\item GPA: XX/XX
+\end{itemize}
+\end{list2}
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 3 Research Interests %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Research Interests}
+
+\begin{multicols}{2}
+\begin{itemize}
+\vspace{-40pt}
+\item Research Interest 1
+\item Research Interest 2
+\item Research Interest 3
+\item Research Interest 4
+\end{itemize}
+\end{multicols}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 4 Publication %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Publications}
+
+\begin{itemize}
+\item {\bf Published} (Month., Year) \\\textit{Research 1} \href{https://doi.org/10.1016/j.tws.2022.110236}{\\https://doi.org/XXXXX/XXXXXX}
+\vspace{5pt}
+\item {\bf Under Review} (Month, Year) \\\textit{Research 2}
+\vspace{5pt}
+\item {\bf In Progress} \\\textit{Research 3}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 5 Academic Achievements %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Academic Achievements}
+
+\begin{itemize}
+\item {\bf 2026} \\Achivement 1.
+\item {\bf 2025} \\Achivement 2.
+\item {\bf 2024-2025} \\Achivement 3.
+\item {\bf 2023-2024} \\Achivement 4.
+\item {\bf 2023} \\Achivement 5.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 6 Selected Projects and Research %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Selected Projects and Research}
+
+\begin{itemize}
+\item {\bf Course 1,} University, 1st semester, 2025-2026, Lecturer: {\bf Lecturer 1}
+\begin{itemize}
+\setlength\itemsep{0em}
+\item project 1.
+\item project 2.
+\item project 3.
+\end{itemize}
+
+\item {\bf Course 2,} University, 2nd semester, 2024-2025, Lecturer: {\bf Lecturer 2}
+\begin{itemize}
+\setlength\itemsep{0em}
+\item project 1.
+\item project 2.
+\item project 3.
+\end{itemize}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 7 Activities And Experiences %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Activities And Experiences}
+
+\begin{itemize}
+\item {\bf{Research Center Name}} (Academic), City, Country\\
+\begin{tabular}{@{}p{4in}p{2in}}
+Position & \hspace{1.1in} 2021-present\\
+\end{tabular}\\
+
+\item {\bf{Company Name}}, City, Country\\
+\begin{tabular}{@{}p{4in}p{2in}}
+Position & \hspace{1.1in} 2021-2023\\
+\end{tabular}\\
+
+\item {\bf{Activity Title}}, City, Country\\
+\begin{tabular}{@{}p{4in}p{2in}}
+Position & \hspace{1.1in} 2017-2018\\
+\end{tabular}\\
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 8 International Tests %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\vspace{2pt}
+\section{\sc International Tests}
+
+\begin{itemize}
+\item {\bf Test Title 1:}
+\begin{tabular}{@{}p{4in}p{2in}}
+{\bf XX/XX} & Month. Day, Year\\
+\end{tabular}
+\setlength\itemsep{0em}
+\setlength\itemsep{0em}
+\vspace{-18pt}
+
+\begin{multicols}{2}
+\begin{itemize}
+  \item Skill 1: xx
+  \item Skill 2: xx
+  \item Skill 3: xx
+  \item Skill 4: xx
+\end{itemize}
+\end{multicols}
+
+\item {\bf Test Title 2:}
+\begin{tabular}{@{}p{4in}p{2in}}
+{\bf XX/XX} & \hspace{-0.15in} Month. Day, Year\\
+\end{tabular}
+\setlength\itemsep{0em}
+\vspace{-18pt}
+\begin{multicols}{2}
+\begin{itemize}
+  \item Skill 1: xx
+  \item Skill 2: xx
+  \item Skill 3: xx
+\end{itemize}
+\end{multicols}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 9 Computer Skills %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Computer Skills}
+
+\begin{itemize}
+  \item {\bf{Programming Languages}}
+  \vspace{-10pt}
+      \begin{multicols}{2}
+      \begin{itemize}
+      \item Skill 1
+      \item Skill 2
+      \item Skill 3
+      \end{itemize}
+      \end{multicols}
+
+  \item {\bf{Engineering Softwares}}
+  \vspace{-10pt}
+      \begin{multicols}{2}
+      \begin{itemize}
+      \item Skill 1
+      \item Skill 2
+      \item Skill 3
+      \end{itemize}
+      \end{multicols}
+
+  \item {\bf{Tools}}
+  \vspace{-10pt}
+      \begin{multicols}{2}
+      \begin{itemize}
+      \item Skill 1
+      \item Skill 2
+      \item Skill 3
+      \end{itemize}
+      \end{multicols}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 10 Interships %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Internships}
+
+\begin{itemize}
+\item {\bf{Company Name 1}}, City, Country\\
+\begin{tabular}{@{}p{4in}p{2in}}
+Activity. & \hspace{1.1in} Season Year\\
+\end{tabular}
+\setlength\itemsep{0em}
+\vspace{0.1in}
+
+\item {\bf{Company Name 2}}, City, Country\\
+\begin{tabular}{@{}p{4in}p{2in}}
+Activity. & \hspace{1.1in} Season Year\\
+\end{tabular}
+\setlength\itemsep{0em}
+\vspace{0.1in}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 11 Hobbies %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Hobbies}
+
+\begin{itemize}
+\setlength\itemsep{0em}
+\item Hobby 1
+\item Hobby 2
+\item Hobby 3
+\item Hobby 4
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 12 References %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc References}
+
+\begin{itemize}
+\item {\bf Name Ref 1}, (\href{mailto:xxxx@xx.xx}{xxxx@xx.xx})\\
+Title\\
+Field, Department, University, City, Country.
+\vspace{10pt}
+
+\item {\bf Name Ref 2}, (\href{mailto:xxxx@xx.xx}{xxxx@xx.xx})\\
+Title\\
+Field, Department, University, City, Country.
+\vspace{10pt}
+
+\item {\bf Name Ref 3}, (\href{mailto:xxxx@xx.xx}{xxxx@xx.xx})\\
+Title\\
+Field, Department, University, City, Country.
+\vspace{10pt}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{changemargin}
+
+\end{resume}
+
+\end{document}
+    
+                        </code></pre>
+                    </div>
+
+                </div>
+
+              
+
+                </div>
+
+            </div>
+
+            <div class="note-card">
+                <p>
+                    <strong>Source Availability:</strong>
+					The complete standalone CV source file is provided
+					and can be compiled and customized independently.
+					The Elsevier article template is presented through
+					a preview image only; its source code is not included
+					because it contains personal research content and
+					article-specific customization.
+                </p>
+            </div>
+
+            <div class="tools">
+                <strong>Tools:</strong> LaTeX · TeXstudio
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    LaTeX Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. | <a href="index.html"
+      style="color: #aaa; text-decoration: none;"
+      onmouseover="this.style.color='#ffffff'"
+      onmouseout="this.style.color='#aaa'">← Back to Home</a>
+</footer>
+
+<script>
+    function toggleSourceCode(id, button) {
+        const codeBody = document.getElementById(id);
+        const isExpanded = codeBody.classList.toggle("expanded");
+
+        button.textContent = isExpanded ? "Collapse" : "Expand";
+    }
+
+    async function copySourceCode(id, button) {
+        const codeBody = document.getElementById(id);
+        const codeElement = codeBody.querySelector("code");
+        const code = codeElement.textContent;
+
+        try {
+            await navigator.clipboard.writeText(code);
+
+            const originalText = button.textContent;
+            button.textContent = "Copied!";
+
+            setTimeout(() => {
+                button.textContent = originalText;
+            }, 1500);
+
+        } catch (error) {
+            const range = document.createRange();
+            range.selectNodeContents(codeElement);
+
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+
+            button.textContent = "Select & Copy";
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming Projects | Vahid Pasha Zanussi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            padding: 22px 8%;
+            border-bottom: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero {
+            padding: 80px 0 45px;
+        }
+
+        .section-label {
+            color: #888;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .intro-text {
+            color: #aaa;
+            max-width: 850px;
+            font-size: 1.05rem;
+        }
+
+        .content-section {
+            padding: 35px 0 30px;
+        }
+
+        h2 {
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: #ddd;
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+        }
+
+        .section-description {
+            color: #999;
+            margin-bottom: 25px;
+            max-width: 850px;
+        }
+
+        .content-card {
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 22px;
+        }
+
+        .content-card p,
+        .content-card li {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        .function-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .function-card {
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .function-card h3 {
+            color: #fff;
+            font-size: 1.05rem;
+        }
+
+        .function-card code {
+            color: #d6d6d6;
+        }
+
+        .function-card p {
+            color: #999;
+            font-size: 0.93rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            background: #141414;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 15px 18px;
+            text-align: left;
+            border-bottom: 1px solid #292929;
+            font-size: 0.92rem;
+        }
+
+        th {
+            color: #fff;
+            background: #1b1b1b;
+        }
+
+        td {
+            color: #aaa;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td code {
+            color: #ddd;
+        }
+
+        .support-list {
+            padding-left: 22px;
+        }
+
+        .support-list li {
+            margin-bottom: 12px;
+        }
+
+        .requirements {
+            padding-left: 22px;
+        }
+
+        .requirements li {
+            margin-bottom: 8px;
+        }
+
+        .code-block {
+            background: #101010;
+            border: 1px solid #292929;
+            border-radius: 8px;
+            padding: 18px;
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        .code-block code {
+            color: #d0d0d0;
+            font-family: Consolas, monospace;
+            font-size: 0.9rem;
+        }
+
+        .steps {
+            padding-left: 22px;
+            margin-top: 15px;
+        }
+
+        .steps li {
+            margin-bottom: 10px;
+        }
+
+        /* Source Code Cards */
+
+        .source-code-card {
+            background: #111c2e;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .source-code-header {
+            background: #1e293b;
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .source-code-title {
+            color: #e2e8f0;
+            font-family: Consolas, monospace;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .source-code-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .source-code-actions button {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 7px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+
+        .source-code-actions button:hover {
+            background: #1d4ed8;
+        }
+
+       .source-code-body {
+            height: 190px;
+            max-height: 190px;
+            overflow: auto;
+            position: relative;
+            transition: height 0.3s ease, max-height 0.3s ease;
+            scrollbar-width: thin;
+            scrollbar-color: #475569 #111c2e;
+        }
+
+        .source-code-body.expanded {
+            height: 600px;
+            max-height: 600px;
+            overflow: auto;
+        }
+        
+        .source-code-body pre {
+            padding: 18px;
+            color: #cbd5e1;
+            background: #111c2e;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre;
+            width: max-content;
+            min-width: 100%;
+            margin: 0;
+        }
+        
+        .source-code-body code {
+            font-family: inherit;
+            white-space: pre;
+        }
+
+        .source-code-placeholder {
+            color: #94a3b8;
+        }
+
+        .back-link {
+                color: #aaa;
+                text-decoration: none;
+                font-size: 14px;
+                transition: color 0.3s;
+            }
+            
+            .back-link:hover {
+                color: #ffffff;
+            }
+
+        footer {
+            border-top: 1px solid #222;
+            padding: 25px 0;
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .back-link {
+                font-size: 12px;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            .content-card {
+                padding: 22px;
+            }
+
+            .source-code-header {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">VAHID</a>
+    <a href="index.html" class="back-link">← Back to Home</a>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="container">
+            <div class="section-label">Programming Projects</div>
+            <h1>C Programming Functions</h1>
+
+            <p class="intro-text">
+                A collection of C functions developed for common
+                programming tasks, numerical computations, and data
+                management. The collection includes array operations,
+                number conversion, matrix calculations, and structured
+                data handling.
+            </p>
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+
+            <h2>Overview</h2>
+
+            <div class="content-card">
+                <p>
+                    The functions are organized in a single source file
+                    with a corresponding header file, along with
+                    supporting functions for dynamic memory allocation
+                    and matrix operations.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+
+            <h2>Implemented Functions</h2>
+
+            <p class="section-description">
+                The collection includes seven main functions covering
+                array manipulation, numerical algorithms, matrix
+                operations, and structured data management.
+            </p>
+
+            <div class="function-list">
+
+                <div class="function-card">
+                    <h3>1. Linear Search</h3>
+                    <p>
+                        <code>LinearSearch</code><br>
+                        Searches an array for a specified value and
+                        returns the indices of all matching elements.
+                    </p>
+                </div>
+
+                <div class="function-card">
+                    <h3>2. Selection Sort</h3>
+                    <p>
+                        <code>SelectionSort</code><br>
+                        Sorts array elements in ascending order using
+                        the Selection Sort algorithm.
+                    </p>
+                </div>
+
+                <div class="function-card">
+                    <h3>3. Decimal to Hexadecimal</h3>
+                    <p>
+                        <code>DecHexa</code><br>
+                        Converts an unsigned decimal integer to its
+                        hexadecimal representation using recursion.
+                    </p>
+                </div>
+
+                <div class="function-card">
+                    <h3>4. Matrix Multiplication</h3>
+                    <p>
+                        <code>MultiplyArr</code><br>
+                        Multiplies two matrices with compatible
+                        dimensions and returns the resulting matrix.
+                    </p>
+                </div>
+
+                <div class="function-card">
+                    <h3>5. Course Information Management</h3>
+                    <p>
+                        <code>CoursesInfo</code><br>
+                        Collects course details and student statistics,
+                        then saves the information to a text file.
+                    </p>
+                </div>
+
+                <div class="function-card">
+                    <h3>6. Matrix Determinant</h3>
+                    <p>
+                        <code>DetMat</code><br>
+                        Calculates the determinant of a square matrix
+                        using recursive expansion.
+                    </p>
+                </div>
+
+                <div class="function-card">
+                    <h3>7. Matrix Inversion</h3>
+                    <p>
+                        <code>InvMat</code><br>
+                        Calculates the inverse of a square matrix using
+                        its determinant, cofactor matrix, and transpose.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+
+            <h2>Function Inputs and Outputs</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Function</th>
+                            <th>Inputs</th>
+                            <th>Outputs</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td><code>LinearSearch</code></td>
+                            <td>Array, array size, target value</td>
+                            <td>Number of matches and their indices</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>SelectionSort</code></td>
+                            <td>Array and array size</td>
+                            <td>Sorted array</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>DecHexa</code></td>
+                            <td>Unsigned decimal integer</td>
+                            <td>Hexadecimal representation printed to the console</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>MultiplyArr</code></td>
+                            <td>Two matrices and their dimensions</td>
+                            <td>Resulting matrix</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>CoursesInfo</code></td>
+                            <td>User-provided course information</td>
+                            <td>Text file containing course records</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>DetMat</code></td>
+                            <td>Square matrix and its size</td>
+                            <td>Matrix determinant</td>
+                        </tr>
+
+                        <tr>
+                            <td><code>InvMat</code></td>
+                            <td>Square matrix and its size</td>
+                            <td>Inverse matrix, or <code>NULL</code> if not invertible</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+
+            <h2>Supporting Functions</h2>
+
+            <div class="content-card">
+                <p class="section-description">
+                    Additional functions are provided for memory
+                    management and matrix operations. These are used
+                    internally by the main functions.
+                </p>
+
+                <h3>Memory Management</h3>
+                <ul class="support-list">
+                    <li><code>Int1DPtr</code></li>
+                    <li><code>Fl2DPtr</code> and <code>FreeFl2DPtr</code></li>
+                    <li><code>Dbl2DPtr</code> and <code>FreeDbl2DPtr</code></li>
+                </ul>
+
+                <h3 style="margin-top: 25px;">Matrix Operations</h3>
+                <ul class="support-list">
+                    <li><code>TransMat</code></li>
+                    <li><code>CoFactor</code></li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+
+            <h2>Requirements</h2>
+
+            <div class="content-card">
+                <ul class="requirements">
+                    <li>C compiler supporting the C99 standard or later.</li>
+                    <li>Standard C libraries: <code>stdio.h</code>, <code>stdlib.h</code>, and <code>string.h</code>.</li>
+                    <li>Math library: <code>math.h</code>.</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="content-section">
+        <div class="container">
+
+            <h2>Running the Code</h2>
+
+            <div class="content-card">
+                <p>
+                    The functions are provided as a reusable collection
+                    and do not contain a standalone <code>main()</code>
+                    function.
+                </p>
+
+                <ol class="steps">
+                    <li>Include <code>C_Functions.h</code> in your main source file.</li>
+                    <li>Compile your main file together with <code>C_Functions.c</code>.</li>
+                    <li>Link the math library when compiling.</li>
+                </ol>
+
+                <div class="code-block">
+                    <code>gcc -std=c99 main.c C_Functions.c -lm -o program</code>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Source Code Section -->
+
+    <section class="content-section">
+        <div class="container">
+
+            <h2>Source Code</h2>
+
+            <p class="section-description">
+                The complete implementation and header files are
+                provided below. Expand each section to view the
+                source code or use the Copy button to copy its contents.
+            </p>
+
+            <!-- C_Functions.c -->
+
+            <div class="source-code-card">
+
+                <div class="source-code-header">
+                    <span class="source-code-title">
+                        C_Functions.c
+                    </span>
+
+                    <div class="source-code-actions">
+                        <button type="button"
+                            onclick="copySourceCode('c-functions-source', this)">
+                            Copy
+                        </button>
+
+                        <button type="button"
+                            onclick="toggleSourceCode('c-functions-source', this)">
+                            Expand
+                        </button>
+                    </div>
+                </div>
+
+                <div class="source-code-body" id="c-functions-source">
+                    <pre><code class="source-code-placeholder">
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+#include &lt;string.h&gt;
+#include &lt;math.h&gt;
+
+#include "C_Functions.h"
+
+/* -------------------------------------------------------------------------
+   Memory allocation and deallocation helper functions
+   ------------------------------------------------------------------------- */
+
+int* Int1DPtr(int Size) {
+    int* PtrInt1D = (int*) malloc(Size * sizeof(int));
+    if (PtrInt1D == NULL) {
+        fprintf(stderr, "Memory allocation failed!");
+        exit(-1);
+    }
+    return PtrInt1D;
+}
+
+float** Fl2DPtr(int Rows, int Cols) {
+    float** FlPtr2D = (float**) malloc(Rows * sizeof(float*));
+    if (FlPtr2D == NULL) {
+        fprintf(stderr, "Memory allocation failed!");
+        exit(-1);
+    }
+    for (int i = 0; i < Rows; i++) {
+        FlPtr2D[i] = (float*) malloc(Cols * sizeof(float));
+        if (FlPtr2D[i] == NULL) {
+            fprintf(stderr, "Memory allocation for FlPtr2D [%d] failed!", i);
+            exit(-1);
+        }
+    }
+    return FlPtr2D;
+}
+
+void FreeFl2DPtr(float** Matrix, int Rows) {
+    for (int i = 0; i < Rows; i++)
+        free(Matrix[i]);
+    free(Matrix);
+    return;
+}
+
+double** Dbl2DPtr(int Rows, int Cols) {
+    double** DblPtr2D = (double**) malloc(Rows * sizeof(double*));
+    if (DblPtr2D == NULL) {
+        fprintf(stderr, "Memory allocation failed!");
+        exit(-1);
+    }
+    for (int i = 0; i < Rows; i++) {
+        DblPtr2D[i] = (double*) malloc(Cols * sizeof(double));
+        if (DblPtr2D[i] == NULL) {
+            fprintf(stderr, "Memory allocation for DblPtr2D [%d] failed!", i);
+            exit(-1);
+        }
+    }
+    return DblPtr2D;
+}
+
+void FreeDbl2DPtr(double** Matrix, int Rows) {
+    for (int i = 0; i < Rows; i++)
+        free(Matrix[i]);
+    free(Matrix);
+    return;
+}
+
+/* -------------------------------------------------------------------------
+   1. Linear Search in an Array
+   ------------------------------------------------------------------------- */
+
+int* LinearSearch(float Vec[], int Size, float Value) {
+    int* Index = Int1DPtr(Size);
+    int NO = 1;
+    for (int i = 0; i < Size; ++i)
+        if (Value == Vec[i]) {
+            printf("\n Vec [%d] = %.2f. ", i, Value);
+            Index[NO] = i;
+            NO++;
+        }
+    Index[0] = NO - 1;
+    return Index;
+}
+
+/* -------------------------------------------------------------------------
+   2. Sorting Array Elements Using Selection Sort
+   ------------------------------------------------------------------------- */
+
+void SelectionSort(float Vec[], int Size) {
+    int i, j, max;
+    float Temp;
+    for (i = 1; i < Size; ++i) {
+        max = 0;
+        for (j = 1; j < Size - i + 1; ++j)
+            if (Vec[j] > Vec[max])
+                max = j;
+        if (max != Size - i) {
+            Temp = Vec[max];
+            Vec[max] = Vec[Size - i];
+            Vec[Size - i] = Temp;
+        }
+    }
+    printf("Vector [%d] = {", Size);
+    for (int i = 0; i < Size - 1; i++)
+        printf("%8.3f,", Vec[i]);
+    printf("%8.3f  }", Vec[Size - 1]);
+}
+
+/* -------------------------------------------------------------------------
+   3. Decimal to Hexadecimal Conversion
+   ------------------------------------------------------------------------- */
+
+void DecHexa(unsigned int Dec) {
+    if (Dec > 15)
+        DecHexa(Dec / 16);
+    int remainder = Dec % 16;
+    switch (remainder) {
+        case 10: printf("a"); break;
+        case 11: printf("b"); break;
+        case 12: printf("c"); break;
+        case 13: printf("d"); break;
+        case 14: printf("e"); break;
+        case 15: printf("f"); break;
+        default: printf("%d", remainder); break;
+    }
+    return;
+}
+
+/* -------------------------------------------------------------------------
+   4. Matrix Multiplication
+   ------------------------------------------------------------------------- */
+
+double** MultiplyArr(double** Arr1, double** Arr2,
+                     int RowsArr1, int ComDim, int ColsArr2) {
+    double** MultiArr = Dbl2DPtr(RowsArr1, ColsArr2);
+    for (int i = 0; i < RowsArr1; i++) {
+        for (int j = 0; j < ColsArr2; j++) {
+            int k = ComDim;
+            MultiArr[i][j] = 0;
+            while (k > 0) {
+                MultiArr[i][j] += Arr1[i][ComDim - k] * Arr2[ComDim - k][j];
+                k--;
+            }
+        }
+    }
+    return MultiArr;
+}
+
+/* -------------------------------------------------------------------------
+   5. Displaying Course Information
+   ------------------------------------------------------------------------- */
+
+void CoursesInfo(void) {
+    typedef struct CoursesInfo {
+        char Title[30];
+        char Code[10];
+        char Lecturer[30];
+        char Department[30];
+        char Semester[20];
+        char Calender[20];
+        char StartDate[20];
+        char EndDate[20];
+        char Time[20];
+        int TotalStudents;
+        int PassedStudents;
+        int FailedStudents;
+        float GPA;
+    } Courses;
+
+    int NoCourses;
+    printf("Enter number of courses: \t");
+    scanf("%d", &NoCourses);
+    getchar();
+
+    Courses* Course = (Courses*) malloc(NoCourses * sizeof(Courses));
+    printf("Enter the prompted info: \n");
+    for (int i = 0; i < NoCourses; i++) {
+        printf("Course %d: \n", i + 1);
+        printf("\t\t - Title: \t");
+        fgets(Course[i].Title, sizeof(Course[i].Title), stdin);
+        Course[i].Title[strcspn(Course[i].Title, "\n")] = 0;
+        printf("\t\t - Code: \t");
+        fgets(Course[i].Code, sizeof(Course[i].Code), stdin);
+        Course[i].Code[strcspn(Course[i].Code, "\n")] = 0;
+        printf("\t\t - Lecturer: \t");
+        fgets(Course[i].Lecturer, sizeof(Course[i].Lecturer), stdin);
+        Course[i].Lecturer[strcspn(Course[i].Lecturer, "\n")] = 0;
+        printf("\t\t - Department: \t");
+        fgets(Course[i].Department, sizeof(Course[i].Department), stdin);
+        Course[i].Department[strcspn(Course[i].Department, "\n")] = 0;
+        printf("\t\t - Semester: \t");
+        fgets(Course[i].Semester, sizeof(Course[i].Semester), stdin);
+        Course[i].Semester[strcspn(Course[i].Semester, "\n")] = 0;
+        printf("\t\t - Calender: \t");
+        fgets(Course[i].Calender, sizeof(Course[i].Calender), stdin);
+        Course[i].Calender[strcspn(Course[i].Calender, "\n")] = 0;
+        printf("\t\t - Start Date: \t");
+        fgets(Course[i].StartDate, sizeof(Course[i].StartDate), stdin);
+        Course[i].StartDate[strcspn(Course[i].StartDate, "\n")] = 0;
+        printf("\t\t - End Date: \t");
+        fgets(Course[i].EndDate, sizeof(Course[i].EndDate), stdin);
+        Course[i].EndDate[strcspn(Course[i].EndDate, "\n")] = 0;
+        printf("\t\t - Time: \t");
+        fgets(Course[i].Time, sizeof(Course[i].Time), stdin);
+        Course[i].Time[strcspn(Course[i].Time, "\n")] = 0;
+        printf("\t\t - NO. Total students: \t");
+        scanf("%d", &Course[i].TotalStudents);
+        printf("\t\t - NO. Passed students: \t");
+        scanf("%d", &Course[i].PassedStudents);
+        printf("\t\t - NO. Failed Students: \t");
+        scanf("%d", &Course[i].FailedStudents);
+        printf("\t\t - GPA: \t");
+        scanf("%f", &Course[i].GPA);
+        getchar();
+    }
+
+    FILE* FilePtr;
+    char FileName[100];
+    printf("\n\t\tEnter a name for '.txt' file: \t");
+    fgets(FileName, sizeof(FileName), stdin);
+    FileName[strcspn(FileName, "\n")] = 0;
+    FilePtr = fopen(FileName, "w");
+    if (FilePtr == NULL) {
+        perror("Error opening the file!");
+        exit(EXIT_FAILURE);
+    }
+
+    fprintf(FilePtr, "\nNO. \tTitle\t\t\t\t\tCode\t\tLecturer  \t\t\t\tDepartment \t\t\t\t\tSemester\t\t\t\tCalender\t\t\t\t"
+                     "Start Date \t\t\tEnd Date\t\t\t\tTime \t\t\t\t\tStudents\t\tPassed\t\tFailed\t\t  GPA\t");
+    fprintf(FilePtr, "\n-----------------------------------------------------------------------------------------------------------------"
+                     "-------------------------------------------------------------------------------------------------------------------------------------"
+                     "------------- \n");
+    for (int i = 0; i < NoCourses; i++)
+        fprintf(FilePtr, "%-7d %-23s %-11s %-23s %-27s %-23s %-23s %-19s %-24s %-22s %-15d %-12d %-12d %-6.2f\n",
+                i + 1, Course[i].Title, Course[i].Code, Course[i].Lecturer,
+                Course[i].Department, Course[i].Semester, Course[i].Calender,
+                Course[i].StartDate, Course[i].EndDate, Course[i].Time,
+                Course[i].TotalStudents, Course[i].PassedStudents,
+                Course[i].FailedStudents, Course[i].GPA);
+    fclose(FilePtr);
+    return;
+}
+
+/* -------------------------------------------------------------------------
+   Matrix helper functions used by determinant and inverse calculations
+   ------------------------------------------------------------------------- */
+
+float** TransMat(float** Matrix, int Rows, int Cols) {
+    float** TransMatPtr = Fl2DPtr(Cols, Rows);
+    for (int i = 0; i < Rows; i++)
+        for (int j = 0; j < Cols; j++)
+            TransMatPtr[j][i] = Matrix[i][j];
+    return TransMatPtr;
+}
+
+float DetMat(float** Matrix, int Size) {
+    if (Size == 2)
+        return (Matrix[0][0] * Matrix[1][1] - Matrix[0][1] * Matrix[1][0]);
+    else {
+        float Det = 0;
+        for (int j = 0; j < Size; j++) {
+            float** Mat1 = Fl2DPtr(Size - 1, Size - 1);
+            int r = 0;
+            for (int i = 1; i < Size; i++) {
+                int s = 0;
+                for (int p = 0; p < Size; p++) {
+                    if (p == j)
+                        continue;
+                    Mat1[r][s] = Matrix[i][p];
+                    s++;
+                }
+                r++;
+            }
+            Det += Matrix[0][j] * pow(-1, j) * DetMat(Mat1, Size - 1);
+            FreeFl2DPtr(Mat1, Size - 1);
+        }
+        return Det;
+    }
+}
+
+float** CoFactor(float** Matrix, int Size) {
+    float** CoFactorMat = Fl2DPtr(Size, Size);
+    for (int i = 0; i < Size; i++)
+        for (int j = 0; j < Size; j++) {
+            float** CoFacMat = Fl2DPtr(Size - 1, Size - 1);
+            int r = 0;
+            for (int p = 0; p < Size; p++) {
+                int s = 0;
+                if (p == i)
+                    continue;
+                for (int q = 0; q < Size; q++) {
+                    if (q == j)
+                        continue;
+                    CoFacMat[r][s] = Matrix[p][q];
+                    s++;
+                }
+                r++;
+            }
+            CoFactorMat[i][j] = pow(-1, i + j) * DetMat(CoFacMat, Size - 1);
+            FreeFl2DPtr(CoFacMat, Size - 1);
+        }
+    return CoFactorMat;
+}
+
+/* -------------------------------------------------------------------------
+   6. Calculating the Determinant of a Matrix
+   ------------------------------------------------------------------------- */
+
+/* DetMat is implemented above as a shared matrix helper function. */
+
+/* -------------------------------------------------------------------------
+   7. Calculating the Inverse of a Matrix
+   ------------------------------------------------------------------------- */
+
+float** InvMat(float** Matrix, int Size) {
+    float Det = DetMat(Matrix, Size);
+    if (Det == 0) {
+        printf("This matrix is not invertible!");
+        return NULL;
+    }
+    else {
+        if (Size == 2) {
+            float** InvertedMat = Fl2DPtr(Size, Size);
+            InvertedMat[0][0] = Matrix[1][1] / Det;
+            InvertedMat[1][1] = Matrix[0][0] / Det;
+            InvertedMat[0][1] = -Matrix[0][1] / Det;
+            InvertedMat[1][0] = -Matrix[1][0] / Det;
+            return InvertedMat;
+        }
+        else {
+            float** CoFactorMat = CoFactor(Matrix, Size);
+            float** AdjMat = TransMat(CoFactorMat, Size, Size);
+            FreeFl2DPtr(CoFactorMat, Size);
+            float** InvertedMat = Fl2DPtr(Size, Size);
+            for (int i = 0; i < Size; i++)
+                for (int j = 0; j < Size; j++)
+                    InvertedMat[i][j] = AdjMat[i][j] / Det;
+            FreeFl2DPtr(AdjMat, Size);
+            return InvertedMat;
+        }
+    }
+}
+    
+                    </code></pre>
+                </div>
+
+            </div>
+
+            <!-- C_Functions.h -->
+
+            <div class="source-code-card">
+
+                <div class="source-code-header">
+                    <span class="source-code-title">
+                        C_Functions.h
+                    </span>
+
+                    <div class="source-code-actions">
+                        <button type="button"
+                            onclick="copySourceCode('c-functions-header', this)">
+                            Copy
+                        </button>
+
+                        <button type="button"
+                            onclick="toggleSourceCode('c-functions-header', this)">
+                            Expand
+                        </button>
+                    </div>
+                </div>
+
+                <div class="source-code-body" id="c-functions-header">
+                    <pre><code class="source-code-placeholder">
+#ifndef C_FUNCTIONS_H
+#define C_FUNCTIONS_H
+
+/* Main functions */
+
+int* LinearSearch(float Vec[], int Size, float Value);
+
+void SelectionSort(float Vec[], int Size);
+
+void DecHexa(unsigned int Dec);
+
+double** MultiplyArr(double** Arr1, double** Arr2,
+                     int RowsArr1, int ComDim, int ColsArr2);
+
+void CoursesInfo(void);
+
+float DetMat(float** Matrix, int Size);
+
+float** InvMat(float** Matrix, int Size);
+
+/* Supporting memory-management functions */
+
+int* Int1DPtr(int Size);
+
+float** Fl2DPtr(int Rows, int Cols);
+
+void FreeFl2DPtr(float** Matrix, int Rows);
+
+double** Dbl2DPtr(int Rows, int Cols);
+
+void FreeDbl2DPtr(double** Matrix, int Rows);
+
+/* Supporting matrix functions */
+
+float** TransMat(float** Matrix, int Rows, int Cols);
+
+float** CoFactor(float** Matrix, int Size);
+
+#endif /* C_FUNCTIONS_H */    
+                    </code></pre>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    C Programming Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. | <a href="index.html"
+      style="color: #aaa; text-decoration: none;"
+      onmouseover="this.style.color='#ffffff'"
+      onmouseout="this.style.color='#aaa'">← Back to Home</a>
+</footer>
+
+<script>
+    function toggleSourceCode(id, button) {
+        const codeBody = document.getElementById(id);
+        const isExpanded = codeBody.classList.toggle("expanded");
+
+        button.textContent = isExpanded ? "Collapse" : "Expand";
+    }
+
+    async function copySourceCode(id, button) {
+        const codeBody = document.getElementById(id);
+        const code = codeBody.querySelector("code").innerText;
+
+        try {
+            await navigator.clipboard.writeText(code);
+
+            const originalText = button.textContent;
+            button.textContent = "Copied!";
+
+            setTimeout(() => {
+                button.textContent = originalText;
+            }, 1500);
+
+        } catch (error) {
+            const range = document.createRange();
+            range.selectNodeContents(codeBody.querySelector("code"));
+
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+
+            button.textContent = "Select & Copy";
+        }
+    }
+</script>
+
+</body>
+</html>

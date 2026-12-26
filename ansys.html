@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANSYS Projects | Vahid Pasha Zanussi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            padding: 22px 8%;
+            border-bottom: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .back-link {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        .hero {
+            padding: 80px 0 45px;
+        }
+
+        .section-label {
+            color: #888;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .intro-text {
+            color: #aaa;
+            max-width: 800px;
+            font-size: 1.05rem;
+        }
+
+        .projects-section {
+            padding: 35px 0 80px;
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #999;
+            margin-bottom: 35px;
+            max-width: 750px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .project-card {
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 28px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #666;
+        }
+
+        .project-card h3 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 22px;
+        }
+
+        .project-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #777;
+            padding-bottom: 4px;
+        }
+
+        .project-link:hover {
+            color: #bbbbbb;
+        }
+
+        .note-card {
+            margin-top: 45px;
+            padding: 25px;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+        }
+
+        .note-card p {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .note-card strong {
+            color: #ddd;
+        }
+
+        .software {
+            margin-top: 30px;
+            color: #999;
+        }
+
+        .software strong {
+            color: #ddd;
+        }
+
+        footer {
+            border-top: 1px solid #222;
+            padding: 25px 0;
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .back-link {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">VAHID</a>
+
+    <a href="index.html" class="back-link">
+        ← Back to Home
+    </a>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="container">
+            <div class="section-label">Engineering Projects</div>
+            <h1>ANSYS Simulation</h1>
+
+            <p class="intro-text">
+                A collection of engineering simulation projects performed
+                using ANSYS Workbench and ANSYS Fluent. These projects
+                demonstrate experience in structural analysis, dynamic
+                analysis, and computational fluid dynamics (CFD).
+            </p>
+        </div>
+    </section>
+
+    <section class="projects-section">
+        <div class="container">
+
+            <h2>Areas of Analysis</h2>
+
+            <p class="section-description">
+                Explore the simulation projects in each analysis category.
+                Each category contains two individual projects with visual
+                documentation of the models and their results.
+            </p>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <h3>Static Structural Analysis</h3>
+                    <p>
+                        Evaluation of structural behavior under applied
+                        loads and boundary conditions, including
+                        deformation and stress analysis.
+                    </p>
+                    <a href="ansys-static-structural.html" class="project-link">
+                        Explore Projects →
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Modal Analysis</h3>
+                    <p>
+                        Determination of natural frequencies and mode
+                        shapes to investigate the dynamic characteristics
+                        of engineering structures.
+                    </p>
+                    <a href="ansys-modal.html" class="project-link">
+                        Explore Projects →
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Explicit Dynamics</h3>
+                    <p>
+                        Simulation of transient dynamic events and
+                        structural response under rapidly changing
+                        loading conditions.
+                    </p>
+                    <a href="ansys-explicit-dynamics.html" class="project-link">
+                        Explore Projects →
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Fluid Flow (Fluent)</h3>
+                    <p>
+                        Computational fluid dynamics projects involving
+                        numerical simulation and analysis of fluid flow
+                        using ANSYS Fluent.
+                    </p>
+                    <a href="ansys-fluid-flow-fluent.html" class="project-link">
+                        Explore Projects →
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="note-card">
+                <p>
+                    <strong>Project Documentation:</strong>
+                    Only visual documentation, including images and
+                    videos, is available for these projects. Original
+                    simulation files and detailed material properties
+                    are not included.
+                </p>
+            </div>
+
+            <div class="software">
+                <strong>Software:</strong>
+                ANSYS Workbench · ANSYS Fluent
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    ANSYS Simulation Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. | <a href="index.html"
+      style="color: #aaa; text-decoration: none;"
+      onmouseover="this.style.color='#ffffff'"
+      onmouseout="this.style.color='#aaa'">← Back to Home</a>
+</footer>
+
+</body>
+</html>

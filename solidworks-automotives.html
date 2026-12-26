@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Automotive Modeling Projects | Vahid Pasha Zanussi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid #222;
+            background: transparent;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+
+        .back-link {
+            color: #aaa;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        .hero {
+            padding: 65px 0 45px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 44px);
+            color: #ffffff;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            max-width: 780px;
+            margin: auto;
+            color: #aaa;
+            font-size: 16px;
+        }
+
+        .projects {
+            padding: 15px 0 65px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            color: #ffffff;
+            margin-bottom: 35px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #333;
+        }
+
+        .vehicle-card {
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 35px;
+        }
+
+        .vehicle-card h3 {
+            font-size: 22px;
+            color: #ffffff;
+            margin-bottom: 18px;
+        }
+
+        .slider {
+            width: 100%;
+        }
+
+        .slider-image-container {
+            position: relative;
+            width: 100%;
+            height: 520px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #111;
+            border-radius: 9px;
+            overflow: hidden;
+        }
+
+        .image-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slider-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            cursor: zoom-in;
+            transition: opacity 0.2s ease;
+        }
+
+        .slider-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            margin-top: 20px;
+        }
+
+        .slider-button {
+            background: #2563eb;
+            color: #ffffff;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            padding: 9px 22px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .slider-button:hover:not(:disabled) {
+            background: #1d4ed8;
+            border-color: transparent;
+            color: #ffffff;
+        }
+
+        .slider-button:disabled {
+            background: #334155;
+            border-color: transparent;
+            color: #ffffff;
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .image-counter {
+            min-width: 55px;
+            text-align: center;
+            color: #aaa;
+            font-size: 14px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .note {
+            background: #141414;
+            border: 1px solid #292929;
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            padding: 20px 22px;
+            margin: 10px 0 65px;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .note strong {
+            color: #ddd;
+        }
+
+        footer {
+            border-top: 1px solid #222;
+            padding: 25px 0;
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+        }
+
+        footer .back-link {
+            font-size: inherit;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 92%;
+            }
+
+            .hero {
+                padding: 45px 0 35px;
+            }
+
+            .vehicle-card {
+                padding: 15px;
+            }
+
+            .slider-image-container {
+                height: 330px;
+            }
+
+            .slider-controls {
+                gap: 12px;
+            }
+
+            .slider-button {
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+
+            .vehicle-card h3 {
+                font-size: 19px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slider-image-container {
+                height: 240px;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .back-link {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">VAHID</a>
+            <a href="solidworks.html" class="back-link">
+                ← Back to SolidWorks Projects
+            </a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Automotive Modeling Projects</h1>
+            <p>
+                A collection of automotive exterior 3D modeling projects
+                developed using SolidWorks, focusing on exterior geometry,
+                body design, and overall vehicle appearance.
+            </p>
+        </div>
+    </section>
+
+    <main class="container projects">
+
+        <h2 class="section-title">Vehicle Gallery</h2>
+
+        <!-- Aston Martin DB11 -->
+        <section class="vehicle-card">
+            <h3>Aston Martin DB11</h3>
+
+            <div class="slider" data-slider>
+                <div class="slider-image-container">
+                    <a class="image-link"
+                       href="projects/solidworks/automotives/Images/Aston_Martin_DB11_1.png"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <img
+                            class="slider-image"
+                            src="projects/solidworks/automotives/Images/Aston_Martin_DB11_1.png"
+                            alt="Aston Martin DB11 3D model - View 1">
+                    </a>
+                </div>
+
+                <div class="slider-controls">
+                    <button class="slider-button previous-button" type="button">
+                        Previous
+                    </button>
+
+                    <span class="image-counter">1 / 2</span>
+
+                    <button class="slider-button next-button" type="button">
+                        Next
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lamborghini Aventador -->
+        <section class="vehicle-card">
+            <h3>Lamborghini Aventador</h3>
+
+            <div class="slider" data-slider>
+                <div class="slider-image-container">
+                    <a class="image-link"
+                       href="projects/solidworks/automotives/Images/Lamborghini_Aventador_1.png"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <img
+                            class="slider-image"
+                            src="projects/solidworks/automotives/Images/Lamborghini_Aventador_1.png"
+                            alt="Lamborghini Aventador 3D model - View 1">
+                    </a>
+                </div>
+
+                <div class="slider-controls">
+                    <button class="slider-button previous-button" type="button">
+                        Previous
+                    </button>
+
+                    <span class="image-counter">1 / 2</span>
+
+                    <button class="slider-button next-button" type="button">
+                        Next
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aston Martin Formula 1 -->
+        <section class="vehicle-card">
+            <h3>Aston Martin Formula 1</h3>
+
+            <div class="slider" data-slider>
+                <div class="slider-image-container">
+                    <a class="image-link"
+                       href="projects/solidworks/automotives/Images/Aston_Martin_Formula_1_1.png"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <img
+                            class="slider-image"
+                            src="projects/solidworks/automotives/Images/Aston_Martin_Formula_1_1.png"
+                            alt="Aston Martin Formula 1 3D model - View 1">
+                    </a>
+                </div>
+
+                <div class="slider-controls">
+                    <button class="slider-button previous-button" type="button">
+                        Previous
+                    </button>
+
+                    <span class="image-counter">1 / 2</span>
+
+                    <button class="slider-button next-button" type="button">
+                        Next
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hyundai Santa Fe -->
+        <section class="vehicle-card">
+            <h3>Hyundai Santa Fe</h3>
+
+            <div class="slider" data-slider>
+                <div class="slider-image-container">
+                    <a class="image-link"
+                       href="projects/solidworks/automotives/Images/Hyundai_Santa_Fe_1.png"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <img
+                            class="slider-image"
+                            src="projects/solidworks/automotives/Images/Hyundai_Santa_Fe_1.png"
+                            alt="Hyundai Santa Fe 3D model - View 1">
+                    </a>
+                </div>
+
+                <div class="slider-controls">
+                    <button class="slider-button previous-button" type="button">
+                        Previous
+                    </button>
+
+                    <span class="image-counter">1 / 2</span>
+
+                    <button class="slider-button next-button" type="button">
+                        Next
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <div class="note">
+            <strong>Please note:</strong>
+            Only preview images are included in this section.
+            The original SolidWorks files and editable CAD models are not provided.
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            SolidWorks Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. |
+            <a href="solidworks.html" class="back-link">← Back to SolidWorks Projects</a>
+        </div>
+    </footer>
+
+    <script>
+        const sliderImages = {
+            "Aston Martin DB11": [
+                "projects/solidworks/automotives/Images/Aston_Martin_DB11_1.png",
+                "projects/solidworks/automotives/Images/Aston_Martin_DB11_2.png"
+            ],
+
+            "Lamborghini Aventador": [
+                "projects/solidworks/automotives/Images/Lamborghini_Aventador_1.png",
+                "projects/solidworks/automotives/Images/Lamborghini_Aventador_2.png"
+            ],
+
+            "Aston Martin Formula 1": [
+                "projects/solidworks/automotives/Images/Aston_Martin_Formula_1_1.png",
+                "projects/solidworks/automotives/Images/Aston_Martin_Formula_1_2.png"
+            ],
+
+            "Hyundai Santa Fe": [
+                "projects/solidworks/automotives/Images/Hyundai_Santa_Fe_1.png",
+                "projects/solidworks/automotives/Images/Hyundai_Santa_Fe_2.png"
+            ]
+        };
+
+        document.querySelectorAll("[data-slider]").forEach((slider, index) => {
+            const vehicleName = Object.keys(sliderImages)[index];
+            const images = sliderImages[vehicleName];
+
+            const image = slider.querySelector(".slider-image");
+            const imageLink = slider.querySelector(".image-link");
+            const counter = slider.querySelector(".image-counter");
+            const previousButton = slider.querySelector(".previous-button");
+            const nextButton = slider.querySelector(".next-button");
+
+            let currentIndex = 0;
+
+            function updateSlider() {
+                const imagePath = images[currentIndex];
+
+                image.src = imagePath;
+                imageLink.href = imagePath;
+                counter.textContent = `${currentIndex + 1} / ${images.length}`;
+
+                previousButton.disabled = currentIndex === 0;
+                nextButton.disabled = currentIndex === images.length - 1;
+            }
+
+            previousButton.addEventListener("click", () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateSlider();
+                }
+            });
+
+            nextButton.addEventListener("click", () => {
+                if (currentIndex < images.length - 1) {
+                    currentIndex++;
+                    updateSlider();
+                }
+            });
+
+            updateSlider();
+        });
+    </script>
+
+</body>
+</html>

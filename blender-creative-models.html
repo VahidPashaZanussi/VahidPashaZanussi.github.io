@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative 3D Modeling Projects | Blender Projects | Vahid Pasha Zanussi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            padding: 25px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        .hero {
+            padding: 80px 0 45px;
+        }
+
+        .section-label {
+            color: #888;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .intro-text {
+            color: #aaa;
+            max-width: 850px;
+            font-size: 1.05rem;
+        }
+
+        .projects-section {
+            padding: 35px 0 80px;
+        }
+
+        .project-section {
+            margin-bottom: 75px;
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .project-description {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            max-width: 850px;
+        }
+
+        .slider {
+            position: relative;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .slider-image-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 520px;
+            background: #111;
+            cursor: zoom-in;
+        }
+
+        .slider-image {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            object-position: center;
+            background: #111;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: #141414;
+        }
+
+        .slider-button {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 18px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .slider-button:hover {
+            background: #1d4ed8;
+        }
+
+        .slider-button:disabled {
+            background: #334155;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .slider-counter {
+            color: #aaa;
+            font-size: 0.9rem;
+            font-family: Consolas, monospace;
+        }
+
+        .slider-hint {
+            color: #777;
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 0 15px 15px;
+            background: #141414;
+        }
+
+        .note-card {
+            margin-top: 20px;
+            padding: 25px;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+        }
+
+        .note-card p {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .note-card strong {
+            color: #ddd;
+        }
+
+        footer {
+            border-top: 1px solid #222;
+            padding: 25px 0;
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+        }
+        
+        footer .back-link {
+            font-size: inherit;
+        }
+
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            .slider-image-link {
+                height: 320px;
+            }
+
+            .slider-controls {
+                padding: 12px;
+            }
+
+            .slider-button {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .slider-image-link {
+                height: 250px;
+            }
+
+            .slider-controls {
+                gap: 8px;
+            }
+
+            .slider-button {
+                padding: 7px 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">VAHID</a>
+            <a href="blender.html" class="back-link">← Back to Blender Projects</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="section-label">Blender 3D Modeling</div>
+                <h1>Creative 3D Modeling Projects</h1>
+                <p class="intro-text">
+                    This category showcases a diverse collection of creative 3D modeling projects
+                    developed using Blender. The projects cover a variety of objects, structures,
+                    and artistic models, demonstrating different modeling techniques, geometric
+                    details, and creative design approaches.
+                </p>
+            </div>
+        </section>
+
+        <section class="projects-section">
+            <div class="container">
+
+                <div class="project-section">
+                    <h2>Fantasy Buildings</h2>
+                    <div class="slider" data-slider
+                         data-images='["projects/blender/creative-models/Images/Fantasy_Buildings_1.png","projects/blender/creative-models/Images/Fantasy_Buildings_2.png"]'
+                         data-title="Fantasy Buildings">
+                        <a class="slider-image-link" href="projects/blender/creative-models/Images/Fantasy_Buildings_1.png" target="_blank" rel="noopener noreferrer" aria-label="Open Fantasy Buildings image in full size">
+                            <img class="slider-image" src="projects/blender/creative-models/Images/Fantasy_Buildings_1.png" alt="Fantasy Buildings - View 1">
+                        </a>
+                        <div class="slider-controls">
+                            <button type="button" class="slider-button previous-button">← Previous</button>
+                            <span class="slider-counter">1 / 2</span>
+                            <button type="button" class="slider-button next-button">Next →</button>
+                        </div>
+                        <p class="slider-hint">Click the image to view it in full size.</p>
+                    </div>
+                </div>
+
+                <div class="project-section">
+                    <h2>Barrel</h2>
+                    <div class="slider" data-slider
+                         data-images='["projects/blender/creative-models/Images/Barrel_1.png","projects/blender/creative-models/Images/Barrel_2.png"]'
+                         data-title="Barrel">
+                        <a class="slider-image-link" href="projects/blender/creative-models/Images/Barrel_1.png" target="_blank" rel="noopener noreferrer" aria-label="Open Barrel image in full size">
+                            <img class="slider-image" src="projects/blender/creative-models/Images/Barrel_1.png" alt="Barrel - View 1">
+                        </a>
+                        <div class="slider-controls">
+                            <button type="button" class="slider-button previous-button">← Previous</button>
+                            <span class="slider-counter">1 / 2</span>
+                            <button type="button" class="slider-button next-button">Next →</button>
+                        </div>
+                        <p class="slider-hint">Click the image to view it in full size.</p>
+                    </div>
+                </div>
+
+                <div class="project-section">
+                    <h2>Gazebo</h2>
+                    <div class="slider" data-slider
+                         data-images='["projects/blender/creative-models/Images/Gazebo_1.png","projects/blender/creative-models/Images/Gazebo_2.png"]'
+                         data-title="Gazebo">
+                        <a class="slider-image-link" href="projects/blender/creative-models/Images/Gazebo_1.png" target="_blank" rel="noopener noreferrer" aria-label="Open Gazebo image in full size">
+                            <img class="slider-image" src="projects/blender/creative-models/Images/Gazebo_1.png" alt="Gazebo - View 1">
+                        </a>
+                        <div class="slider-controls">
+                            <button type="button" class="slider-button previous-button">← Previous</button>
+                            <span class="slider-counter">1 / 2</span>
+                            <button type="button" class="slider-button next-button">Next →</button>
+                        </div>
+                        <p class="slider-hint">Click the image to view it in full size.</p>
+                    </div>
+                </div>
+
+                <div class="project-section">
+                    <h2>Old Cart</h2>
+                    <div class="slider" data-slider
+                         data-images='["projects/blender/creative-models/Images/Old_Cart_1.png","projects/blender/creative-models/Images/Old_Cart_2.png"]'
+                         data-title="Old Cart">
+                        <a class="slider-image-link" href="projects/blender/creative-models/Images/Old_Cart_1.png" target="_blank" rel="noopener noreferrer" aria-label="Open Old Cart image in full size">
+                            <img class="slider-image" src="projects/blender/creative-models/Images/Old_Cart_1.png" alt="Old Cart - View 1">
+                        </a>
+                        <div class="slider-controls">
+                            <button type="button" class="slider-button previous-button">← Previous</button>
+                            <span class="slider-counter">1 / 2</span>
+                            <button type="button" class="slider-button next-button">Next →</button>
+                        </div>
+                        <p class="slider-hint">Click the image to view it in full size.</p>
+                    </div>
+                </div>
+
+                <div class="project-section">
+                    <h2>Pirate Ship</h2>
+                    <div class="slider" data-slider
+                         data-images='["projects/blender/creative-models/Images/Pirate_Ship_1.png","projects/blender/creative-models/Images/Pirate_Ship_2.png"]'
+                         data-title="Pirate Ship">
+                        <a class="slider-image-link" href="projects/blender/creative-models/Images/Pirate_Ship_1.png" target="_blank" rel="noopener noreferrer" aria-label="Open Pirate Ship image in full size">
+                            <img class="slider-image" src="projects/blender/creative-models/Images/Pirate_Ship_1.png" alt="Pirate Ship - View 1">
+                        </a>
+                        <div class="slider-controls">
+                            <button type="button" class="slider-button previous-button">← Previous</button>
+                            <span class="slider-counter">1 / 2</span>
+                            <button type="button" class="slider-button next-button">Next →</button>
+                        </div>
+                        <p class="slider-hint">Click the image to view it in full size.</p>
+                    </div>
+                </div>
+
+                <div class="project-section">
+                    <h2>Rope</h2>
+                    <div class="slider" data-slider
+                         data-images='["projects/blender/creative-models/Images/Rope_1.png","projects/blender/creative-models/Images/Rope_2.png"]'
+                         data-title="Rope">
+                        <a class="slider-image-link" href="projects/blender/creative-models/Images/Rope_1.png" target="_blank" rel="noopener noreferrer" aria-label="Open Rope image in full size">
+                            <img class="slider-image" src="projects/blender/creative-models/Images/Rope_1.png" alt="Rope - View 1">
+                        </a>
+                        <div class="slider-controls">
+                            <button type="button" class="slider-button previous-button">← Previous</button>
+                            <span class="slider-counter">1 / 2</span>
+                            <button type="button" class="slider-button next-button">Next →</button>
+                        </div>
+                        <p class="slider-hint">Click the image to view it in full size.</p>
+                    </div>
+                </div>
+
+                <div class="project-section">
+                    <h2>Old War Cannon</h2>
+                    <div class="slider" data-slider
+                         data-images='["projects/blender/creative-models/Images/Old_War_Cannon_1.png","projects/blender/creative-models/Images/Old_War_Cannon_2.png"]'
+                         data-title="Old War Cannon">
+                        <a class="slider-image-link" href="projects/blender/creative-models/Images/Old_War_Cannon_1.png" target="_blank" rel="noopener noreferrer" aria-label="Open Old War Cannon image in full size">
+                            <img class="slider-image" src="projects/blender/creative-models/Images/Old_War_Cannon_1.png" alt="Old War Cannon - View 1">
+                        </a>
+                        <div class="slider-controls">
+                            <button type="button" class="slider-button previous-button">← Previous</button>
+                            <span class="slider-counter">1 / 2</span>
+                            <button type="button" class="slider-button next-button">Next →</button>
+                        </div>
+                        <p class="slider-hint">Click the image to view it in full size.</p>
+                    </div>
+                </div>
+
+                <div class="project-section">
+                    <h2>Pirate Head</h2>
+                    <div class="slider" data-slider
+                         data-images='["projects/blender/creative-models/Images/Pirate_Head_1.png","projects/blender/creative-models/Images/Pirate_Head_2.png"]'
+                         data-title="Pirate Head">
+                        <a class="slider-image-link" href="projects/blender/creative-models/Images/Pirate_Head_1.png" target="_blank" rel="noopener noreferrer" aria-label="Open Pirate Head image in full size">
+                            <img class="slider-image" src="projects/blender/creative-models/Images/Pirate_Head_1.png" alt="Pirate Head - View 1">
+                        </a>
+                        <div class="slider-controls">
+                            <button type="button" class="slider-button previous-button">← Previous</button>
+                            <span class="slider-counter">1 / 2</span>
+                            <button type="button" class="slider-button next-button">Next →</button>
+                        </div>
+                        <p class="slider-hint">Click the image to view it in full size.</p>
+                    </div>
+                </div>
+
+                <div class="note-card">
+                    <p>
+                        <strong>Project Availability:</strong>
+                        Only rendered preview images are included in this section.
+                        The original Blender project files and editable 3D models are not provided.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Blender Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. |
+        <a href="blender.html" class="back-link">← Back to Blender Projects</a>
+    </footer>
+
+    <script>
+        // Initialize each project image slider independently.
+        document.querySelectorAll("[data-slider]").forEach((slider) => {
+            const images = JSON.parse(slider.dataset.images);
+            const imageLink = slider.querySelector(".slider-image-link");
+            const imageElement = slider.querySelector(".slider-image");
+            const counter = slider.querySelector(".slider-counter");
+            const previousButton = slider.querySelector(".previous-button");
+            const nextButton = slider.querySelector(".next-button");
+            const projectTitle = slider.dataset.title;
+            let currentIndex = 0;
+
+            function showImage(index) {
+                currentIndex = index;
+                const imagePath = images[currentIndex];
+
+                imageElement.src = imagePath;
+                imageElement.alt = `${projectTitle} - View ${currentIndex + 1}`;
+                imageLink.href = imagePath;
+                imageLink.setAttribute(
+                    "aria-label",
+                    `Open ${projectTitle} image ${currentIndex + 1} in full size`
+                );
+
+                counter.textContent = `${currentIndex + 1} / ${images.length}`;
+                previousButton.disabled = currentIndex === 0;
+                nextButton.disabled = currentIndex === images.length - 1;
+            }
+
+            previousButton.addEventListener("click", () => {
+                if (currentIndex > 0) {
+                    showImage(currentIndex - 1);
+                }
+            });
+
+            nextButton.addEventListener("click", () => {
+                if (currentIndex < images.length - 1) {
+                    showImage(currentIndex + 1);
+                }
+            });
+
+            showImage(0);
+        });
+    </script>
+</body>
+</html>

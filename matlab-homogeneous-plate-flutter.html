@@ -1,0 +1,804 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homogeneous Plate Flutter | MATLAB Projects</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    padding: 22px 0;
+    border-bottom: 1px solid #263449;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: #38bdf8;
+    font-size: 1.15rem;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.back-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.back-link:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    padding: 75px 0 45px;
+}
+
+.section-label {
+    color: #38bdf8;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 22px;
+    color: #f8fafc;
+}
+
+h2 {
+    font-size: 1.65rem;
+    color: #f8fafc;
+    margin-bottom: 22px;
+}
+
+h3 {
+    font-size: 1.2rem;
+    color: #f8fafc;
+    margin-bottom: 12px;
+}
+
+p {
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+.hero-text {
+    max-width: 850px;
+    font-size: 1.05rem;
+}
+
+section {
+    padding: 45px 0;
+    border-top: 1px solid #263449;
+}
+
+.content-card {
+    background: #172338;
+    border: 1px solid #293950;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+ul {
+    padding-left: 22px;
+    color: #cbd5e1;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.parameter-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.parameter-table th,
+.parameter-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+}
+
+.parameter-table th {
+    color: #38bdf8;
+    font-weight: bold;
+    background: #1e293b;
+}
+
+.parameter-table td {
+    color: #cbd5e1;
+}
+
+.parameter-table tr:last-child td {
+    border-bottom: none;
+}
+
+.code-card {
+    background: #111c2e;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px 17px;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+}
+
+.file-name {
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.code-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.code-actions button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 7px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.code-actions button:hover {
+    background: #1d4ed8;
+}
+
+.code-content {
+    padding: 18px;
+    overflow-x: auto;
+    max-height: 190px;
+    transition: max-height 0.25s ease;
+}
+
+.code-card.expanded .code-content {
+    max-height: none;
+}
+
+.code-content pre {
+    margin: 0;
+    white-space: pre;
+    color: #cbd5e1;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    tab-size: 4;
+}
+
+.code-content code {
+    font-family: inherit;
+}
+
+.code-note {
+    color: #94a3b8;
+    font-size: 0.82rem;
+    padding: 0 17px 13px;
+}
+
+.project-image {
+    width: 100%;
+    display: block;
+    border-radius: 9px;
+    border: 1px solid #334155;
+    margin-bottom: 12px;
+    background: #0b1220;
+}
+
+figure {
+    min-width: 0;
+}
+
+figcaption {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.results-note {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+}
+
+footer {
+    border-top: 1px solid #263449;
+    padding: 25px 0;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+footer .back-link {
+    font-size: inherit;
+}
+
+@media (max-width: 700px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 50px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .code-header {
+        align-items: flex-start;
+    }
+
+    .parameter-table th,
+    .parameter-table td {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo">VAHID</a>
+            <a href="matlab.html" class="back-link">← Back to MATLAB Projects</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- PROJECT INTRODUCTION -->
+<div class="container">
+    <div class="hero">
+        <div class="section-label">MATLAB / AEROELASTICITY</div>
+        <h1>Flutter Analysis of a Homogeneous Plate</h1>
+
+        <p class="hero-text">
+            This project presents a MATLAB-based flutter analysis
+            of a homogeneous plate subjected to supersonic airflow.
+
+            The analysis combines the Galerkin method, piston theory,
+            and the P-method to investigate the aeroelastic stability
+            of the plate and determine its flutter characteristics.
+        </p>
+    </div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+    <div class="container">
+        <div class="section-label">01 / PROJECT OVERVIEW</div>
+        <h2>Overview</h2>
+
+        <div class="content-card">
+            <p>
+                The project investigates the aeroelastic stability
+                of a homogeneous plate exposed to supersonic airflow.
+                A reduced-order structural model is formulated using
+                the Galerkin method, while piston theory represents
+                the aerodynamic effects.
+            </p>
+
+            <p>
+                The P-method is then applied to examine the stability
+                characteristics and determine the flutter conditions.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section id="methodology">
+    <div class="container">
+        <div class="section-label">02 / METHODOLOGY</div>
+        <h2>Analysis Methods</h2>
+
+        <div class="content-card">
+            <h3>Galerkin Method</h3>
+            <p>
+                Used to formulate the reduced-order structural model
+                of the homogeneous plate.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <h3>Piston Theory</h3>
+            <p>
+                Used to represent the aerodynamic effects associated
+                with the supersonic airflow.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <h3>P-method</h3>
+            <p>
+                Used for flutter analysis and determination of the
+                aeroelastic stability characteristics.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- MODEL PARAMETERS -->
+<section id="parameters">
+    <div class="container">
+        <div class="section-label">03 / MODEL PARAMETERS</div>
+        <h2>Material and Flow Parameters</h2>
+
+        <div class="content-card">
+            <p>
+                The MATLAB script uses the following material,
+                geometric, and flow parameters. These values are
+                defined at the beginning of the script and can
+                be modified as needed.
+            </p>
+
+            <table class="parameter-table">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Value</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Young's modulus</td>
+                        <td>70 GPa</td>
+                    </tr>
+                    <tr>
+                        <td>Plate density</td>
+                        <td>2700 kg/m³</td>
+                    </tr>
+                    <tr>
+                        <td>Poisson's ratio</td>
+                        <td>0.35</td>
+                    </tr>
+                    <tr>
+                        <td>Plate length</td>
+                        <td>0.3 m</td>
+                    </tr>
+                    <tr>
+                        <td>Plate thickness</td>
+                        <td>0.002 m</td>
+                    </tr>
+                    <tr>
+                        <td>Air density</td>
+                        <td>1.225 kg/m³</td>
+                    </tr>
+                    <tr>
+                        <td>Speed of sound</td>
+                        <td>344 m/s</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- MATLAB IMPLEMENTATION -->
+<section id="implementation">
+    <div class="container">
+        <div class="section-label">04 / MATLAB IMPLEMENTATION</div>
+        <h2>Source Code</h2>
+
+        <p>
+            The complete flutter analysis is implemented in a
+            single MATLAB script.
+        </p>
+
+        <div class="code-card">
+            <div class="code-header">
+                <span class="file-name">main.m</span>
+
+                <div class="code-actions">
+                    <button class="expand-btn" onclick="toggleCode(this)">Expand</button>
+                    <button onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="code-content">
+                <pre><code>
+tic
+ 
+clc;
+clear;
+close all;
+ 
+%%%%%%%%%%%%%%%%%%%%%%%%%% INPUTS %%%%%%%%%%%%%%%%%%%%%%%%%%
+ 
+E=70e9;   %%%    Elastic Modulus
+rhoS=2700;   %%%    Density Of Panel
+v=0.35;   %%%    Poisson Ratio
+c=0.3;   %%%    Length Of Panel
+h=0.002;   %%%    Thickness Of Panel
+rhoA=1.225;   %%%    Density Of Flow
+SV=344;   %%%    Speed Of Sound
+ 
+n=input(['Enter the number of function for Galerkin method : ',...
+'\n\n                                                                      ']);
+m=n;
+ 
+% n=2;
+% m=2;
+ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ 
+if n<23
+   x=8;
+   
+    elseif n>=23 && n<37
+           x=7;
+ 
+    elseif n>=37 && n<60
+           x=6;
+ 
+    elseif n>=60 && n<109
+           x=5;
+ 
+    else
+        x=4;
+    
+end
+ 
+Start_Mach=sqrt(2)+10^(-x);
+Delta_Mach=0.05;
+End_Mach=10;
+ 
+mach=Start_Mach:Delta_Mach:End_Mach;
+NM=length(mach);
+ 
+Mach=zeros(1,NM);Velocity=zeros(1,NM);B=zeros(1,NM);
+I=cell(1,NM);O=cell(1,NM);M_Star=cell(1,NM);K_Star=cell(1,NM);
+M=cell(1,NM);C=cell(1,NM);K=cell(1,NM);CA=cell(1,NM);KA=cell(1,NM);
+P=cell(1,NM);row=cell(1,NM);col=cell(1,NM);
+ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%% CALCULATIONS %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ 
+r=1;s=1;z=1;t=1;y=1;
+for mach=Start_Mach:Delta_Mach:End_Mach
+ 
+    Mach(r)=mach;
+    U=Mach(r)*SV;
+    Velocity(r)=Mach(r)*SV;
+      
+    D=E*h^3/(12*(1-v^2));
+    B(r)=sqrt(abs(Mach(r)^2-1));
+    
+    for i=1:m
+        for j=1:n
+            if i~=j
+                
+                K{r}(i,j)=rhoA*Velocity(r)^2/B(r)*i*j*(1-(-1)^(i+j))/(i^2-j^2);
+              
+             elseif i==j
+                
+                M{r}(j,j)=1/2*c*rhoS*h;
+                C{r}(j,j)=1/2*rhoA*Velocity(r)*c/B(r)*(Mach(r)^2-2)/(Mach(r)^2-1);
+                K{r}(j,j)=D*(j*pi)^4/(2*c^3);
+                
+            end
+        end
+    end
+    
+    I{r}=eye(m,n);
+    O{r}=zeros(m,n);
+    
+    M_Star{r}=[M{r} C{r};O{r} I{r}];
+    K_Star{r}=[O{r} K{r};-I{r} O{r}];
+    
+    P{r}=eig(-K_Star{r},M_Star{r});
+    
+       [row{r},col{r}]=size(P{r});
+        
+         g=1;
+        for a=1:row{r}*col{r}
+ 
+            if imag(P{r}(a))>=0
+ 
+                Imagine_P(t,g)=imag(P{r}(a));
+                Real_P(t,g)=real(P{r}(a));
+ 
+                if Real_P(t,g)>=0
+                    
+                  Flutter_Velocitys(y)=U;
+                  Flutter_Machs(y)=Velocity(r)/SV;
+                   y=y+1;
+                   
+                end
+                g=g+1;
+            end 
+             
+        end 
+        
+        for a=1:row{r}*col{r}
+            if imag(P{r}(a))>=0
+                SIM=size(Imagine_P);
+                for i=1:SIM(1)
+                   Imagine_P(i,:)=sort(Imagine_P(i,:)); 
+                end
+ 
+                SRE=size(Real_P);
+                for i=1:SRE(1)
+                   Real_P(i,:)=sort(Real_P(i,:)); 
+                end
+            end
+        end
+        Real_P=double(Real_P);
+        Imagine_P=double(Imagine_P);
+ 
+     
+   t=t+1;
+   r=r+1; 
+ 
+end   
+ 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+ 
+%%%%%%%%%%%%%%%%%%%%%% OUTPUTS,RESULTS AND GRAFS %%%%%%%%%%%%%%%%%%%%%%
+ 
+Flutter_Mach=min(Flutter_Machs);
+Nmach=find(Mach==Flutter_Mach);
+Imagine_Flutter=Imagine_P(Nmach);
+ 
+disp('Flutter Mach = ');disp(['                   ',num2str(Flutter_Mach)]);
+disp('Flutter Velocity = ');disp(['                   ',num2str(min(Flutter_Velocitys))]);        
+disp('Flutter Frequency = ');disp(['                   ',num2str(Imagine_Flutter)]);
+ 
+ 
+O=zeros(1,length(Mach)+1);
+line=[0 Mach];
+ 
+plot(line,O,'k');
+hold on
+ 
+ 
+for i=1:2%SIM(2)
+   
+    plot(Mach,Imagine_P(:,i));
+    hold on
+    plot(line,O,'k');
+    X=min(Flutter_Machs);
+    Y=Imagine_Flutter;
+    plot(X,Y,'o','MarkerFaceColor','k');
+    xlabel('Mach');ylabel('Imaginary Term (Frequency)');title(['Panel Flutter with ',num2str(n),' Shape Mode'],'fontsize',10);
+    text(min(Flutter_Machs),Imagine_Flutter(1),'\leftarrowFlutter','fontsize',15,'color','k');
+       
+end
+grid minor
+ 
+figure
+plot(line,O,'k');
+hold on
+ 
+for i=1:SRE(2)
+   
+    plot(Mach,Real_P(:,i));
+    hold on
+    plot(line,O,'k');
+    X=min(Flutter_Machs);
+    Y=0;
+    plot(X,Y,'o','MarkerFaceColor','k');
+    xlabel('Mach');ylabel(' Real Term (Damping) ');title(['Panel Flutter with ',num2str(n),' Shape Mode'],'fontsize',10);
+    text(min(Flutter_Machs),0,'\leftarrowFlutter','fontsize',15,'color','k');
+    
+end
+grid minor
+ 
+toc  
+                </code></pre>
+            </div>
+
+            <div class="code-note">MATLAB source code</div>
+        </div>
+    </div>
+</section>
+
+<!-- RUNNING THE CODE -->
+<section id="execution">
+    <div class="container">
+        <div class="section-label">05 / EXECUTION</div>
+        <h2>Running the Code</h2>
+
+        <div class="content-card">
+            <ol>
+                <li>Open <strong>main.m</strong> in MATLAB.</li>
+                <li>Run the script.</li>
+                <li>
+                    Enter the number of shape functions for the
+                    Galerkin formulation when prompted.
+                </li>
+            </ol>
+
+            <p style="margin-top: 18px;">
+                The script calculates and displays the flutter Mach
+                number, flutter velocity, and flutter frequency.
+                It also generates plots showing the variation of
+                the real and imaginary parts of the eigenvalues
+                with Mach number.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+    <div class="container">
+        <div class="section-label">06 / RESULTS</div>
+        <h2>Flutter Analysis Results</h2>
+
+        <p class="results-note">
+            The following diagrams illustrate the aeroelastic
+            stability characteristics of the homogeneous plate
+            as a function of Mach number.
+        </p>
+
+	<div class="project-grid">
+
+        <div class="content-card">
+            <h3>Frequency–Mach Diagram</h3>
+
+            <figure>
+                <img
+                    class="project-image"
+                    src="projects/matlab/homogeneous-plate-flutter/results/Frequency-Mach.png"
+                    alt="Frequency-Mach diagram">
+                <figcaption>
+                    Variation of frequency with Mach number.
+                </figcaption>
+            </figure>
+        </div>
+
+        <div class="content-card">
+            <h3>Damping–Mach Diagram</h3>
+
+            <figure>
+                <img
+                    class="project-image"
+                    src="projects/matlab/homogeneous-plate-flutter/results/Damping-Mach.png"
+                    alt="Damping-Mach diagram">
+                <figcaption>
+                    Variation of damping with Mach number.
+                </figcaption>
+            </figure>
+	</div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FLUTTER CHARACTERISTICS -->
+<section id="flutter">
+    <div class="container">
+        <div class="section-label">07 / FLUTTER CHARACTERISTICS</div>
+        <h2>Flutter Parameters</h2>
+
+        <div class="content-card">
+            <p>
+                The MATLAB implementation determines the following
+                flutter characteristics:
+            </p>
+
+            <ul>
+                <li>Flutter Mach number</li>
+                <li>Flutter velocity</li>
+                <li>Flutter frequency</li>
+            </ul>
+
+            <p style="margin-top: 18px;">
+                Numerical values are calculated by the MATLAB script
+                based on the selected number of shape functions and
+                the model parameters.
+            </p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        MATLAB Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. |
+        <a href="matlab.html" class="back-link">← Back to MATLAB Projects</a>
+    </div>
+</footer>
+
+<script>
+function toggleCode(button) {
+    const card = button.closest(".code-card");
+    card.classList.toggle("expanded");
+
+    button.textContent = card.classList.contains("expanded")
+        ? "Collapse"
+        : "Expand";
+}
+
+async function copyCode(button) {
+    const card = button.closest(".code-card");
+    const code = card.querySelector("code").textContent;
+
+    try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+            button.textContent = "Copy";
+        }, 1500);
+    } catch (error) {
+        const textArea = document.createElement("textarea");
+        textArea.value = code;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        textArea.remove();
+
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+            button.textContent = "Copy";
+        }, 1500);
+    }
+}
+</script>
+
+</body>
+</html>

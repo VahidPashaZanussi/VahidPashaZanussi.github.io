@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MATLAB Projects | Vahid Pasha Zanussi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            padding: 22px 8%;
+            border-bottom: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero {
+            padding: 80px 0 45px;
+        }
+
+        .section-label {
+            color: #888;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .intro-text {
+            color: #aaa;
+            max-width: 850px;
+            font-size: 1.05rem;
+        }
+
+        .projects-section {
+            padding: 35px 0 80px;
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #999;
+            max-width: 800px;
+            margin-bottom: 35px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 22px;
+        }
+
+        .project-card {
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 28px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #666;
+        }
+
+        .project-number {
+            color: #777;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .project-card h3 {
+            color: #ffffff;
+            font-size: 1.15rem;
+            margin-bottom: 14px;
+        }
+
+        .project-card p {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .explore-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .explore-link:hover {
+            color: #ffffff;
+        }
+
+        .back-link {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        footer {
+            border-top: 1px solid #222;
+            padding: 25px 0;
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .back-link {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">VAHID</a>
+    <a href="index.html" class="back-link">← Back to Home</a>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="container">
+            <div class="section-label">Numerical Methods & Engineering</div>
+            <h1>MATLAB Projects</h1>
+
+            <p class="intro-text">
+                A collection of MATLAB projects focused on numerical
+                methods, computational mechanics, and engineering
+                simulations. These projects cover finite element
+                analysis, aeroelasticity, and geometric modeling
+                using NURBS.
+            </p>
+        </div>
+    </section>
+
+    <section class="projects-section">
+        <div class="container">
+
+            <h2>Projects</h2>
+
+            <p class="section-description">
+                Explore the following MATLAB implementations and
+                numerical investigations.
+            </p>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <div class="project-number">PROJECT 01</div>
+                    <h3>2D Steady-State Heat Transfer</h3>
+                    <p>
+                        A finite element implementation for two-dimensional
+                        steady-state heat transfer analysis using two
+                        types of elements: Constant Strain Triangle (CST)
+                        and Bilinear Quadrilateral (Q4). The numerical
+                        results are compared with reference results
+                        obtained from ABAQUS to assess the accuracy
+                        of the implementation.
+                    </p>
+                    <a href="matlab-heat-transfer.html" class="explore-link">
+                        Explore Project →
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">PROJECT 02</div>
+                    <h3>Homogeneous Plate Flutter</h3>
+                    <p>
+                        A numerical investigation of the flutter behavior
+                        of homogeneous plates using three approaches:
+                        Galerkin's method, Piston Theory, and the
+                        p-method.
+                    </p>
+                    <a href="matlab-homogeneous-plate-flutter.html" class="explore-link">
+                        Explore Project →
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">PROJECT 03</div>
+                    <h3>NURBS Curve Degree Elevation</h3>
+                    <p>
+                        An implementation of degree elevation for
+                        Non-Uniform Rational B-Spline (NURBS) curves,
+                        demonstrating how the polynomial degree can
+                        be increased while preserving the original
+                        curve geometry.
+                    </p>
+                    <a href="matlab-nurbs-curve-degree-elevation.html" class="explore-link">
+                        Explore Project →
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">PROJECT 04</div>
+                    <h3>NURBS Solid Degree Elevation</h3>
+                    <p>
+                        A MATLAB implementation of degree elevation
+                        for NURBS solids, increasing the polynomial
+                        degree while maintaining the geometric
+                        representation of the original solid.
+                    </p>
+                    <a href="matlab-nurbs-solid-degree-elevation.html" class="explore-link">
+                        Explore Project →
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-number">PROJECT 05</div>
+                    <h3>NURBS Surface Knot Insertion</h3>
+                    <p>
+                        An implementation of knot insertion for NURBS
+                        surfaces, allowing refinement of the
+                        parameterization while preserving the original
+                        surface geometry.
+                    </p>
+                    <a href="matlab-nurbs-surface-knot-insertion.html" class="explore-link">
+                        Explore Project →
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    MATLAB Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. | <a href="index.html"
+      style="color: #aaa; text-decoration: none;"
+      onmouseover="this.style.color='#ffffff'"
+      onmouseout="this.style.color='#aaa'">← Back to Home</a>
+</footer>
+
+</body>
+</html>

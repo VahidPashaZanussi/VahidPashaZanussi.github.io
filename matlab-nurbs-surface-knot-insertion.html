@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NURBS Surface Knot Insertion Algorithm | VAHID</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        header {
+            padding: 22px 0;
+            border-bottom: 1px solid #263449;
+        }
+        
+        .header-content {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+
+        .logo {
+            color: #38bdf8;
+            font-size: 1.15rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .back-link {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .back-link:hover {
+            color: #38bdf8;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            color: #f8fafc;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #38bdf8;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: #7dd3fc;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 14px;
+            color: #cbd5e1;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .content-card {
+            background: #172338;
+            border: 1px solid #293950;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            color: #cbd5e1;
+        }
+
+        th, td {
+            border: 1px solid #334155;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #1e3a5f;
+            color: #7dd3fc;
+        }
+
+        tr:nth-child(even) {
+            background: #1b2a40;
+        }
+
+        .note {
+            background: #1e293b;
+            border-left: 4px solid #38bdf8;
+            padding: 15px 18px;
+            border-radius: 6px;
+            margin: 18px 0;
+            color: #cbd5e1;
+        }
+
+        .result-image {
+            display: block;
+            width: 100%;
+            max-width: 850px;
+            height: auto;
+            margin: 20px auto 5px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+        }
+
+        .code-card {
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: #1e293b;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .code-title {
+            color: #7dd3fc;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .code-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .code-buttons button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 7px 13px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .code-buttons button:hover {
+            background: #1d4ed8;
+        }
+
+        .code-content {
+            height: 190px;
+            overflow-x: auto;
+            overflow-y: auto;
+            transition: height 0.3s ease;
+        }
+        
+        .code-card.expanded .code-content {
+            height: 600px;
+        }
+        
+        pre {
+            padding: 18px;
+            overflow: visible;
+            color: #d1d5db;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre;
+            width: max-content;
+            min-width: 100%;
+        }
+        
+        code {
+            font-family: inherit;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: #64748b;
+            border-top: 1px solid #263449;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+
+        footer .back-link {
+            font-size: inherit;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 25px;
+            }
+
+            h2 {
+                font-size: 21px;
+            }
+
+            .content-card {
+                padding: 18px;
+            }
+
+            th, td {
+                padding: 9px;
+                font-size: 13px;
+            }
+
+            .header-content {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">VAHID</a>
+            <a href="matlab.html" class="back-link">← Back to MATLAB Projects</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <h1>NURBS Surface Knot Insertion Algorithm</h1>
+        <p class="subtitle">
+            MATLAB Implementation | NURBS Surface Refinement
+        </p>
+
+        <section class="content-card">
+            <h2>Overview</h2>
+
+            <p>
+                This project presents a MATLAB implementation of a knot
+                insertion algorithm for NURBS surfaces.
+            </p>
+
+            <p>
+                The algorithm updates the control net and corresponding
+                weighting factors based on the refined knot vectors while
+                preserving the original surface geometry.
+            </p>
+
+            <p>
+                It is designed as one component of a larger NURBS
+                implementation. The original and refined knot vectors and
+                the required surface information must be provided externally
+                before calling this function.
+            </p>
+        </section>
+
+        <section class="content-card">
+            <h2>Method</h2>
+
+            <p>
+                The algorithm performs knot insertion independently in the
+                two parametric directions of the NURBS surface, ξ and η.
+                In each direction, an alpha coefficient matrix is generated
+                and applied to update the control net and weighting factors.
+            </p>
+
+            <p>
+                If refinement is not required in a particular direction,
+                the corresponding alpha matrix is set to the identity matrix.
+            </p>
+        </section>
+
+        <section class="content-card">
+            <h2>Inputs</h2>
+
+            <p>
+                The function requires the following input parameters:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Input</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>p</code></td>
+                        <td>Degree of the NURBS surface in the ξ-direction.</td>
+                    </tr>
+                    <tr>
+                        <td><code>q</code></td>
+                        <td>Degree of the NURBS surface in the η-direction.</td>
+                    </tr>
+                    <tr>
+                        <td><code>n</code></td>
+                        <td>Number of original control points in the ξ-direction.</td>
+                    </tr>
+                    <tr>
+                        <td><code>m</code></td>
+                        <td>Number of original control points in the η-direction.</td>
+                    </tr>
+                    <tr>
+                        <td><code>nRefined</code></td>
+                        <td>Number of refined control points in the ξ-direction.</td>
+                    </tr>
+                    <tr>
+                        <td><code>mRefined</code></td>
+                        <td>Number of refined control points in the η-direction.</td>
+                    </tr>
+                    <tr>
+                        <td><code>Xnew</code></td>
+                        <td>Original knot vector in the ξ-direction.</td>
+                    </tr>
+                    <tr>
+                        <td><code>Ynew</code></td>
+                        <td>Original knot vector in the η-direction.</td>
+                    </tr>
+                    <tr>
+                        <td><code>RefinedX</code></td>
+                        <td>Refined knot vector in the ξ-direction.</td>
+                    </tr>
+                    <tr>
+                        <td><code>RefinedY</code></td>
+                        <td>Refined knot vector in the η-direction.</td>
+                    </tr>
+                    <tr>
+                        <td><code>WeightingFactors</code></td>
+                        <td>Original weighting factors associated with the NURBS surface.</td>
+                    </tr>
+                    <tr>
+                        <td><code>B</code></td>
+                        <td>Original control net containing the 3D coordinates of the control points.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-card">
+            <h2>Outputs</h2>
+
+            <p>
+                The function returns the refined surface data and the
+                alpha coefficient matrices:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Output</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>RefinedWeightingFactors</code></td>
+                        <td>Updated weighting factors corresponding to the refined NURBS surface.</td>
+                    </tr>
+                    <tr>
+                        <td><code>RefinedControlNet</code></td>
+                        <td>Updated control net after knot insertion.</td>
+                    </tr>
+                    <tr>
+                        <td><code>AlphaMatrixX</code></td>
+                        <td>Alpha coefficient matrix for the ξ-direction.</td>
+                    </tr>
+                    <tr>
+                        <td><code>AlphaMatrixY</code></td>
+                        <td>Alpha coefficient matrix for the η-direction.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-card">
+            <h2>Requirements</h2>
+
+            <p>
+                Before calling this function, the user must provide the
+                original control net, weighting factors, original and
+                refined knot vectors, surface degrees, and corresponding
+                control point counts.
+            </p>
+
+            <p>
+                The original and refined knot vectors must be handled
+                externally. The user is responsible for determining the
+                appropriate input parameters from the NURBS surface
+                definition and passing them to this function.
+            </p>
+
+            <div class="note">
+                <strong>Note:</strong> The current implementation is
+                designed for three-dimensional NURBS surfaces.
+            </div>
+        </section>
+
+        <section class="content-card">
+            <h2>Results</h2>
+
+            <p>
+                The following figure illustrates an example of a NURBS
+                surface before and after applying the knot insertion
+                algorithm, demonstrating the preservation of its
+                geometric shape.
+            </p>
+
+            <img
+                src="projects/matlab/nurbs-surface-knot-insertion/results/NURBS-Surface-Knot-Insertion.png"
+                alt="NURBS surface before and after knot insertion"
+                class="result-image"
+            >
+        </section>
+
+        <section class="content-card">
+            <h2>Running the Code</h2>
+
+            <ol>
+                <li>
+                    Download both MATLAB function files and place them
+                    in the same directory.
+                </li>
+                <li>
+                    Prepare the original control net and its corresponding
+                    weighting factors.
+                </li>
+                <li>
+                    Determine the original and refined knot vectors,
+                    surface degrees, and control point counts in both
+                    parametric directions.
+                </li>
+                <li>
+                    Call
+                    <code>Generating_Refined_Control_Net_And_Weights_RBSSS</code>
+                    with the required inputs to obtain the updated control
+                    net, weighting factors, and alpha coefficient matrices.
+                </li>
+            </ol>
+
+            <div class="note">
+                <strong>Note:</strong> Both MATLAB function files must be
+                located in the same directory for the main function to
+                work correctly.
+            </div>
+        </section>
+
+        <section class="content-card">
+            <h2>MATLAB Source Code</h2>
+
+            <h3>Main Function</h3>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-title">
+                        Generating_Refined_Control_Net_And_Weights_RBSSS.m
+                    </span>
+                    <div class="code-buttons">
+                        <button onclick="toggleCode(this)">Expand</button>
+                        <button onclick="copyCode(this)">Copy</button>
+                    </div>
+                </div>
+
+                <div class="code-content">
+                    <pre><code>
+function [RefinedWeightingFactors,RefinedControlNet,AlphaMatrixX,AlphaMatrixY]=Generating_Refined_Control_Net_And_Weights_RBSSS(p,q,n,m,nRefined,mRefined,Xnew,Ynew,...
+            RefinedX,RefinedY,WeightingFactors,B)
+
+%%%%%%%%% Subdivision in the xi direction        
+if nRefined ~= n      
+    
+    Degree = p;
+    NoClp = n;
+    RefinedNoClp = nRefined;
+    OrigKnotVec = Xnew;
+    RefinedKnotVec = RefinedX;
+
+
+    AlphaMatrixX = Generating_Alpha_Matrix_RBSSS(Degree,NoClp,RefinedNoClp,OrigKnotVec,RefinedKnotVec); %%%% Generating Alpha Matrix
+
+    RefinedWeightsX = zeros(nRefined,m);
+    RefinedClpX = zeros(nRefined,3*m);
+    for j = 1:m
+
+        RefinedWeightsX(1:nRefined,j) = AlphaMatrixX*WeightingFactors(1:n,j);
+        RefinedClpX(1:nRefined,(j-1)*3+1:j*3) = AlphaMatrixX*B(1:n,(j-1)*3+1:j*3);
+
+    end
+
+else
+    
+    RefinedWeightsX = WeightingFactors;
+    RefinedClpX = B;
+    AlphaMatrixX = eye (n);
+    
+end
+
+
+%%%%%%%%% Subdivision in the eta direction  
+if mRefined ~= m
+    
+    Degree = q;
+    NoClp = m;
+    RefinedNoClp = mRefined;
+    OrigKnotVec = Ynew;
+    RefinedKnotVec = RefinedY;
+
+
+    AlphaMatrixY = Generating_Alpha_Matrix_RBSSS(Degree,NoClp,RefinedNoClp,OrigKnotVec,RefinedKnotVec); %%%% Generating Alpha Matrix
+
+    
+    RefinedWeightingFactors = zeros(nRefined,mRefined);
+    RefinedControlNet = zeros(nRefined,3*m);
+    for i = 1:nRefined
+
+        RefinedWeightingFactors (i,1:mRefined) = AlphaMatrixY*RefinedWeightsX(i,1:m)';
+
+        xClpXY = AlphaMatrixY*RefinedClpX(i,1:3:end)';
+        yClpXY = AlphaMatrixY*RefinedClpX(i,2:3:end)';
+        zClpXY = AlphaMatrixY*RefinedClpX(i,3:3:end)';
+
+        ClpXY = zeros(1,3*mRefined);
+        for j = 1:mRefined
+
+            ClpXY((j-1)*3+1:3*j) = [xClpXY(j) yClpXY(j) zClpXY(j)];
+
+        end
+
+         RefinedControlNet (i,1:3*mRefined) = ClpXY;
+
+    end
+
+else
+   
+    RefinedWeightingFactors = RefinedWeightsX;
+    RefinedControlNet = RefinedClpX;
+    AlphaMatrixY = eye (m);
+    
+end
+                    </code></pre>
+                </div>
+            </div>
+
+            <h3>Helper Function</h3>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="code-title">
+                        Generating_Alpha_Matrix_RBSSS.m
+                    </span>
+                    <div class="code-buttons">
+                        <button onclick="toggleCode(this)">Expand</button>
+                        <button onclick="copyCode(this)">Copy</button>
+                    </div>
+                </div>
+
+                <div class="code-content">
+                    <pre><code>
+function AlphaMatrix=Generating_Alpha_Matrix_RBSSS(Degree,NoClp,RefinedNoClp,OrigKnotVec,RefinedKnotVec)
+
+
+UNewX=unique(OrigKnotVec);
+
+AlphaU=cell(1,Degree+1);
+AlphaU{1,1}=zeros(NoClp+1,RefinedNoClp);
+for i=1:numel(UNewX)-1
+
+    r=1;
+    for j=1:numel(RefinedKnotVec)
+
+        if RefinedKnotVec(j)&gt;=UNewX(i) &amp;&amp; RefinedKnotVec(j)&lt;UNewX(i+1)
+
+            OneU(r,r)=j;
+            NumU(r,r)=find(UNewX(i)==OrigKnotVec,1,'last');
+            AlphaU{1,1}(NumU(r,r),OneU(r,r))=1;
+            r=r+1;
+        end
+
+    end
+
+end
+
+
+for t=2:Degree+1
+
+    AlphaU{1,t}=zeros(NoClp+1,RefinedNoClp);
+
+    for r=1:RefinedNoClp
+
+
+        for i=1:NoClp
+
+            if OrigKnotVec(i+t-1)-OrigKnotVec(i)==0 
+
+                FP=0;
+
+            else
+
+                FP=(RefinedKnotVec(r+t-1)-OrigKnotVec(i))/(OrigKnotVec(i+t-1)-OrigKnotVec(i));
+
+            end
+
+            if OrigKnotVec(i+t)-OrigKnotVec(i+1)==0
+
+                SP=0;
+
+            else
+
+                SP=(OrigKnotVec(i+t)-RefinedKnotVec(r+t-1))/(OrigKnotVec(i+t)-OrigKnotVec(i+1));
+
+            end
+
+            AlphaU{1,t}(i,r)=FP*AlphaU{1,t-1}(i,r)+SP*AlphaU{1,t-1}(i+1,r);
+
+        end
+
+
+    end
+
+
+end
+
+AlphaUDeg_p=AlphaU{1,Degree+1}';
+
+AlphaMatrix=AlphaUDeg_p(1:RefinedNoClp,1:NoClp);
+                    </code></pre>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        MATLAB Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. |
+        <a href="matlab.html" class="back-link">← Back to MATLAB Projects</a>
+    </footer>
+
+    <script>
+        function toggleCode(button) {
+            const card = button.closest(".code-card");
+            card.classList.toggle("expanded");
+
+            button.textContent = card.classList.contains("expanded")
+                ? "Collapse"
+                : "Expand";
+        }
+
+        async function copyCode(button) {
+            const card = button.closest(".code-card");
+            const code = card.querySelector("code").textContent;
+            alert("Copied characters: " + code.length);
+
+            try {
+                await navigator.clipboard.writeText(code);
+                button.textContent = "Copied!";
+
+                setTimeout(() => {
+                    button.textContent = "Copy";
+                }, 1500);
+            } catch (error) {
+                const textArea = document.createElement("textarea");
+                textArea.value = code;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand("copy");
+                textArea.remove();
+
+                button.textContent = "Copied!";
+
+                setTimeout(() => {
+                    button.textContent = "Copy";
+                }, 1500);
+            }
+        }
+    </script>
+
+</body>
+</html>

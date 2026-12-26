@@ -1,0 +1,1230 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Automotive Modeling Projects | Vahid Pasha Zanussi</title>
+
+
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+
+        html {
+
+            scroll-behavior: smooth;
+
+        }
+
+
+
+        body {
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            background: #0b1120;
+
+            color: #e2e8f0;
+
+            line-height: 1.7;
+
+        }
+
+
+
+        a {
+
+            color: inherit;
+
+            text-decoration: none;
+
+        }
+
+
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1150px;
+
+            margin: auto;
+
+        }
+
+
+
+        header {
+
+            padding: 24px 0;
+
+            border-bottom: 1px solid #1e293b;
+
+            background: #0f172a;
+
+        }
+
+
+
+        .header-content {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+        }
+
+
+
+        .logo {
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            color: #f8fafc;
+
+        }
+
+
+
+        .back-link {
+
+            color: #94a3b8;
+
+            font-size: 14px;
+
+            transition: color 0.3s;
+
+        }
+
+
+
+        .back-link:hover {
+
+            color: #38bdf8;
+
+        }
+
+
+
+        .hero {
+
+            padding: 65px 0 45px;
+
+            text-align: center;
+
+        }
+
+
+
+        .hero h1 {
+
+            font-size: clamp(30px, 5vw, 44px);
+
+            color: #f8fafc;
+
+            margin-bottom: 15px;
+
+        }
+
+
+
+        .hero p {
+
+            max-width: 780px;
+
+            margin: auto;
+
+            color: #94a3b8;
+
+            font-size: 16px;
+
+        }
+
+
+
+        .projects {
+
+            padding: 15px 0 65px;
+
+        }
+
+
+
+        .section-title {
+
+            font-size: 26px;
+
+            color: #f8fafc;
+
+            margin-bottom: 35px;
+
+            padding-bottom: 12px;
+
+            border-bottom: 1px solid #334155;
+
+        }
+
+
+
+        .vehicle-card {
+
+            background: #111c2e;
+
+            border: 1px solid #263449;
+
+            border-radius: 12px;
+
+            padding: 25px;
+
+            margin-bottom: 35px;
+
+        }
+
+
+
+        .vehicle-card h3 {
+
+            font-size: 22px;
+
+            color: #f8fafc;
+
+            margin-bottom: 18px;
+
+        }
+
+
+
+        .slider {
+
+            width: 100%;
+
+        }
+
+
+
+        .slider-image-container {
+
+            position: relative;
+
+            width: 100%;
+
+            height: 520px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #080e19;
+
+            border-radius: 9px;
+
+            overflow: hidden;
+
+        }
+
+
+
+        .image-link {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 100%;
+
+            height: 100%;
+
+        }
+
+
+
+        .slider-image {
+
+            display: block;
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+            object-position: center;
+
+            cursor: zoom-in;
+
+            transition: opacity 0.2s ease;
+
+        }
+
+
+
+        .slider-controls {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 15px 20px;
+
+            background: #141414;
+
+        }
+
+
+
+        .slider-button {
+
+            background: #1e293b;
+
+            color: #e2e8f0;
+
+            border: 1px solid #475569;
+
+            border-radius: 6px;
+
+            padding: 9px 22px;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            transition: all 0.25s ease;
+
+        }
+
+
+
+        .slider-button:hover:not(:disabled) {
+
+            background: #0ea5e9;
+
+            border-color: #0ea5e9;
+
+            color: #fff;
+
+        }
+
+
+
+        .slider-button:disabled {
+
+            opacity: 0.35;
+
+            cursor: not-allowed;
+
+        }
+
+
+
+        .image-counter {
+
+            min-width: 55px;
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 14px;
+
+            font-variant-numeric: tabular-nums;
+
+        }
+
+
+
+        .note {
+
+            background: #111c2e;
+
+            border: 1px solid #334155;
+
+            border-left: 4px solid #0ea5e9;
+
+            border-radius: 8px;
+
+            padding: 20px 22px;
+
+            margin: 10px 0 65px;
+
+            color: #94a3b8;
+
+            font-size: 14px;
+
+        }
+
+
+
+        .note strong {
+
+            color: #e2e8f0;
+
+        }
+
+
+
+        footer {
+
+            border-top: 1px solid #1e293b;
+
+            padding: 25px 0;
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+        }
+
+
+
+        footer .back-link {
+
+            font-size: inherit;
+
+        }
+
+
+
+        @media (max-width: 768px) {
+
+            .container {
+
+                width: 92%;
+
+            }
+
+
+
+            .hero {
+
+                padding: 45px 0 35px;
+
+            }
+
+
+
+            .vehicle-card {
+
+                padding: 15px;
+
+            }
+
+
+
+            .slider-image-container {
+
+                height: 330px;
+
+            }
+
+
+
+            .slider-controls {
+
+                padding: 12px;
+
+            }
+
+
+
+            .slider-button {
+
+                padding: 8px 14px;
+
+                font-size: 13px;
+
+            }
+
+
+
+            .vehicle-card h3 {
+
+                font-size: 19px;
+
+            }
+
+        }
+
+
+
+        @media (max-width: 480px) {
+
+            .slider-image-container {
+
+                height: 240px;
+
+            }
+
+
+
+            .logo {
+
+                font-size: 18px;
+
+            }
+
+
+
+            .back-link {
+
+                font-size: 12px;
+
+            }
+
+        }
+
+
+
+        /* Match the Aerial Vehicles page color palette */
+
+        body {
+
+            background: #0a0a0a;
+
+            color: #e0e0e0;
+
+        }
+
+
+
+        header {
+
+            background: transparent;
+
+            border-bottom: 1px solid #222;
+
+        }
+
+
+
+        .logo {
+
+            color: #ffffff;
+
+        }
+
+
+
+        .back-link {
+
+            color: #aaa;
+
+        }
+
+
+
+        .back-link:hover {
+
+            color: #ffffff;
+
+        }
+
+
+
+        .hero h1,
+
+        .section-title,
+
+        .vehicle-card h3 {
+
+            color: #ffffff;
+
+        }
+
+
+
+        .hero p {
+
+            color: #aaa;
+
+        }
+
+
+
+        .section-title {
+
+            border-bottom-color: #333;
+
+        }
+
+
+
+        .vehicle-card {
+
+            background: #141414;
+
+            border-color: #292929;
+
+        }
+
+
+
+        .slider-image-container {
+
+            background: #111;
+
+        }
+
+
+
+        .slider-controls {
+
+            background: #141414;
+
+        }
+
+
+
+        .slider-button {
+
+            background: #2563eb;
+
+            color: #ffffff;
+
+            border-color: transparent;
+
+        }
+
+
+
+        .slider-button:hover:not(:disabled) {
+
+            background: #1d4ed8;
+
+            border-color: transparent;
+
+            color: #ffffff;
+
+        }
+
+
+
+        .slider-button:disabled {
+
+            background: #334155;
+
+            border-color: transparent;
+
+            color: #ffffff;
+
+            opacity: 0.6;
+
+        }
+
+
+
+        .image-counter {
+
+            color: #aaa;
+
+        }
+
+
+
+        .note {
+
+            background: #141414;
+
+            border: 1px solid #292929;
+
+            color: #999;
+
+        }
+
+
+
+        .note strong {
+
+            color: #ddd;
+
+        }
+
+
+
+        footer {
+
+            border-top: 1px solid #222;
+
+            color: #666;
+
+        }
+
+
+
+    </style>
+
+</head>
+
+
+
+<body>
+
+
+
+    <header>
+
+        <div class="container header-content">
+
+            <a href="index.html" class="logo">VAHID</a>
+
+            <a href="blender.html" class="back-link">← Back to Blender Projects</a>
+
+        </div>
+
+    </header>
+
+
+
+    <section class="hero">
+
+        <div class="container">
+
+            <h1>Automotive Modeling Projects</h1>
+
+            <p>
+
+                A collection of automotive 3D modeling projects created using Blender,
+
+                focusing on exterior design, body geometry, proportions, and visual details.
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <main class="container projects">
+
+
+
+        <h2 class="section-title">Vehicle Gallery</h2>
+
+
+
+        <!-- Aston Martin DB11 -->
+
+        <section class="vehicle-card">
+
+            <h3>Aston Martin DB11</h3>
+
+
+
+            <div class="slider" data-slider>
+
+                <div class="slider-image-container">
+
+                    <a class="image-link"
+
+                       href="projects/blender/automotives/Images/Aston_Martin_DB11_1.png"
+
+                       target="_blank"
+
+                       rel="noopener noreferrer">
+
+                        <img
+
+                            class="slider-image"
+
+                            src="projects/blender/automotives/Images/Aston_Martin_DB11_1.png"
+
+                            alt="Aston Martin DB11 3D model render">
+
+                    </a>
+
+                </div>
+
+
+
+                <div class="slider-controls">
+
+                    <button class="slider-button previous-button" type="button">
+
+                        ← Previous
+
+                    </button>
+
+
+
+                    <span class="image-counter">1 / 3</span>
+
+
+
+                    <button class="slider-button next-button" type="button">
+
+                        Next →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Lamborghini Revuelto -->
+
+        <section class="vehicle-card">
+
+            <h3>Lamborghini Revuelto</h3>
+
+
+
+            <div class="slider" data-slider>
+
+                <div class="slider-image-container">
+
+                    <a class="image-link"
+
+                       href="projects/blender/automotives/Images/Lamborghini_Revuelto_1.png"
+
+                       target="_blank"
+
+                       rel="noopener noreferrer">
+
+                        <img
+
+                            class="slider-image"
+
+                            src="projects/blender/automotives/Images/Lamborghini_Revuelto_1.png"
+
+                            alt="Lamborghini Revuelto 3D model render">
+
+                    </a>
+
+                </div>
+
+
+
+                <div class="slider-controls">
+
+                    <button class="slider-button previous-button" type="button">
+
+                        ← Previous
+
+                    </button>
+
+
+
+                    <span class="image-counter">1 / 3</span>
+
+
+
+                    <button class="slider-button next-button" type="button">
+
+                        Next →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Aston Martin Formula 1 -->
+
+        <section class="vehicle-card">
+
+            <h3>Aston Martin Formula 1</h3>
+
+
+
+            <div class="slider" data-slider>
+
+                <div class="slider-image-container">
+
+                    <a class="image-link"
+
+                       href="projects/blender/automotives/Images/Aston_Martin_Formula_1_1.png"
+
+                       target="_blank"
+
+                       rel="noopener noreferrer">
+
+                        <img
+
+                            class="slider-image"
+
+                            src="projects/blender/automotives/Images/Aston_Martin_Formula_1_1.png"
+
+                            alt="Aston Martin Formula 1 3D model render">
+
+                    </a>
+
+                </div>
+
+
+
+                <div class="slider-controls">
+
+                    <button class="slider-button previous-button" type="button">
+
+                        ← Previous
+
+                    </button>
+
+
+
+                    <span class="image-counter">1 / 3</span>
+
+
+
+                    <button class="slider-button next-button" type="button">
+
+                        Next →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- Hyundai Santa Fe -->
+
+        <section class="vehicle-card">
+
+            <h3>Hyundai Santa Fe</h3>
+
+
+
+            <div class="slider" data-slider>
+
+                <div class="slider-image-container">
+
+                    <a class="image-link"
+
+                       href="projects/blender/automotives/Images/Hyundai_Santa_Fe_1.png"
+
+                       target="_blank"
+
+                       rel="noopener noreferrer">
+
+                        <img
+
+                            class="slider-image"
+
+                            src="projects/blender/automotives/Images/Hyundai_Santa_Fe_1.png"
+
+                            alt="Hyundai Santa Fe 3D model render">
+
+                    </a>
+
+                </div>
+
+
+
+                <div class="slider-controls">
+
+                    <button class="slider-button previous-button" type="button">
+
+                        ← Previous
+
+                    </button>
+
+
+
+                    <span class="image-counter">1 / 3</span>
+
+
+
+                    <button class="slider-button next-button" type="button">
+
+                        Next →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- BMW M8 Coupe -->
+
+        <section class="vehicle-card">
+
+            <h3>BMW M8 Coupe</h3>
+
+
+
+            <div class="slider" data-slider>
+
+                <div class="slider-image-container">
+
+                    <a class="image-link"
+
+                       href="projects/blender/automotives/Images/BMW_M8_Coupe_1.png"
+
+                       target="_blank"
+
+                       rel="noopener noreferrer">
+
+                        <img
+
+                            class="slider-image"
+
+                            src="projects/blender/automotives/Images/BMW_M8_Coupe_1.png"
+
+                            alt="BMW M8 Coupe 3D model render">
+
+                    </a>
+
+                </div>
+
+
+
+                <div class="slider-controls">
+
+                    <button class="slider-button previous-button" type="button">
+
+                        ← Previous
+
+                    </button>
+
+
+
+                    <span class="image-counter">1 / 3</span>
+
+
+
+                    <button class="slider-button next-button" type="button">
+
+                        Next →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <div class="note">
+
+            <strong>Please note:</strong>
+
+            Only rendered preview images are included in this section.
+
+            The original Blender project files and editable 3D models are not provided.
+
+        </div>
+
+
+
+    </main>
+
+
+
+    <footer>
+
+        <div class="container">
+
+            Blender Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. |
+
+            <a href="blender.html" class="back-link">← Back to Blender Projects</a>
+
+        </div>
+
+    </footer>
+
+
+
+    <script>
+
+        const sliderImages = {
+
+            "Aston Martin DB11": [
+
+                "projects/blender/automotives/Images/Aston_Martin_DB11_1.png",
+
+                "projects/blender/automotives/Images/Aston_Martin_DB11_2.png",
+
+                "projects/blender/automotives/Images/Aston_Martin_DB11_3.png"
+
+            ],
+
+
+
+            "Lamborghini Revuelto": [
+
+                "projects/blender/automotives/Images/Lamborghini_Revuelto_1.png",
+
+                "projects/blender/automotives/Images/Lamborghini_Revuelto_2.png",
+
+                "projects/blender/automotives/Images/Lamborghini_Revuelto_3.png"
+
+            ],
+
+
+
+            "Aston Martin Formula 1": [
+
+                "projects/blender/automotives/Images/Aston_Martin_Formula_1_1.png",
+
+                "projects/blender/automotives/Images/Aston_Martin_Formula_1_2.png",
+
+                "projects/blender/automotives/Images/Aston_Martin_Formula_1_3.png"
+
+            ],
+
+
+
+            "Hyundai Santa Fe": [
+
+                "projects/blender/automotives/Images/Hyundai_Santa_Fe_1.png",
+
+                "projects/blender/automotives/Images/Hyundai_Santa_Fe_2.png",
+
+                "projects/blender/automotives/Images/Hyundai_Santa_Fe_3.png"
+
+            ],
+
+
+
+            "BMW M8 Coupe": [
+
+                "projects/blender/automotives/Images/BMW_M8_Coupe_1.png",
+
+                "projects/blender/automotives/Images/BMW_M8_Coupe_2.png",
+
+                "projects/blender/automotives/Images/BMW_M8_Coupe_3.png"
+
+            ]
+
+        };
+
+
+
+        document.querySelectorAll("[data-slider]").forEach((slider, index) => {
+
+            const vehicleName = Object.keys(sliderImages)[index];
+
+            const images = sliderImages[vehicleName];
+
+
+
+            const image = slider.querySelector(".slider-image");
+
+            const imageLink = slider.querySelector(".image-link");
+
+            const counter = slider.querySelector(".image-counter");
+
+            const previousButton = slider.querySelector(".previous-button");
+
+            const nextButton = slider.querySelector(".next-button");
+
+
+
+            let currentIndex = 0;
+
+
+
+            function updateSlider() {
+
+                const imagePath = images[currentIndex];
+
+
+
+                image.src = imagePath;
+
+                imageLink.href = imagePath;
+
+                counter.textContent = `${currentIndex + 1} / ${images.length}`;
+
+
+
+                previousButton.disabled = currentIndex === 0;
+
+                nextButton.disabled = currentIndex === images.length - 1;
+
+            }
+
+
+
+            previousButton.addEventListener("click", () => {
+
+                if (currentIndex > 0) {
+
+                    currentIndex--;
+
+                    updateSlider();
+
+                }
+
+            });
+
+
+
+            nextButton.addEventListener("click", () => {
+
+                if (currentIndex < images.length - 1) {
+
+                    currentIndex++;
+
+                    updateSlider();
+
+                }
+
+            });
+
+
+
+            updateSlider();
+
+        });
+
+    </script>
+
+
+
+</body>
+
+</html>

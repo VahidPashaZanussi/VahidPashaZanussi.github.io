@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Vahid Pasha Zanussi | Engineering, Programming and 3D Portfolio">
+<title>Vahid Pasha Zanussi | Portfolio</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:#0b0d12;color:#e9edf5;
+  font-family:Arial,Helvetica,sans-serif;line-height:1.7
+}
+a{color:inherit;text-decoration:none}
+.container{width:min(1120px,90%);margin:auto}
+header{
+  border-bottom:1px solid #222630;position:sticky;top:0;
+  background:rgba(11,13,18,.96);backdrop-filter:blur(12px);z-index:10
+}
+nav{min-height:75px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:19px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#66d9c2}
+.nav-links{display:flex;gap:22px;list-style:none;font-size:13px;color:#aab1c0}
+.nav-links a:hover{color:#66d9c2}
+.github-link{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#aab1c0;
+  transition:color .25s;
+  flex-shrink:0
+}
+.github-link:hover{
+  color:#66d9c2
+}
+.github-link svg{
+  width:20px;
+  height:20px;
+  display:block
+} 
+.hero{min-height:570px;display:flex;flex-direction:column;justify-content:center;padding:100px 0}
+.eyebrow,.section-label{
+  color:#66d9c2;text-transform:uppercase;letter-spacing:3px;font-size:12px
+}
+.eyebrow{margin-bottom:22px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.1;max-width:850px;letter-spacing:-2px}
+h1 span{color:#66d9c2}
+.hero p{max-width:650px;color:#aab1c0;margin:25px 0 32px;font-size:17px}
+.button{
+  display:inline-block;padding:12px 23px;border:1px solid #66d9c2;
+  border-radius:5px;color:#66d9c2;font-size:14px;transition:.25s
+}
+.button:hover{background:#66d9c2;color:#0b0d12}
+section{padding:85px 0;border-top:1px solid #222630}
+.section-label{margin-bottom:12px}
+h2{font-size:34px;margin-bottom:28px}
+h3{font-size:19px;margin-bottom:8px}
+.about-text{max-width:850px;color:#aab1c0;font-size:16px}
+.research-interests{
+  margin:15px 0 20px 22px;
+  color:#aab1c0;
+  font-size:15px;
+}
+.research-interests li{
+  margin-bottom:7px;
+  padding-left:5px;
+}
+.research-interests li::marker{
+  color:#66d9c2;
+}
+.skill-group{margin-top:27px}
+.skill-group h3{font-size:15px;color:#e9edf5;margin-bottom:12px}
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skill{
+  background:#151923;border:1px solid #282e3a;padding:8px 14px;
+  border-radius:5px;color:#c6cbd6;font-size:13px
+}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.project{
+  background:#121620;border:1px solid #252b37;
+  border-radius:9px;overflow:hidden;transition:.3s
+}
+.project:hover{transform:translateY(-5px);border-color:#66d9c2}
+.project-image{
+  height:230px;background:radial-gradient(circle at 50% 40%,#263b46,#151923 65%);
+  display:flex;align-items:center;justify-content:center;
+  color:#66d9c2;font-size:13px;letter-spacing:2px
+}
+.project-info{padding:22px}
+.project-info p,.contact-text{color:#aab1c0;font-size:14px}
+.tags{color:#66d9c2;font-size:12px;margin-top:15px}
+
+/* Added project logos */
+.project-image img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+/* Added Explore Projects links */
+.project-link{
+  display:inline-block;
+  margin-top:18px;
+  color:#3f9f8d;
+  font-size:13px;
+  transition:color .25s
+}
+.project-link:hover{
+  color:#66d9c2
+}
+
+.test-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.test-card{
+  background:#121620;border:1px solid #252b37;border-radius:9px;padding:25px
+}
+.test-score{font-size:34px;color:#66d9c2;font-weight:bold;margin:8px 0}
+.test-status{font-size:12px;color:#aab1c0}
+.publication-list{display:grid;gap:18px;margin-top:30px}
+.publication{
+  background:#121620;border:1px solid #252b37;border-radius:9px;padding:22px
+}
+.publication h3{font-size:16px;line-height:1.5;margin-bottom:10px}
+.publication p{color:#aab1c0;font-size:13px;margin-top:5px}
+.publication .journal{color:#66d9c2;font-size:13px}
+.publication .publication-status{
+  display:inline-block;margin-top:10px;padding:4px 9px;border:1px solid #3b655d;
+  border-radius:4px;color:#66d9c2;font-size:11px
+}
+.scholar-link{display:inline-block;margin-top:24px;color:#66d9c2;font-size:14px}
+.scholar-link:hover{text-decoration:underline}
+.thesis-card{
+  background:#121620;border:1px solid #252b37;border-radius:9px;padding:26px;
+  max-width:900px
+}
+.thesis-card p{color:#aab1c0;font-size:14px;margin-top:10px}
+.thesis-title{font-size:20px;line-height:1.5;color:#e9edf5}
+.contact-text{max-width:600px;margin-bottom:25px;font-size:16px}
+.reading-list{display:grid;gap:18px;margin-top:30px}
+.reading-card{
+  background:#121620;border:1px solid #252b37;border-radius:9px;padding:22px
+}
+.reading-card h3{font-size:16px;line-height:1.5;margin-bottom:10px}
+.reading-card p{color:#aab1c0;font-size:13px;margin-top:5px}
+footer{border-top:1px solid #222630;padding:28px 0;text-align:center;color:#777f90;font-size:12px}
+@media(max-width:700px){
+  .nav-links{gap:12px;font-size:11px;flex-wrap:wrap;justify-content:flex-end}
+  .grid,.test-grid{grid-template-columns:1fr}
+  .hero{min-height:480px}
+  h2{font-size:28px}
+}
+@media(max-width:430px){
+  nav{align-items:flex-start;padding:15px 0}
+  .logo{font-size:15px}
+}
+.university-name {
+    font-size: 1.3em;
+}
+</style>
+</head>
+
+<body>
+<header>
+<div class="container">
+<nav>
+<a href="#" class="logo">VAHID</a>
+<ul class="nav-links">
+<li><a href="#about">About</a></li>
+<li><a href="#affiliation">Affiliation</a></li>
+<li><a href="#thesis">MSc Thesis</a></li>
+<li><a href="#research">Research</a></li>
+<li><a href="#qualifications">Qualifications</a></li>
+<li><a href="#reading">Further Reading</a></li>
+<li><a href="#skills">Expertise</a></li>
+<li><a href="#programming">Programming</a></li>
+<li><a href="#fea">FEA &amp; Simulation</a></li>
+<li><a href="#3d">3D</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<a class="github-link"
+   href="https://github.com/VahidPashaZanussi/VahidPashaZanussi.github.io/tree/main/projects"
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-label="GitHub Profile"
+   title="GitHub Profile">
+
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 .9C5.85.9.9 5.85.9 12c0 4.9 3.18 9.06 7.59 10.53.55.1.75-.24.75-.53v-1.86c-3.09.67-3.74-1.31-3.74-1.31-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.23-5.07-5.49 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.14a10.7 10.7 0 0 1 5.6 0c2.14-1.44 3.08-1.14 3.08-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.98 0 4.27-2.61 5.2-5.09 5.48.4.35.75 1.02.75 2.06V22c0 .29.2.64.76.53A11.1 11.1 0 0 0 23.1 12C23.1 5.85 18.15.9 12 .9Z"/>
+  </svg>
+</a>  
+</nav>
+</div>
+</header>
+
+<main>
+<div class="container">
+<div class="hero">
+<div class="eyebrow">Engineering · Technology · Design</div>
+<h1>Vahid Pasha<br><span>Zanussi</span></h1>
+<p>
+Exploring the intersection of Computational Mechanics,
+Scientific Programming, Engineering Simulation,
+and Three-Dimensional Modeling.
+</p>
+<a href="#programming" class="button">Explore My Work →</a>
+</div>
+</div>
+
+<section id="about">
+<div class="container">
+<div class="section-label">01 / About</div>
+<h2>About Me</h2>
+<div class="thesis-card">
+<div class="about-text">
+I am an Aerospace Engineering graduate with a background in Mechanical Engineering.
+
+<div style="margin-top:22px;">My research interests include</div>
+
+<ul class="research-interests">
+    <li>Aeroelasticity and Flutter Analysis</li>
+    <li>Isogeometric Analysis (IGA)</li>
+    <li>Computational Mechanics and Finite Element Analysis (FEA)</li>
+    <li>Nonlinear Structural Dynamics</li>
+    <li>Composite and Functionally Graded Materials</li>
+    <li>Plate and Shell Structures</li>
+</ul>
+
+I also enjoy programming, 3D modeling, and creating realistic visualizations.
+</div>
+</div>
+</div>
+</section>
+
+<section id="affiliation">
+<div class="container">
+<div class="section-label">02 / Academic Affiliation</div>
+<h2>Affiliation</h2>
+<div class="thesis-card">
+<div class="about-text">
+<span class="university-name">Amirkabir University of Technology (Tehran Polytechnic)</span><br>
+Department of Aerospace Engineering
+</div>
+</div>
+</div>
+</section>
+
+<section id="thesis">
+<div class="container">
+<div class="section-label">03 / Graduate Research</div>
+<h2>MSc Thesis</h2>
+<div class="thesis-card">
+<div class="thesis-title">Nonlinear Flutter Analysis of Functionally Graded Plates in Supersonic Airflow using Isogeometric Analysis</div>
+<p>Defended in 2021</p>
+</div>
+<a class="scholar-link" href="thesis.html">Explore MSc Thesis →</a>
+</div>
+</section>
+
+<section id="research">
+<div class="container">
+<div class="section-label">04 / Research</div>
+<h2>Research & Publications</h2>
+<div class="publication-list">
+<article class="publication">
+<h3>Nonlinear flutter analysis of arbitrary functionally graded plates using Isogeometric approach</h3>
+<div class="journal">Thin-Walled Structures · 2023</div>
+<p><strong>Authors:</strong> V. Pasha Zanussi, H. Shahverdi, V. Khalafi, M.M. Navardi</p>
+<p><a href="https://doi.org/10.1016/j.tws.2022.110236" target="_blank" rel="noopener noreferrer">View publication (DOI) →</a></p>
+</article>
+<article class="publication">
+<h3>Nonlinear flutter analysis of quadrilateral plates consisting of functionally graded carbon nanotubes reinforced composites using Isogeometric Analysis</h3>
+<div class="journal">Thin-Walled Structures · 2024</div>
+<p><strong>Authors:</strong> V. Pasha Zanussi, H. Shahverdi, V. Khalafi, M.M. Navardi</p>
+<p><a href="https://doi.org/10.1016/j.tws.2024.111701" target="_blank" rel="noopener noreferrer">View publication (DOI) →</a></p>
+</article>
+<article class="publication">
+<h3>Nonlinear aeroelastic tailoring analysis of composite doubly-curved shallow panels with curvilinear fibers</h3>
+<div class="journal">Aerospace Science and Technology · 2026</div>
+<p><strong>Authors:</strong> M.M. Navardi, H. Shahverdi, V. Khalafi, V. Pasha Zanussi</p>
+<p><a href="https://doi.org/10.1016/j.ast.2026.112391" target="_blank" rel="noopener noreferrer">View publication (DOI) →</a></p>
+</article>
+<article class="publication">
+<h3>Isogeometric dynamic stability of functionally graded CNT-reinforced composite curved shells in supersonic aerodynamic environments</h3>
+<div class="journal">Acta Mechanica · 2026</div>
+<p><strong>Authors:</strong> V. Pasha Zanussi, H. Shahverdi, V. Khalafi, M.M. Navardi</p>
+<span class="publication-status">Accepted for publication</span>
+</article>
+</div>
+<a class="scholar-link" href="https://scholar.google.com/citations?user=0R9_Sl4AAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">View Google Scholar Profile →</a>
+</div>
+</section>
+
+<section id="qualifications">
+<div class="container">
+<div class="section-label">05 / Qualifications</div>
+<h2>Qualifications & International Tests</h2>
+<div class="test-grid">
+<div class="test-card">
+<h3>MSc GPA</h3>
+<div class="test-score">17.1 / 20</div>
+<div class="test-status">Equivalent to 3.76 / 4.0</div>
+</div>
+<div class="test-card">
+<h3>MSc Thesis Grade</h3>
+<div class="test-score">20 / 20</div>
+<div class="test-status">4.0 / 4.0 · The only thesis awarded a grade of 20/20 in the Aerostructures field within the department</div>
+</div>
+<div class="test-card">
+<h3>BSc Final Project Grade</h3>
+<div class="test-score">19.5 / 20</div>
+<div class="test-status">4.0 / 4.0 · Recognized as an outstanding achievement in the Faculty of Mechanical Engineering</div>
+</div>
+<div class="test-card">
+<h3>TOEFL iBT</h3>
+<div class="test-score">105 / 120</div>
+<div class="test-status">Score obtained; certificate validity has expired</div>
+</div>
+<div class="test-card">
+<h3>GRE General Test</h3>
+<div class="test-score">335 / 340</div>
+<div class="test-status">Valid through December 2027</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="reading">
+<div class="container">
+<div class="section-label">06 / Further Reading</div>
+<h2>Selected Supplementary Reading</h2>
+<div class="reading-list">
+<article class="reading-card">
+<h3>The Finite Element Method: Linear Static and Dynamic Finite Element Analysis</h3>
+<p><strong>Author:</strong> Professor Thomas J. R. Hughes</p>
+</article>
+<article class="reading-card">
+<h3>Mechanics of Laminated Composite Plates and Shells: Theory and Analysis</h3>
+<p><strong>Author:</strong> Professor Junuthula N. Reddy</p>
+</article>
+<article class="reading-card">
+<h3>An Introduction to NURBS: with historical perspective</h3>
+<p><strong>Author:</strong> Professor David F. Rogers</p>
+</article>
+<article class="reading-card">
+<h3>Isogeometric Analysis: Toward Integration of CAD and FEA</h3>
+<p><strong>Authors:</strong> Professors J. Austin Cottrell, Thomas J. R. Hughes, Yuri Bazilevs</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="skills">
+<div class="container">
+<div class="section-label">07 / Expertise</div>
+<h2>Skills & Technical Expertise</h2>
+<div class="skill-group">
+<h3>Programming & Scientific Computing</h3>
+<div class="skills">
+<span class="skill">MATLAB</span>
+<span class="skill">Python</span>
+<span class="skill">C</span>
+<span class="skill">LaTeX</span>
+</div>
+</div>
+<div class="skill-group">
+<h3>Engineering & Simulation</h3>
+<div class="skills">
+<span class="skill">ANSYS</span>
+<span class="skill">ABAQUS</span>
+<span class="skill">SolidWorks</span>
+<span class="skill">Finite Element Analysis</span>
+<span class="skill">Isogeometric Analysis</span>
+</div>
+</div>
+<div class="skill-group">
+<h3>Artificial Intelligence</h3>
+<div class="skills">
+<span class="skill">Machine Learning</span>
+<span class="skill">Deep Learning</span>
+</div>
+</div>
+<div class="skill-group">
+<h3>3D Modeling & Visualization</h3>
+<div class="skills">
+<span class="skill">Blender</span>
+</div>
+</div>
+<a class="scholar-link" href="projects.html">Explore All Projects & Technical Skills →</a>
+</div>
+</section>
+
+<section id="programming">
+<div class="container">
+<div class="section-label">08 / Programming</div>
+<h2>Programming Projects</h2>
+<div class="grid">
+
+<article class="project">
+<div class="project-image">
+<img src="Images/matlab-logo.png" alt="MATLAB Logo">
+</div>
+<div class="project-info">
+<h3>MATLAB Projects</h3>
+<p>Numerical methods, computational mechanics and engineering simulations.</p>
+<div class="tags">MATLAB · Numerical Computing</div>
+<a class="project-link" href="matlab.html">Explore Projects →</a>
+</div>
+</article>
+
+<article class="project">
+<div class="project-image">
+<img src="Images/python-logo.png" alt="Python Logo">
+</div>
+<div class="project-info">
+<h3>Python Projects</h3>
+<p>Scientific programming, computational tools and engineering applications.</p>
+<div class="tags">Python · Scientific Computing</div>
+<a class="project-link" href="python.html">Explore Projects →</a>
+</div>
+</article>
+
+<article class="project">
+<div class="project-image">
+<img src="Images/c-logo.png" alt="C Programming Logo">
+</div>
+<div class="project-info">
+<h3>C Programming</h3>
+<p>Programming exercises, algorithms and computational implementations.</p>
+<div class="tags">C · Programming</div>
+<a class="project-link" href="c.html">Explore Projects →</a>
+</div>
+</article>
+
+<article class="project">
+<div class="project-image">
+<img src="Images/latex-logo.png" alt="LaTeX Logo">
+</div>
+<div class="project-info">
+<h3>LaTeX Documents</h3>
+<p>Technical documents, mathematical typesetting and academic formatting.</p>
+<div class="tags">LaTeX · Technical Writing</div>
+<a class="project-link" href="latex.html">Explore Projects →</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="fea">
+<div class="container">
+<div class="section-label">09 / FEA & Simulation</div>
+<h2>FEA & Simulation Projects</h2>
+<div class="grid">
+<article class="project">
+<div class="project-image">
+<img src="Images/ansys-logo.png" alt="ANSYS Logo">
+</div>
+<div class="project-info">
+<h3>ANSYS Projects</h3>
+<p>
+SpaceClaim · Static Structural · Modal Analysis ·
+Explicit Dynamics · Fluid Flow (Fluent)
+</p>
+<div class="tags">ANSYS · FEA · Engineering Simulation</div>
+<a class="project-link" href="ansys.html">Explore Projects →</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="3d">
+<div class="container">
+<div class="section-label">10 / 3D Modeling</div>
+<h2>3D Modeling & Rendering</h2>
+<div class="grid">
+
+<article class="project">
+<div class="project-image">
+<img src="Images/solidworks-logo.png" alt="SolidWorks Logo">
+</div>
+<div class="project-info">
+<h3>SolidWorks Modeling</h3>
+<p>Part modeling, assembly design, technical drawings and rendering.</p>
+<div class="tags">SolidWorks · CAD · Assembly</div>
+<a class="project-link" href="solidworks.html">Explore Projects →</a>
+</div>
+</article>
+
+<article class="project">
+<div class="project-image">
+<img src="Images/blender-logo.png" alt="Blender Logo">
+</div>
+<div class="project-info">
+<h3>Blender Modeling</h3>
+<p>3D modeling, materials, lighting and rendering.</p>
+<div class="tags">Blender · 3D Modeling · Rendering</div>
+<a class="project-link" href="blender.html">Explore Projects →</a>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<div class="section-label">11 / Contact</div>
+<h2>Let's Connect.</h2>
+<p class="contact-text">
+Feel free to get in touch.
+</p>
+
+<a class="button" href="mailto:vahidpashazanussi89@gmail.com">
+Email →
+</a>
+
+<a class="button" href="https://www.researchgate.net/profile/Vahid-Pasha-Zanussi" target="_blank" rel="noopener noreferrer">
+ResearchGate →
+</a>
+
+<a class="button" href="https://linkedin.com/in/vahid-pasha-0a7132265" target="_blank" rel="noopener noreferrer">
+LinkedIn →
+</a>
+
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+© 2026 Vahid Pasha Zanussi. All rights reserved.
+</div>
+</footer>
+</body>
+</html>

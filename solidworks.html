@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolidWorks Projects | Vahid Pasha Zanussi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            padding: 22px 8%;
+            border-bottom: 1px solid #222;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .back-link {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        .hero {
+            padding: 80px 0 45px;
+        }
+
+        .section-label {
+            color: #888;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .intro-text {
+            color: #aaa;
+            max-width: 850px;
+            font-size: 1.05rem;
+        }
+
+        .projects-section {
+            padding: 35px 0 80px;
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #999;
+            margin-bottom: 35px;
+            max-width: 800px;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .project-card {
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            padding: 28px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #666;
+        }
+
+        .project-card h3 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .project-card p {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 22px;
+        }
+
+        .project-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-bottom: 1px solid #777;
+            padding-bottom: 4px;
+        }
+
+        .project-link:hover {
+            color: #bbbbbb;
+        }
+
+        .note-card {
+            margin-top: 45px;
+            padding: 25px;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+        }
+
+        .note-card p {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .note-card strong {
+            color: #ddd;
+        }
+
+        footer {
+            border-top: 1px solid #222;
+            padding: 25px 0;
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .back-link {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">VAHID</a>
+
+    <a href="index.html" class="back-link">
+        ← Back to Home
+    </a>
+</header>
+
+<main>
+
+    <section class="hero">
+        <div class="container">
+            <div class="section-label">Mechanical Design & 3D Modeling</div>
+            <h1>SolidWorks Projects</h1>
+
+            <p class="intro-text">
+                A collection of 3D modeling and technical drawing
+                projects created using SolidWorks. These projects
+                highlight experience in mechanical design, 3D modeling,
+                assembly, and engineering visualization across
+                several areas.
+            </p>
+        </div>
+    </section>
+
+    <section class="projects-section">
+        <div class="container">
+
+            <h2>Project Categories</h2>
+
+            <p class="section-description">
+                Explore the SolidWorks projects organized into four
+                categories, covering automotive design, aerial
+                vehicles, mechanical components, and technical drawings.
+            </p>
+
+            <div class="project-grid">
+
+                <div class="project-card">
+                    <h3>Automotives</h3>
+                    <p>
+                        Exterior modeling of various passenger cars
+                        and automotive vehicles.
+                    </p>
+                    <a href="solidworks-automotives.html" class="project-link">
+                        Explore Projects →
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Aerial Vehicles</h3>
+                    <p>
+                        3D modeling of aircraft and aerial vehicles,
+                        focusing on their overall geometry and
+                        structural features.
+                    </p>
+                    <a href="solidworks-aerial-vehicles.html" class="project-link">
+                        Explore Projects →
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Mechanical Components</h3>
+                    <p>
+                        Modeling of individual mechanical parts
+                        and multi-component assemblies.
+                    </p>
+                    <a href="solidworks-mechanical-components.html" class="project-link">
+                        Explore Projects →
+                    </a>
+                </div>
+
+                <div class="project-card">
+                    <h3>Technical Drawings</h3>
+                    <p>
+                        Engineering drawings presenting selected
+                        models through multiple standard views
+                        and technical details.
+                    </p>
+                    <a href="solidworks-drawings.html" class="project-link">
+                        Explore Projects →
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="note-card">
+                <p>
+                    <strong>Portfolio Note:</strong>
+                    This section is intended as a visual portfolio.
+                    It contains rendered or captured images for
+                    presentation purposes; the original SolidWorks
+                    source files and editable CAD models are not included.
+                </p>
+                <p style="margin-top: 12px;">
+                    For projects involving multiple components,
+                    individual parts were modeled and assembled
+                    where applicable.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    SolidWorks Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. | <a href="index.html"
+      style="color: #aaa; text-decoration: none;"
+      onmouseover="this.style.color='#ffffff'"
+      onmouseout="this.style.color='#aaa'">← Back to Home</a>
+</footer>
+
+</body>
+</html>

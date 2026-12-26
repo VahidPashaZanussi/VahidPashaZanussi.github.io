@@ -1,0 +1,928 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NURBS Solid Degree Elevation | MATLAB Projects</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    padding: 22px 0;
+    border-bottom: 1px solid #263449;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: #38bdf8;
+    font-size: 1.15rem;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.back-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.back-link:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    padding: 75px 0 45px;
+}
+
+.section-label {
+    color: #38bdf8;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 22px;
+    color: #f8fafc;
+}
+
+h2 {
+    font-size: 1.65rem;
+    color: #f8fafc;
+    margin-bottom: 22px;
+}
+
+h3 {
+    font-size: 1.2rem;
+    color: #f8fafc;
+    margin-bottom: 12px;
+}
+
+p {
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+.hero-text {
+    max-width: 850px;
+    font-size: 1.05rem;
+}
+
+section {
+    padding: 45px 0;
+    border-top: 1px solid #263449;
+}
+
+.content-card {
+    background: #172338;
+    border: 1px solid #293950;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+ul, ol {
+    padding-left: 22px;
+    color: #cbd5e1;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.parameter-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.parameter-table th,
+.parameter-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+}
+
+.parameter-table th {
+    color: #38bdf8;
+    font-weight: bold;
+    background: #1e293b;
+}
+
+.parameter-table td {
+    color: #cbd5e1;
+}
+
+.parameter-table tr:last-child td {
+    border-bottom: none;
+}
+
+.code-card {
+    background: #111c2e;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px 17px;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+}
+
+.file-name {
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.code-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.code-actions button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 7px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.code-actions button:hover {
+    background: #1d4ed8;
+}
+
+.code-content {
+    padding: 18px;
+    overflow-x: auto;
+    max-height: 190px;
+    transition: max-height 0.25s ease;
+}
+
+.code-card.expanded .code-content {
+    max-height: none;
+}
+
+.code-content pre {
+    margin: 0;
+    white-space: pre;
+    color: #cbd5e1;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    tab-size: 4;
+}
+
+.code-content code {
+    font-family: inherit;
+}
+
+.code-note {
+    color: #94a3b8;
+    font-size: 0.82rem;
+    padding: 0 17px 13px;
+}
+
+.project-image {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    margin: 20px auto 5px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+}
+
+figure {
+    min-width: 0;
+}
+
+figcaption {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+}
+
+.results-note {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+}
+
+footer {
+    border-top: 1px solid #263449;
+    padding: 25px 0;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+footer .back-link {
+    font-size: inherit;
+}
+
+@media (max-width: 700px) {
+    .hero {
+        padding-top: 50px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .code-header {
+        align-items: flex-start;
+    }
+
+    .parameter-table th,
+    .parameter-table td {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo">VAHID</a>
+            <a href="matlab.html" class="back-link">← Back to MATLAB Projects</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- PROJECT INTRODUCTION -->
+<div class="container">
+    <div class="hero">
+        <div class="section-label">MATLAB / NURBS SOLID</div>
+        <h1>NURBS Solid Degree Elevation Algorithm</h1>
+
+        <p class="hero-text">
+            This project presents a MATLAB implementation of
+            the degree elevation procedure for NURBS solids.
+
+            The algorithm updates the control net and weighting
+            factors to increase the degree of the solid in the
+            three parametric directions: ξ, η, and ζ, while
+            preserving its geometric representation.
+        </p>
+    </div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+    <div class="container">
+        <div class="section-label">01 / PROJECT OVERVIEW</div>
+        <h2>Overview</h2>
+
+        <div class="content-card">
+            <p>
+                The project focuses on increasing the degree
+                of a NURBS solid in its three parametric directions:
+                ξ, η, and ζ.
+            </p>
+
+            <p>
+                The implementation updates the control net and
+                corresponding weighting factors to obtain a
+                refined representation of the solid.
+            </p>
+
+            <p>
+                This algorithm is designed as a component of a
+                broader NURBS Solid modeling framework. It operates
+                on data prepared by preceding stages, while other
+                modules handle operations such as basis function
+                generation and knot vector processing.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section id="methodology">
+    <div class="container">
+        <div class="section-label">02 / METHODOLOGY</div>
+        <h2>Degree Elevation Procedure</h2>
+
+        <div class="content-card">
+            <h3>ξ-Direction</h3>
+
+            <p>
+                Degree elevation is applied to control point
+                sequences along the ξ-direction for each
+                combination of the other two parametric directions.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <h3>η-Direction</h3>
+
+            <p>
+                The updated control net and weighting factors
+                are processed along the η-direction.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <h3>ζ-Direction</h3>
+
+            <p>
+                The final degree elevation pass is performed
+                along the ζ-direction to obtain the refined
+                control net and weighting factors.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <h3>Rational Weighted Blending</h3>
+
+            <p>
+                The helper function
+                <strong>Degree_Elevation_RBSSolidDE.m</strong>
+                performs the degree elevation of individual
+                control point sequences using rational weighted
+                blending.
+            </p>
+
+            <p>
+                Both the control points and their corresponding
+                weighting factors are updated during this process.
+            </p>
+
+            <p>
+                Degree elevation can be performed independently
+                in each parametric direction. If no elevation
+                is required in a particular direction, the
+                original control net and weighting factors
+                are retained in that direction.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- INPUT PARAMETERS -->
+<section id="inputs">
+    <div class="container">
+        <div class="section-label">03 / INPUT PARAMETERS</div>
+        <h2>Function Inputs</h2>
+
+        <div class="content-card">
+            <p>
+                The main function receives the original control
+                net, weighting factors, and the original and
+                desired numbers of control points in the
+                three parametric directions.
+            </p>
+
+            <table class="parameter-table">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>n, m, l</td>
+                        <td>
+                            Original numbers of control points
+                            in the ξ, η, and ζ directions,
+                            respectively.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>nRefined, mRefined, lRefined</td>
+                        <td>
+                            Desired numbers of control points
+                            after degree elevation in the
+                            three parametric directions.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>WeightingFactors</td>
+                        <td>
+                            Original weighting factors arranged
+                            in a matrix of size (n × l) × m.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>B</td>
+                        <td>
+                            Original control net arranged in a
+                            matrix of size (n × l) × (3m),
+                            with the three coordinates of each
+                            control point stored in consecutive columns.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- OUTPUT PARAMETERS -->
+<section id="outputs">
+    <div class="container">
+        <div class="section-label">04 / OUTPUT PARAMETERS</div>
+        <h2>Function Outputs</h2>
+
+        <div class="content-card">
+            <p>
+                The main function returns the refined weighting
+                factors and control net corresponding to the
+                degree-elevated NURBS solid.
+            </p>
+
+            <table class="parameter-table">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>RefinedWeightingFactors</td>
+                        <td>
+                            Updated weighting factors with
+                            dimensions (nRefined × lRefined) × mRefined.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>RefinedControlNet</td>
+                        <td>
+                            Updated control net with dimensions
+                            (nRefined × lRefined) × (3mRefined).
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- MATLAB IMPLEMENTATION -->
+<section id="implementation">
+    <div class="container">
+        <div class="section-label">05 / MATLAB IMPLEMENTATION</div>
+        <h2>Source Code</h2>
+
+        <p>
+            The degree elevation procedure is implemented
+            using a main MATLAB function and a helper function.
+            Both files must be available in the same directory.
+        </p>
+
+        <!-- MAIN FUNCTION -->
+        <div class="code-card">
+            <div class="code-header">
+                <span class="file-name">
+                    Generating_Refined_Control_Net_And_Weights_RBSSolidDE.m
+                </span>
+
+                <div class="code-actions">
+                    <button class="expand-btn" onclick="toggleCode(this)">Expand</button>
+                    <button onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="code-content">
+                <pre><code>
+function [RefinedWeightingFactors,RefinedControlNet]=Generating_Refined_Control_Net_And_Weights_RBSSolidDE(n,m,l,...
+                nRefined,mRefined,lRefined,WeightingFactors,B)
+
+%%%%%%%%% Degree Elevation in the xi direction 
+if nRefined ~= n
+    
+    RefinedWeightsX = zeros (nRefined*l,m);
+    RefinedConNetX = zeros (nRefined*l,3*m);
+    
+    for k = 1:l
+        
+        for j = 1:m
+
+            NoClp = n;
+            RefinedNoClp = nRefined;    
+            ClpX = B ((k-1)*n+1:k*n,(j-1)*3+1:j*3);
+
+            Clp = zeros (1,3*n);
+            for i = 1:n
+
+                Clp (1,(i-1)*3+1:i*3) = ClpX (i,1:3);
+
+            end
+
+            Weights = WeightingFactors ((k-1)*n+1:k*n,j)';
+
+
+            [RefinedClp,RefinedWeightsXY] = Degree_Elevation_RBSSolidDE(Clp,Weights,NoClp,RefinedNoClp); %%%% Degree Elevation
+
+
+            ClpX = zeros (nRefined,3);
+            for i = 1:nRefined
+
+                ClpX (i,1:3) = RefinedClp (1,(i-1)*3+1:i*3);
+
+            end
+
+            RefinedConNetX ((k-1)*nRefined+1:k*nRefined,(j-1)*3+1:j*3) = ClpX;
+            RefinedWeightsX ((k-1)*nRefined+1:k*nRefined,j) = RefinedWeightsXY';
+
+
+        end
+        
+    end
+    
+else
+    
+    RefinedConNetX = B;
+    RefinedWeightsX = WeightingFactors;
+    
+end
+
+
+%%%%%%%%% Degree Elevation in the eta direction 
+if mRefined ~= m
+    
+    RefinedWeightsXY = zeros (nRefined*l,mRefined);
+    RefinedClpXY = zeros (nRefined*l,3*mRefined);
+    for k = 1:l
+        
+        for i = 1:nRefined
+
+            NoClp = m;
+            RefinedNoClp = mRefined;    
+            Clp = RefinedConNetX ((k-1)*nRefined+i,1:3*m);
+            Weights = RefinedWeightsX ((k-1)*nRefined+i,1:m);
+
+
+            [RefinedClp,RefinedWeights] = Degree_Elevation_RBSSolidDE(Clp,Weights,NoClp,RefinedNoClp); %%%% Degree Elevation
+
+
+            RefinedWeightsXY ((k-1)*nRefined+i,1:mRefined) = RefinedWeights;
+            RefinedClpXY ((k-1)*nRefined+i,1:3*mRefined) = RefinedClp;
+
+        end
+        
+    end
+    
+else
+    
+    RefinedWeightsXY = RefinedWeightsX;
+    RefinedClpXY = RefinedConNetX;
+    
+end
+
+
+%%%%%%%%% Degree Elevation in the zeta direction 
+if lRefined ~= l
+    
+    RefinedWeightingFactors = zeros(nRefined*lRefined,mRefined);
+    RefinedControlNet = zeros(nRefined*lRefined,3*mRefined);
+    for j = 1:mRefined
+        
+        for i = 1:nRefined
+            
+            NoClp = l;
+            RefinedNoClp = lRefined;    
+            ClpXYZ = RefinedClpXY(i:nRefined:(l-1)*nRefined+i,(j-1)*3+1:j*3);
+            
+            Clp = zeros(1, 3*l);
+            for k = 1:l
+                
+                Clp(1,(k-1)*3+1:3*k) = ClpXYZ (k,:);
+                
+            end
+            
+            Weights = RefinedWeightsXY(i:nRefined:(l-1)*nRefined+i,j);
+            
+            [RefinedClp,RefinedWeights] = Degree_Elevation_RBSSolidDE(Clp,Weights,NoClp,RefinedNoClp); %%%% Degree Elevation
+            
+            RefinedClpXYZ = zeros(lRefined,3);
+            for k = 1:lRefined
+               
+                RefinedClpXYZ(k,1:3) = RefinedClp ((k-1)*3+1:k*3);
+                
+            end
+            
+            RefinedWeightingFactors (i:nRefined:(lRefined-1)*nRefined+i,j) = RefinedWeights';
+            RefinedControlNet (i:nRefined:(lRefined-1)*nRefined+i,(j-1)*3+1:j*3) = RefinedClpXYZ;
+
+        end
+        
+    end 
+    
+else
+    
+    RefinedWeightingFactors = RefinedWeightsXY;
+    RefinedControlNet = RefinedClpXY;
+    
+end 
+                </code></pre>
+            </div>
+
+            <div class="code-note">MATLAB main function</div>
+        </div>
+
+        <!-- HELPER FUNCTION -->
+        <div class="code-card">
+            <div class="code-header">
+                <span class="file-name">
+                    Degree_Elevation_RBSSolidDE.m
+                </span>
+
+                <div class="code-actions">
+                    <button class="expand-btn" onclick="toggleCode(this)">Expand</button>
+                    <button onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="code-content">
+                <pre><code>
+function [RefinedClp,RefinedWeights]=Degree_Elevation_RBSSolidDE(Clp,Weights,NoClp,RefinedNoClp)
+
+ControlNet=zeros(NoClp,3);
+for i=1:NoClp
+    
+    ControlNet(i,:) = Clp((i-1)*3+1:i*3);
+    
+end
+
+
+while RefinedNoClp-NoClp~=0
+
+    RefinedB=zeros(NoClp+1,3);
+    RefinedWeights=zeros(NoClp+1,1);
+
+
+    RefinedB(1,:)=ControlNet(1,:);
+    RefinedWeights(1)=Weights(1);
+
+    for i=2:NoClp
+
+        Alpha=(i-1)/NoClp;
+
+        Numerator=Alpha*Weights(i-1)*ControlNet(i-1,:)+(1-Alpha)*Weights(i)*ControlNet(i,:);
+        Denominator=Alpha*Weights(i-1)+(1-Alpha)*Weights(i);
+        RefinedB(i,:)=Numerator/Denominator;
+
+        RefinedWeights(i)=Denominator;
+
+    end
+
+    RefinedB(NoClp+1,:)=ControlNet(NoClp,:);
+    RefinedWeights(NoClp+1)=Weights(NoClp);
+    
+    ControlNet=RefinedB;
+    Weights=RefinedWeights;
+    
+    [NoClp,~]=size(ControlNet);
+
+end
+
+
+RefinedWeights=RefinedWeights';
+
+RefinedClp=zeros(1,3*RefinedNoClp);
+for i=1:RefinedNoClp
+    
+   RefinedClp((i-1)*3+1:i*3) = RefinedB(i,:);
+    
+end  
+                </code></pre>
+            </div>
+
+            <div class="code-note">MATLAB helper function</div>
+        </div>
+    </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section id="requirements">
+    <div class="container">
+        <div class="section-label">06 / REQUIREMENTS</div>
+        <h2>Requirements</h2>
+
+        <div class="content-card">
+            <p>
+                The following requirements must be satisfied
+                before running the degree elevation procedure:
+            </p>
+
+            <ul>
+                <li>MATLAB must be installed.</li>
+
+                <li>
+                    Both MATLAB function files must be placed
+                    in the same directory.
+                </li>
+
+                <li>
+                    The original control net and weighting
+                    factors must be prepared using the preceding
+                    stages of the NURBS Solid framework.
+                </li>
+
+                <li>
+                    The original and desired numbers of control
+                    points must be specified for all three
+                    parametric directions.
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- RUNNING THE CODE -->
+<section id="execution">
+    <div class="container">
+        <div class="section-label">07 / EXECUTION</div>
+        <h2>Running the Code</h2>
+
+        <div class="content-card">
+            <ol>
+                <li>
+                    Prepare the original control net and weighting
+                    factors using the preceding stages of the
+                    NURBS Solid framework.
+                </li>
+
+                <li>
+                    Specify the original and desired numbers
+                    of control points in the three parametric
+                    directions.
+                </li>
+
+                <li>
+                    Place both MATLAB function files in the
+                    same directory.
+                </li>
+
+                <li>
+                    Call the main function using the required inputs.
+                </li>
+            </ol>
+
+            <p style="margin-top: 18px;">
+                The main function can be called using the
+                following MATLAB syntax:
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="file-name">Function Call</span>
+
+                    <div class="code-actions">
+                        <button class="expand-btn" onclick="toggleCode(this)">Expand</button>
+                        <button onclick="copyCode(this)">Copy</button>
+                    </div>
+                </div>
+
+                <div class="code-content">
+                    <pre><code>[RefinedWeightingFactors, RefinedControlNet] = ...
+    Generating_Refined_Control_Net_And_Weights_RBSSolidDE( ...
+    n, m, l, nRefined, mRefined, lRefined, WeightingFactors, B);</code></pre>
+                </div>
+
+                <div class="code-note">MATLAB function call example</div>
+            </div>
+
+            <p>
+                The function returns the updated control net
+                and weighting factors for the subsequent
+                stages of the NURBS Solid framework.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+    <div class="container">
+        <div class="section-label">08 / RESULTS</div>
+        <h2>Degree Elevation Results</h2>
+
+        <p class="results-note">
+            The following figure illustrates an example of
+            NURBS solid degree elevation.
+        </p>
+
+        <div class="content-card">
+            <h3>NURBS Solid Degree Elevation</h3>
+
+            <figure>
+                <img
+                    class="project-image"
+                    src="projects/matlab/nurbs-solid-degree-elevation/results/NURBS-Solid-Degree-Elevation.png"
+                    alt="NURBS solid degree elevation example">
+
+                <figcaption>
+                    Example of NURBS solid degree elevation.
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        MATLAB Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. |
+        <a href="matlab.html" class="back-link">← Back to MATLAB Projects</a>
+    </div>
+</footer>
+
+<script>
+function toggleCode(button) {
+    const card = button.closest(".code-card");
+    card.classList.toggle("expanded");
+
+    button.textContent = card.classList.contains("expanded")
+        ? "Collapse"
+        : "Expand";
+}
+
+async function copyCode(button) {
+    const card = button.closest(".code-card");
+    const code = card.querySelector("code").textContent;
+
+    try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+            button.textContent = "Copy";
+        }, 1500);
+    } catch (error) {
+        const textArea = document.createElement("textarea");
+        textArea.value = code;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        textArea.remove();
+
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+            button.textContent = "Copy";
+        }, 1500);
+    }
+}
+</script>
+
+</body>
+</html>

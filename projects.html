@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An overview of my engineering projects, technical skills, and software experience.">
+    <title>Projects & Technical Skills | Vahid</title>
+
+    <style>
+        :root {
+            --bg: #080808;
+            --surface: #111111;
+            --text: #eeeeee;
+            --muted: #a0a0a0;
+            --accent: #c5a46d;
+            --border: #292929;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.8;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        a:hover {
+            opacity: 0.7;
+        }
+
+        .container {
+            width: min(1100px, 88%);
+            margin: 0 auto;
+        }
+
+        header {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: var(--text);
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .back-link {
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hero {
+            padding: 95px 0 65px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 58px);
+            line-height: 1.2;
+            margin-bottom: 22px;
+            font-weight: 600;
+        }
+
+        .hero-description {
+            max-width: 760px;
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        .contents {
+            padding: 55px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-heading {
+            font-size: 13px;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .contents-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 35px;
+        }
+
+        .contents a {
+            display: block;
+            padding: 12px 0;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            font-size: 15px;
+        }
+
+        .contents a span {
+            color: var(--accent);
+            margin-right: 12px;
+            font-size: 12px;
+        }
+
+        .content-section {
+            padding: 75px 0;
+            border-bottom: 1px solid var(--border);
+            scroll-margin-top: 30px;
+        }
+
+        .section-number {
+            color: var(--accent);
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            font-size: 30px;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin: 32px 0 12px;
+            color: var(--text);
+        }
+
+        p {
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        ul {
+            padding-left: 22px;
+            margin: 12px 0 22px;
+        }
+
+        li {
+            color: var(--muted);
+            margin-bottom: 9px;
+            padding-left: 5px;
+        }
+
+        li::marker {
+            color: var(--accent);
+        }
+
+        strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .subsection {
+            margin-top: 28px;
+        }
+
+        .footer {
+            padding: 35px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer a {
+            margin-left: 12px;
+        }
+
+        @media (max-width: 650px) {
+            .contents-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 65px 0 45px;
+            }
+
+            .content-section {
+                padding: 55px 0;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            .header-content {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="index.html" class="logo">VAHID</a>
+            <a href="index.html" class="back-link">← Back to Home</a>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="container">
+                <div class="eyebrow">Engineering Portfolio</div>
+                <h1>Projects & Technical Skills</h1>
+                <p class="hero-description">
+                    An overview of my technical skills, software experience,
+                    and engineering projects across scientific programming,
+                    computational mechanics, engineering simulation,
+                    and three-dimensional modeling.
+                </p>
+            </div>
+        </section>
+
+        <section class="contents">
+            <div class="container">
+                <div class="section-heading">Areas of Expertise</div>
+
+                    <div class="contents-grid">
+                        <a href="#matlab"><span>01 /</span> MATLAB</a>
+                        <a href="#solidworks"><span>02 /</span> SolidWorks</a>
+                        <a href="#ansys"><span>03 /</span> ANSYS Workbench</a>
+                        <a href="#abaqus"><span>04 /</span> ABAQUS</a>
+                        <a href="#blender"><span>05 /</span> Blender</a>
+                        <a href="#python"><span>06 /</span> Python</a>
+                        <a href="#c-programming"><span>07 /</span> C Programming</a>
+                        <a href="#latex"><span>08 /</span> LaTeX</a>
+                    </div>
+            </div>
+        </section>
+
+        <!-- 01 / MATLAB -->
+        <section class="content-section" id="matlab">
+            <div class="container">
+                <div class="section-number">01 / MATLAB</div>
+                <h2>Scientific Programming & Numerical Analysis</h2>
+
+                <p>
+                    My MATLAB experience primarily focuses on computational
+                    mechanics, numerical methods, structural dynamics,
+                    aeroelasticity, and the implementation of numerical algorithms.
+                </p>
+
+                <div class="subsection">
+                    <h3>Structural Dynamics & Vibrations</h3>
+                    <ul>
+                        <li>Free vibration analysis of plates and shells made of composite, functionally graded (FG), and functionally graded carbon nanotube-reinforced composite (FG-CNTRC) materials using Isogeometric Analysis (IGA).</li>
+                        <li>Modal analysis using the Rayleigh–Ritz method to determine natural frequencies and mode shapes.</li>
+                        <li>Modal analysis of multi-degree-of-freedom systems using the matrix repetition method.</li>
+                        <li>Numerical time-response analysis of vibrating systems using step-by-step integration methods.</li>
+                        <li>Calculation of displacement, velocity, and acceleration responses using the Wilson-θ method.</li>
+                        <li>Vibration analysis of a simple pendulum using the Runge–Kutta method.</li>
+                        <li>Crack analysis in two-dimensional plates.</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>Aeroelasticity & Flutter Analysis</h3>
+                    <ul>
+                        <li>Linear and nonlinear aeroelastic (flutter) analysis of composite, FG, and FG-CNTRC structures using IGA.</li>
+                        <li>Flutter speed prediction of homogeneous plates using different aerodynamic models, including quasi-steady and unsteady aerodynamic theories.</li>
+                        <li>Implementation and application of Wagner and Theodorsen aerodynamic models.</li>
+                        <li>Panel flutter prediction using the Finite Element Method (FEM).</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>NURBS & Isogeometric Analysis</h3>
+                    <ul>
+                        <li>Implementation of existing NURBS algorithms in MATLAB for curve fitting, knot insertion (subdivision), and degree elevation.</li>
+                        <li>Implementation of NURBS surface algorithms for surface fitting, knot insertion (subdivision), and degree elevation.</li>
+                        <li>Implementation of NURBS solid algorithms, including knot insertion (subdivision) and degree elevation.</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>Finite Element Analysis & Heat Transfer</h3>
+                    <ul>
+                        <li>Steady-state heat transfer analysis of two-dimensional plates using triangular Constant Strain Triangle (CST) and quadrilateral (Q4) finite elements.</li>
+                        <li>Two-dimensional truss analysis.</li>
+                        <li>Beam modal analysis.</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>Composite Materials & Failure Analysis</h3>
+                    <ul>
+                        <li>Failure criteria assessment of Kevlar/epoxy and HM-C/epoxy composites under different loading conditions.</li>
+                        <li>Mechanical characterization of composite materials using theoretical and finite element approaches.</li>
+                        <li>Investigation of failure modes in layered composite structures.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 / SolidWorks -->
+        <section class="content-section" id="solidworks">
+            <div class="container">
+                <div class="section-number">02 / SOLIDWORKS</div>
+                <h2>CAD Modeling & Mechanical Design</h2>
+
+                <p>
+                    I have hands-on experience with all three main SolidWorks
+                    environments: Part, Assembly, and Drawing.
+                </p>
+
+                <div class="subsection">
+                    <h3>Part Modeling</h3>
+                    <p>
+                        Part modeling is the foundation of SolidWorks, allowing
+                        individual components to be created from sketches and
+                        developed using features such as extrusions, cuts,
+                        fillets, lofts, and other modeling operations.
+                    </p>
+                </div>
+
+                <div class="subsection">
+                    <h3>Assembly Modeling</h3>
+                    <p>
+                        Assembly modeling involves combining individual parts
+                        to create complete mechanical systems. It allows
+                        components to be positioned, constrained, and configured
+                        to represent their interactions and relative movements.
+                    </p>
+                </div>
+
+                <div class="subsection">
+                    <h3>Technical Drawings</h3>
+                    <p>
+                        Drawing files provide two-dimensional representations
+                        of parts and assemblies, including detailed views,
+                        dimensions, and annotations required for technical
+                        documentation and manufacturing.
+                    </p>
+                </div>
+
+                <div class="subsection">
+                    <h3>Project Experience</h3>
+
+                    <p><strong>Automotive Modeling</strong></p>
+                    <p>
+                        My automotive modeling experience includes supercars,
+                        sedans, SUVs, GT cars, and Formula 1 vehicles. These
+                        projects involve a wide range of modeling techniques,
+                        including 2D and 3D sketching, spline curves, surface
+                        modeling, G⁰/G¹/G² continuity, zebra-strip analysis,
+                        curvature evaluation, extrusion, lofting, sweeping,
+                        cutting, revolving, splitting, extending, knitting,
+                        patterning, mirroring, material assignment, and rendering.
+                    </p>
+
+                    <p><strong>Aerial Vehicle Modeling</strong></p>
+                    <p>
+                        My aerial vehicle projects include commercial aircraft,
+                        fighter jets, and quadcopters. These projects involve
+                        techniques similar to those used in automotive modeling,
+                        with particular attention to complex aerodynamic
+                        surfaces and component geometry.
+                    </p>
+
+                    <p><strong>Mechanical Component Modeling</strong></p>
+                    <p>
+                        My mechanical modeling projects include turbofan and
+                        turbojet engines, pistons, cylinders, V-12 engines,
+                        spark plugs, suspension systems, wind turbines,
+                        wheel rims, aircraft wings, and propellers. These
+                        projects involve individual component modeling as
+                        well as multi-component assemblies.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 / ANSYS -->
+        <section class="content-section" id="ansys">
+            <div class="container">
+                <div class="section-number">03 / ANSYS WORKBENCH</div>
+                <h2>Engineering Simulation & Computational Analysis</h2>
+
+                <p>
+                    My experience with ANSYS Workbench includes geometry
+                    preparation, structural analysis, vibration analysis,
+                    explicit dynamic simulations, and computational
+                    fluid dynamics (CFD).
+                </p>
+
+                <div class="subsection">
+                    <h3>Geometry Preparation</h3>
+                    <ul>
+                        <li><strong>DesignModeler:</strong> Parametric geometry creation and editing within ANSYS.</li>
+                        <li><strong>SpaceClaim:</strong> Direct and flexible geometry modeling for rapid creation and modification of CAD models.</li>
+                    </ul>
+                </div>
+
+                <div class="subsection">
+                    <h3>Analysis Modules</h3>
+                    <ul>
+                        <li><strong>Static Structural:</strong> Analysis of structural stresses, strains, and deformations under static loading conditions.</li>
+                        <li><strong>Modal Analysis:</strong> Determination of natural frequencies and mode shapes for structural vibration analysis.</li>
+                        <li><strong>Explicit Dynamics:</strong> Simulation of transient physical events, including impact and crash scenarios.</li>
+                        <li><strong>Fluent (Fluid Flow):</strong> Computational fluid dynamics analysis of fluid behavior and flow-related phenomena around objects and within engineering systems.</li>
+                    </ul>
+                </div>
+
+                    <div class="subsection">
+                        <h3>Project Experience</h3>
+                        <ul>
+                            <li>Validation of an MSc thesis code for calculating plate natural frequencies using Isogeometric Analysis (IGA).</li>
+                            <li>Validation of a numerical code for homogeneous beam modal analysis.</li>
+                            <li>Stress, strain, and deformation analysis of wheel rims.</li>
+                            <li>Stress, strain, and deformation analysis of gears and shafts.</li>
+                            <li>Modal analysis of aircraft wings.</li>
+                            <li>Modal analysis of aerial vehicle propellers.</li>
+                            <li>Dynamic analysis of simplified automotive crash scenarios.</li>
+                            <li>Explicit dynamic analysis of rotating gears in contact.</li>
+                            <li>CFD analysis of simplified aircraft wings under airflow.</li>
+                            <li>CFD analysis of wind turbine blades.</li>
+                        </ul>
+                    </div>
+            </div>
+        </section>
+
+            <!-- 04 / ABAQUS -->
+            <section class="content-section" id="abaqus">
+                <div class="container">
+                    <div class="section-number">04 / ABAQUS</div>
+                    <h2>Finite Element Analysis & Fracture Mechanics</h2>
+            
+                    <p>
+                        My ABAQUS experience includes numerical code validation,
+                        heat transfer analysis, and fracture mechanics simulations
+                        involving cracked structures.
+                    </p>
+            
+                    <div class="subsection">
+                        <h3>Project Experience</h3>
+                        <ul>
+                            <li>Validation of a numerical code for steady-state heat transfer analysis of homogeneous two-dimensional plates using Constant Strain Triangle (CST) and quadrilateral (Q4) elements.</li>
+                            <li>Fracture analysis of a plate containing an edge crack.</li>
+                            <li>Failure analysis of a cylinder containing three different types of cracks.</li>
+                            <li>Fracture analysis of two cracked plates connected by an adhesive layer.</li>
+                        </ul>
+                    </div>
+                </div>
+        </section>
+
+        <!-- 05 / Blender -->
+        <section class="content-section" id="blender">
+            <div class="container">
+                <div class="section-number">05 / BLENDER</div>
+                <h2>3D Modeling, Texturing & Rendering</h2>
+
+                <p>
+                    Blender is my primary tool for 3D modeling, digital
+                    sculpting, texturing, and rendering.
+                </p>
+
+                <p>
+                    My modeling experience covers a wide range of subjects,
+                    including supercars, GT cars, SUVs, Formula 1 cars,
+                    fighter jets, commercial aircraft, fantasy buildings,
+                    pirate ships, gazebos, old carts, barrels, ropes,
+                    and historical objects such as war cannons.
+                </p>
+
+                <p>
+                    My workflow involves different modeling approaches,
+                    including low-, mid-, and high-poly modeling, as well
+                    as digital sculpting for character and head modeling.
+                    I also work with UV editing, material creation, coloring,
+                    and rendering to produce detailed visual presentations.
+                </p>
+
+                <p>
+                    In addition to modeling and rendering, I have experience
+                    with Blender's physics and force-field simulations.
+                    These include simulating ship sails and flags moving
+                    in the wind, fabric draping over objects, and ocean
+                    surface motion.
+                </p>
+            </div>
+        </section>
+
+        <!-- 06 / Python -->
+        <section class="content-section" id="python">
+            <div class="container">
+                <div class="section-number">06 / PYTHON</div>
+                <h2>Machine Learning & Deep Learning</h2>
+
+                <p>
+                    My Python experience covers both traditional machine
+                    learning and deep learning, including model implementation,
+                    data processing, and numerical computation.
+                </p>
+
+                <div class="subsection">
+                    <h3>Machine Learning</h3>
+
+                    <p>
+                        Machine Learning (ML) is a subset of Artificial
+                        Intelligence (AI) that enables computers to identify
+                        patterns in data and make predictions or decisions
+                        without requiring explicitly programmed rules
+                        for every task.
+                    </p>
+
+                    <p><strong>Supervised Learning — Regression</strong></p>
+                    <ul>
+                        <li>Simple Linear Regression</li>
+                        <li>Simple Nonlinear Regression</li>
+                        <li>Multiple Linear Regression</li>
+                        <li>Multiple Nonlinear Regression</li>
+                    </ul>
+
+                    <p><strong>Supervised Learning — Classification</strong></p>
+                    <ul>
+                        <li>Logistic Regression</li>
+                        <li>Support Vector Machines (SVM)</li>
+                        <li>Decision Trees</li>
+                        <li>Random Forest</li>
+                        <li>Artificial Neural Networks (ANN)</li>
+                        <li>K-Nearest Neighbors (KNN)</li>
+                        <li>Naive Bayes</li>
+                    </ul>
+
+                    <p><strong>Unsupervised Learning</strong></p>
+                    <ul>
+                        <li>K-Means Clustering</li>
+                    </ul>
+
+                    <p>
+                        Model development and implementation are carried
+                        out in Python using Visual Studio Code.
+                    </p>
+                </div>
+
+                <div class="subsection">
+                    <h3>Deep Learning</h3>
+
+                    <p>
+                        My deep learning experience includes neural network
+                        development, model training, data preparation,
+                        and model evaluation.
+                    </p>
+
+                    <p><strong>Frameworks and Libraries</strong></p>
+                    <ul>
+                        <li><strong>TensorFlow:</strong> Framework for building and training neural networks.</li>
+                        <li><strong>Keras:</strong> High-level API for developing and training deep learning models.</li>
+                    </ul>
+
+                    <p><strong>Supporting Libraries</strong></p>
+                    <ul>
+                        <li><strong>NumPy:</strong> Numerical computation and array operations.</li>
+                        <li><strong>Pandas:</strong> Data manipulation and analysis.</li>
+                        <li><strong>Matplotlib:</strong> Data visualization and presentation of training results.</li>
+                        <li><strong>Scikit-learn:</strong> Data preprocessing, model evaluation, and traditional machine learning algorithms.</li>
+                    </ul>
+
+                    <p><strong>Algorithms and Techniques</strong></p>
+                    <ul>
+                        <li><strong>Callbacks:</strong> Functions executed at specific stages of model training for monitoring and customization.</li>
+                        <li><strong>Cross-Validation:</strong> A technique for evaluating model performance and generalization.</li>
+                        <li><strong>Grid Search:</strong> Systematic hyperparameter optimization through an exhaustive search over specified parameter combinations.</li>
+                        <li><strong>Random Search:</strong> Hyperparameter optimization through randomly selected parameter combinations.</li>
+                        <li><strong>One-Hot Encoding:</strong> Transformation of categorical variables into binary representations.</li>
+                        <li><strong>Data Flattening:</strong> Reshaping multidimensional data into one-dimensional vectors for neural network input.</li>
+                    </ul>
+
+                    <p>
+                        Model development and implementation are carried
+                        out in Python using Visual Studio Code and Google Colab.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07 / C Programming -->
+        <section class="content-section" id="c-programming">
+            <div class="container">
+                <div class="section-number">07 / C PROGRAMMING</div>
+                <h2>Programming Fundamentals</h2>
+
+                <p>
+                    I have acquired foundational knowledge of the C
+                    programming language, including its syntax, functions,
+                    and basic programming concepts. I initially developed
+                    these skills in preparation for contributing to a
+                    research project under the guidance of my prospective
+                    PhD supervisor. This experience strengthened my
+                    programming foundation and provided preparation for
+                    applying C to scientific and engineering problems.
+                </p>
+            </div>
+        </section>
+
+        <!-- 08 / LaTeX -->
+        <section class="content-section" id="latex">
+            <div class="container">
+                <div class="section-number">08 / LaTeX</div>
+                <h2>Technical & Academic Writing</h2>
+
+                <p>
+                    I have experience using LaTeX to prepare professional
+                    academic documents, including curriculum vitae (CVs)
+                    and scientific articles. It has been particularly
+                    useful for creating structured documents, formatting
+                    technical content, and presenting mathematical equations
+                    and scientific material with precision.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            Projects & Technical Skills | © 2026 Vahid Pasha Zanussi. All Rights Reserved.  <a href="index.html">← Back to Home</a>
+        </div>
+    </footer>
+
+</body>
+</html>

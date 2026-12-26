@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aerial Vehicles | Blender Projects | Vahid Pasha Zanussi</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            padding: 25px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero {
+            padding: 80px 0 45px;
+        }
+
+        .section-label {
+            color: #888;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .intro-text {
+            color: #aaa;
+            max-width: 850px;
+            font-size: 1.05rem;
+        }
+
+        .projects-section {
+            padding: 35px 0 80px;
+        }
+
+        .aircraft-section {
+            margin-bottom: 75px;
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .aircraft-description {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            max-width: 850px;
+        }
+
+        /* Image Slider */
+
+        .slider {
+            position: relative;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .slider-image-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 520px;
+            background: #111;
+            cursor: zoom-in;
+        }
+
+        .slider-image {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            object-position: center;
+            background: #111;
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            background: #141414;
+        }
+
+        .slider-button {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 9px 18px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .slider-button:hover {
+            background: #1d4ed8;
+        }
+
+        .slider-button:disabled {
+            background: #334155;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .slider-counter {
+            color: #aaa;
+            font-size: 0.9rem;
+            font-family: Consolas, monospace;
+        }
+
+        .slider-hint {
+            color: #777;
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 0 15px 15px;
+            background: #141414;
+        }
+
+        .note-card {
+            margin-top: 20px;
+            padding: 25px;
+            background: #141414;
+            border: 1px solid #292929;
+            border-radius: 12px;
+        }
+
+        .note-card p {
+            color: #999;
+            font-size: 0.95rem;
+        }
+
+        .note-card strong {
+            color: #ddd;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #ffffff;
+        }
+
+        footer {
+            border-top: 1px solid #222;
+            padding: 25px 0;
+            text-align: center;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        footer .back-link {
+            font-size: inherit;
+        }
+
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero {
+                padding-top: 55px;
+            }
+
+            .slider-image-link {
+                height: 320px;
+            }
+
+            .slider-controls {
+                padding: 12px;
+            }
+
+            .slider-button {
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .slider-image-link {
+                height: 250px;
+            }
+
+            .slider-controls {
+                gap: 8px;
+            }
+
+            .slider-button {
+                padding: 7px 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="container header-content">
+
+        <a href="index.html" class="logo">VAHID</a>
+        <a href="blender.html" class="back-link">← Back to Blender Projects</a>
+
+    </div>
+
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <div class="container">
+
+            <div class="section-label">
+                Blender 3D Modeling
+            </div>
+
+            <h1>Aerial Vehicles</h1>
+
+            <p class="intro-text">
+                This category showcases a collection of aircraft
+                3D modeling projects created using Blender.
+
+                The models focus on exterior geometry, aerodynamic
+                forms, proportions, and distinctive structural details.
+
+                Three selected renders are provided for each aircraft,
+                showcasing the overall design, alternative perspectives,
+                and notable details.
+            </p>
+
+        </div>
+
+    </section>
+
+    <section class="projects-section">
+
+        <div class="container">
+
+            <!-- Airbus A380 -->
+
+            <div class="aircraft-section">
+
+                <h2>Airbus A380</h2>
+
+                <p class="aircraft-description">
+                    A 3D aircraft modeling project featuring the
+                    exterior geometry and overall proportions of
+                    the Airbus A380.
+                </p>
+
+                <div class="slider" data-slider>
+
+                    <a
+                        class="slider-image-link"
+                        href="projects/blender/aerial-vehicles/Images/Airbus_A380_1.png"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Open Airbus A380 image in full size"
+                    >
+
+                        <img
+                            class="slider-image"
+                            src="projects/blender/aerial-vehicles/Images/Airbus_A380_1.png"
+                            alt="Airbus A380 3D model render"
+                        >
+
+                    </a>
+
+                    <div class="slider-controls">
+
+                        <button
+                            type="button"
+                            class="slider-button previous-button"
+                        >
+                            ← Previous
+                        </button>
+
+                        <span class="slider-counter">1 / 3</span>
+
+                        <button
+                            type="button"
+                            class="slider-button next-button"
+                        >
+                            Next →
+                        </button>
+
+                    </div>
+
+                    <p class="slider-hint">
+                        Click the image to view it in full size.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- F-22 Raptor -->
+
+            <div class="aircraft-section">
+
+                <h2>F-22 Raptor</h2>
+
+                <p class="aircraft-description">
+                    A 3D modeling project of the F-22 Raptor,
+                    showcasing its distinctive exterior geometry,
+                    aerodynamic shape, and structural details.
+                </p>
+
+                <div class="slider" data-slider>
+
+                    <a
+                        class="slider-image-link"
+                        href="projects/blender/aerial-vehicles/Images/F22_Raptor_1.png"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Open F-22 Raptor image in full size"
+                    >
+
+                        <img
+                            class="slider-image"
+                            src="projects/blender/aerial-vehicles/Images/F22_Raptor_1.png"
+                            alt="F-22 Raptor 3D model render"
+                        >
+
+                    </a>
+
+                    <div class="slider-controls">
+
+                        <button
+                            type="button"
+                            class="slider-button previous-button"
+                        >
+                            ← Previous
+                        </button>
+
+                        <span class="slider-counter">1 / 3</span>
+
+                        <button
+                            type="button"
+                            class="slider-button next-button"
+                        >
+                            Next →
+                        </button>
+
+                    </div>
+
+                    <p class="slider-hint">
+                        Click the image to view it in full size.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Source Availability Note -->
+
+            <div class="note-card">
+
+                <p>
+                    <strong>Project Availability:</strong>
+                    Only rendered preview images are included in
+                    this section. The original Blender project files
+                    and editable 3D models are not provided.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    Blender Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. |
+    <a href="blender.html" class="back-link">← Back to Blender Projects</a>
+
+</footer>
+
+<script>
+
+    // Image data for each aircraft
+
+    const sliderImages = {
+
+        "Airbus A380": [
+
+            {
+                src: "projects/blender/aerial-vehicles/Images/Airbus_A380_1.png",
+                alt: "Airbus A380 3D model render - Image 1"
+            },
+
+            {
+                src: "projects/blender/aerial-vehicles/Images/Airbus_A380_2.png",
+                alt: "Airbus A380 3D model render - Image 2"
+            },
+
+            {
+                src: "projects/blender/aerial-vehicles/Images/Airbus_A380_3.png",
+                alt: "Airbus A380 3D model render - Image 3"
+            }
+
+        ],
+
+        "F-22 Raptor": [
+
+            {
+                src: "projects/blender/aerial-vehicles/Images/F22_Raptor_1.png",
+                alt: "F-22 Raptor 3D model render - Image 1"
+            },
+
+            {
+                src: "projects/blender/aerial-vehicles/Images/F22_Raptor_2.png",
+                alt: "F-22 Raptor 3D model render - Image 2"
+            },
+
+            {
+                src: "projects/blender/aerial-vehicles/Images/F22_Raptor_3.png",
+                alt: "F-22 Raptor 3D model render - Image 3"
+            }
+
+        ]
+
+    };
+
+    // Initialize each slider independently
+
+    document.querySelectorAll("[data-slider]").forEach((slider, index) => {
+
+        const aircraftName = index === 0
+            ? "Airbus A380"
+            : "F-22 Raptor";
+
+        const images = sliderImages[aircraftName];
+
+        const image = slider.querySelector(".slider-image");
+        const imageLink = slider.querySelector(".slider-image-link");
+        const counter = slider.querySelector(".slider-counter");
+
+        const previousButton = slider.querySelector(".previous-button");
+        const nextButton = slider.querySelector(".next-button");
+
+        let currentIndex = 0;
+
+        function updateSlider() {
+
+            const currentImage = images[currentIndex];
+
+            image.src = currentImage.src;
+            image.alt = currentImage.alt;
+
+            imageLink.href = currentImage.src;
+
+            counter.textContent =
+                (currentIndex + 1) + " / " + images.length;
+
+            previousButton.disabled = currentIndex === 0;
+            nextButton.disabled = currentIndex === images.length - 1;
+        }
+
+        previousButton.addEventListener("click", () => {
+
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateSlider();
+            }
+
+        });
+
+        nextButton.addEventListener("click", () => {
+
+            if (currentIndex < images.length - 1) {
+                currentIndex++;
+                updateSlider();
+            }
+
+        });
+
+        updateSlider();
+
+    });
+
+</script>
+
+</body>
+</html>

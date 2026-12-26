@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ANSYS Modal Analysis Projects | VAHID</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #93c5fd;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            padding: 28px 0;
+            border-bottom: 1px solid #263449;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .back-link {
+            color: #93c5fd;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #60a5fa;
+        }
+
+        .page-intro {
+            padding: 55px 0 35px;
+        }
+
+        .page-intro h1 {
+            color: #ffffff;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .page-intro p {
+            color: #aab8ca;
+            max-width: 850px;
+        }
+
+        .project {
+            margin: 35px 0;
+            padding: 30px;
+            background: #172338;
+            border: 1px solid #293950;
+            border-radius: 12px;
+        }
+
+        .project h2 {
+            color: #60a5fa;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .project h3 {
+            color: #e2e8f0;
+            font-size: 17px;
+            margin: 25px 0 12px;
+        }
+
+        .project p {
+            color: #bdc9d8;
+            margin-bottom: 12px;
+        }
+
+        .geometry-image {
+            display: block;
+            width: 100%;
+            max-width: 375px;
+            height: auto;
+            object-fit: initial;
+            margin: 15px auto 25px;
+            background: #0b1424;
+            border: 1px solid #34445c;
+            border-radius: 8px;
+        }
+
+        .video-carousel {
+            position: relative;
+            width: 100%;
+            max-width: 425px;
+            margin: 18px auto;
+        }
+
+        .video-frame {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            overflow: hidden;
+        }
+
+        .video-frame video {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+        }
+
+        .video-frame video[hidden] {
+            display: none;
+        }
+
+        #carousel-project-02 .video-frame video {
+            width: 100%;
+            max-width: 425px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .video-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .video-navigation button {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            padding: 9px 17px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .video-navigation button:hover {
+            background: #1d4ed8;
+        }
+
+        .video-navigation button:disabled {
+            background: #475569;
+            cursor: not-allowed;
+        }
+
+        .video-label {
+            color: #cbd5e1;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .software {
+            margin: 35px 0 55px;
+            padding: 25px 30px;
+            background: #172338;
+            border: 1px solid #293950;
+            border-radius: 12px;
+        }
+
+        .software h2 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+        }
+
+        .software ul {
+            padding-left: 22px;
+            color: #bdc9d8;
+        }
+
+        footer {
+            border-top: 1px solid #263449;
+            padding: 25px 0;
+            text-align: center;
+            color: #8292a8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: 92%;
+            }
+
+            .project {
+                padding: 20px;
+            }
+
+            .page-intro h1 {
+                font-size: 26px;
+            }
+
+            .project h2 {
+                font-size: 20px;
+            }
+
+            .video-navigation button {
+                padding: 8px 11px;
+                font-size: 12px;
+            }
+
+            .video-label {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">VAHID</div>
+
+            <a class="back-link" href="ansys.html">
+                &larr; Back to ANSYS Projects
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+
+            <h1>ANSYS Modal Analysis Projects</h1>
+
+            <p>
+                This section presents two modal analysis projects performed
+                using ANSYS Workbench. The projects focus on identifying the
+                natural frequencies and corresponding mode shapes of aircraft
+                wings to investigate their dynamic characteristics and
+                vibration behavior.
+            </p>
+
+        </section>
+
+        <!-- PROJECT 01 -->
+        <section class="project">
+
+            <h2>Project 01 – Single-Engine Aircraft Wing</h2>
+
+            <h3>Project Overview</h3>
+
+            <p>
+                This project performs a modal analysis of a single-engine
+                aircraft wing using ANSYS Workbench. The objective is to
+                extract and visualize the natural vibration modes of the wing
+                and investigate its dynamic characteristics.
+            </p>
+
+            <h3>Geometry</h3>
+
+            <p>
+                The 3D geometry was modeled in ANSYS SpaceClaim and imported
+                into ANSYS Workbench for modal analysis.
+            </p>
+
+            <img
+                class="geometry-image"
+                src="projects/ansys/modal/Project_01/geometry.png"
+                alt="Single-Engine Aircraft Wing Geometry"
+                loading="lazy"
+            >
+
+            <h3>Simulation Results</h3>
+
+            <p>
+                The first five natural vibration mode shapes are presented
+                through the following animations.
+            </p>
+
+            <div class="video-carousel" id="carousel-project-01">
+
+                <div class="video-frame">
+
+                    <video
+                        class="mode-video"
+                        src="projects/ansys/modal/Project_01/mode-1.mp4"
+                        controls
+                        muted
+                        playsinline
+                        preload="auto"
+                        data-title="Mode 1"
+                    ></video>
+
+                    <video
+                        class="mode-video"
+                        src="projects/ansys/modal/Project_01/mode-2.mp4"
+                        controls
+                        muted
+                        playsinline
+                        preload="auto"
+                        data-title="Mode 2"
+                        hidden
+                    ></video>
+
+                    <video
+                        class="mode-video"
+                        src="projects/ansys/modal/Project_01/mode-3.mp4"
+                        controls
+                        muted
+                        playsinline
+                        preload="auto"
+                        data-title="Mode 3"
+                        hidden
+                    ></video>
+
+                    <video
+                        class="mode-video"
+                        src="projects/ansys/modal/Project_01/mode-4.mp4"
+                        controls
+                        muted
+                        playsinline
+                        preload="auto"
+                        data-title="Mode 4"
+                        hidden
+                    ></video>
+
+                    <video
+                        class="mode-video"
+                        src="projects/ansys/modal/Project_01/mode-5.mp4"
+                        controls
+                        muted
+                        playsinline
+                        preload="auto"
+                        data-title="Mode 5"
+                        hidden
+                    ></video>
+
+                </div>
+
+                <div class="video-navigation">
+
+                    <button
+                        type="button"
+                        class="previous-video"
+                        onclick="changeMode('carousel-project-01', -1)"
+                        disabled
+                    >
+                        &larr; Previous
+                    </button>
+
+                    <span class="video-label">
+                        <span class="current-video">1</span> /
+                        <span class="total-videos">5</span>
+                        &nbsp;–&nbsp;
+                        <span class="video-title">Mode 1</span>
+                    </span>
+
+                    <button
+                        type="button"
+                        class="next-video"
+                        onclick="changeMode('carousel-project-01', 1)"
+                    >
+                        Next &rarr;
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECT 02 -->
+        <section class="project">
+
+            <h2>Project 02 – Twin-Engine Aircraft Wing</h2>
+
+            <h3>Project Overview</h3>
+
+            <p>
+                This project performs a modal analysis of a twin-engine
+                aircraft wing using ANSYS Workbench. The objective is to
+                extract and visualize the natural vibration modes of the wing
+                and investigate its dynamic characteristics.
+            </p>
+
+            <h3>Geometry</h3>
+
+            <p>
+                The 3D geometry was modeled in ANSYS SpaceClaim and imported
+                into ANSYS Workbench for modal analysis.
+            </p>
+
+            <img
+                class="geometry-image"
+                src="projects/ansys/modal/Project_02/geometry.png"
+                alt="Twin-Engine Aircraft Wing Geometry"
+                loading="lazy"
+            >
+
+            <h3>Simulation Results</h3>
+
+            <p>
+                The first five natural vibration mode shapes are presented
+                through the following animations.
+            </p>
+
+            <div class="video-carousel" id="carousel-project-02">
+
+                <div class="video-frame">
+
+                    <video
+                        class="mode-video"
+                        src="projects/ansys/modal/Project_02/mode-1.mp4"
+                        controls
+                        muted
+                        playsinline
+                        preload="auto"
+                        data-title="Mode 1"
+                    ></video>
+
+                    <video
+                        class="mode-video"
+                        src="projects/ansys/modal/Project_02/mode-2.mp4"
+                        controls
+                        muted
+                        playsinline
+                        preload="auto"
+                        data-title="Mode 2"
+                        hidden
+                    ></video>
+
+                    <video
+                        class="mode-video"
+                        src="projects/ansys/modal/Project_02/mode-3.mp4"
+                        controls
+                        muted
+                        playsinline
+                        preload="auto"
+                        data-title="Mode 3"
+                        hidden
+                    ></video>
+
+                    <video
+                        class="mode-video"
+                        src="projects/ansys/modal/Project_02/mode-4.mp4"
+                        controls
+                        muted
+                        playsinline
+                        preload="auto"
+                        data-title="Mode 4"
+                        hidden
+                    ></video>
+
+                    <video
+                        class="mode-video"
+                        src="projects/ansys/modal/Project_02/mode-5.mp4"
+                        controls
+                        muted
+                        playsinline
+                        preload="auto"
+                        data-title="Mode 5"
+                        hidden
+                    ></video>
+
+                </div>
+
+                <div class="video-navigation">
+
+                    <button
+                        type="button"
+                        class="previous-video"
+                        onclick="changeMode('carousel-project-02', -1)"
+                        disabled
+                    >
+                        &larr; Previous
+                    </button>
+
+                    <span class="video-label">
+                        <span class="current-video">1</span> /
+                        <span class="total-videos">5</span>
+                        &nbsp;–&nbsp;
+                        <span class="video-title">Mode 1</span>
+                    </span>
+
+                    <button
+                        type="button"
+                        class="next-video"
+                        onclick="changeMode('carousel-project-02', 1)"
+                    >
+                        Next &rarr;
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SOFTWARE -->
+        <section class="software">
+
+            <h2>Software</h2>
+
+            <ul>
+                <li>ANSYS Workbench – Modal Analysis</li>
+                <li>ANSYS SpaceClaim – 3D Geometry Modeling</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            ANSYS Simulation Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. | <a href="ansys.html"
+              style="color: #93c5fd; text-decoration: none;"
+              onmouseover="this.style.color='#60a5fa'"
+              onmouseout="this.style.color='#93c5fd'">← Back to ANSYS Projects</a>
+        </div>
+    </footer>
+
+    <script>
+        function changeMode(carouselId, direction) {
+
+            const carousel = document.getElementById(carouselId);
+
+            const videos = carousel.querySelectorAll(".mode-video");
+
+            const currentLabel =
+                carousel.querySelector(".current-video");
+
+            const titleLabel =
+                carousel.querySelector(".video-title");
+
+            const previousButton =
+                carousel.querySelector(".previous-video");
+
+            const nextButton =
+                carousel.querySelector(".next-video");
+
+            let currentIndex = Array.from(videos).findIndex(
+                video => !video.hidden
+            );
+
+            if (currentIndex === -1) {
+                currentIndex = 0;
+            }
+
+            const nextIndex = currentIndex + direction;
+
+            if (nextIndex < 0 || nextIndex >= videos.length) {
+                return;
+            }
+
+            // Pause the currently displayed video.
+            videos[currentIndex].pause();
+
+            // Hide the current video.
+            videos[currentIndex].hidden = true;
+
+            // Display the selected video.
+            videos[nextIndex].hidden = false;
+
+            // Update video information.
+            currentLabel.textContent = nextIndex + 1;
+
+            titleLabel.textContent =
+                videos[nextIndex].dataset.title;
+
+            // Update navigation buttons.
+            previousButton.disabled = nextIndex === 0;
+
+            nextButton.disabled =
+                nextIndex === videos.length - 1;
+
+            // Play the newly selected video.
+            videos[nextIndex].play().catch(() => {});
+        }
+
+    </script>
+
+</body>
+</html>

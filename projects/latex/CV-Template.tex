@@ -1,0 +1,538 @@
+\documentclass{article}
+
+\makeatletter
+
+\newif\if@line
+\newif\if@margin
+\@linetrue
+\@marginfalse
+
+\nofiles
+
+% Name and address layout
+\def\@printcentername{\begingroup
+  \leavevmode\hbox to \textwidth{\hfil\@tablebox{\namefont\@name}\hfil}\par
+  \@ifundefined{@addressone}{%
+  }{%
+    \@ifundefined{@addresstwo}{
+      \leavevmode\hbox to \textwidth{\hfil\@tablebox{\@addressone}\hfil}\par
+    }{
+      \leavevmode\hbox to \textwidth{\@tablebox{\@addressone}\hfil
+                                     \@tablebox{\@addresstwo}}\par
+    }%
+  }%
+\endgroup}
+
+\def\namefont{\large\bf}
+\def\@linename{\begingroup
+  \def\\{, }
+  {\namefont\@name}
+  \vskip 2pt
+  \fullline
+  \vskip 2pt
+  \@ifundefined{@addressone}{%
+  }{%
+    \leavevmode\hbox to \textwidth
+      {\hfill\vbox{\hbox{\@addressone}
+                   \hbox{\@addresstwo}
+                  }%
+      }\par
+  }
+\endgroup}
+
+\let\print@name\relax
+\def\ds@centered{\ifx\print@name\relax\let\print@name\@printcentername\fi}
+\def\ds@line{\ifx\print@name\relax\let\print@name\@linename\fi}
+
+% Section dimensions and spacing
+\def\sectionfont{\bf}
+\newdimen\sectionwidth
+\newskip\sectionskip
+\newdimen\resumewidth
+
+\resumewidth=6.5in
+\sectionskip=3.5ex plus 1ex minus -.2ex
+
+\def\newsectionwidth#1{%
+                     \sectionwidth=#1
+                     \textwidth=\resumewidth
+                     \advance\textwidth-\sectionwidth
+                     \hsize=\textwidth
+                     \hoffset=\sectionwidth
+}
+
+% Section titles in the left margin
+\def\boxed@sectiontitle#1{%
+  \ifx\\\@tabcr
+    \@stopfield
+   \else
+     \@@par
+  \fi
+  \begingroup
+  \everypar={}%
+  \def\par{\@@par}%
+  \let\\=\@normalcr
+  \addpenalty{\@secpenalty}
+  \addvspace{\sectionskip}
+  \hbox to 0pt{%
+    \hss
+    \vtop to 0pt{%
+      \leftskip=0pt
+      \hsize=\sectionwidth
+      \textwidth=\sectionwidth
+      \raggedright
+      \sectionfont
+      #1\vss
+    }%
+  }%
+  \addpenalty{-\@secpenalty}
+  \vskip-\baselineskip
+  \endgroup
+  \ifx\\\@tabcr
+    \@startline
+    \ignorespaces
+  \else
+    \vskip-\parskip
+  \fi
+}
+
+% Section titles above the section text
+\def\unboxed@sectiontitle#1{%
+  \ifx\\\@tabcr
+    \@stopfield
+   \else
+     \@@par
+  \fi
+  \begingroup
+  \everypar={}%
+  \def\par{\@@par}%
+  \def\\{ }
+  \addpenalty{\@secpenalty}
+  \addvspace{\sectionskip}
+  \hbox to 0pt{\hss\hbox to \sectionwidth{\sectionfont#1\hss}}
+  \addpenalty{-\@secpenalty}
+  \endgroup
+  \ifx\\\@tabcr
+    \@startline
+  \else
+    \vskip-\parskip
+  \fi
+  \ignorespaces
+}
+
+\let\@@section\relax
+\def\ds@overlapped{\ifx\@@section\relax\newsectionwidth{0.5in}\let
+  \@@section\unboxed@sectiontitle\fi}
+\def\ds@margin{\ifx\@@section\relax\newsectionwidth{1.3in}\let
+  \@@section\boxed@sectiontitle\fi}
+
+\if@line\ds@line\else\ds@centered\fi
+\if@margin\ds@margin\else\ds@overlapped\fi
+
+% Full-width horizontal rule
+\def\fullline{%
+  \nointerlineskip
+  \moveleft\hoffset\vbox{\hrule width\textwidth}
+  \nointerlineskip
+}
+
+% Multiline table box
+\def\@tablebox#1{\begin{tabular}[t]{@{}l@{\extracolsep{\fill}}}#1\end{tabular}}
+
+% Name
+\def\name#1{\def\@name{#1}}
+\def\@name{}
+
+% Address
+\let\@addressone\relax
+\let\@addresstwo\relax
+\def\address#1{
+  \@ifundefined{@addressone}{\def\@addressone{#1}}{\def\@addresstwo{#1}}}
+
+% Opening
+\def\opening{\def\@opening{}
+  \begingroup
+  \leftskip=-\hoffset
+  \advance\textwidth\hoffset
+  \hsize=\textwidth
+  \let\par=\@@par
+  \parindent=0pt
+  \parskip=0pt
+  \print@name
+  \endgroup
+}
+
+% Resume environment
+\newenvironment{resume}{\begingroup
+                       \@ifundefined{@opening}{\opening}{}
+}{\endgroup}
+
+% Page and paragraph dimensions
+\@secpenalty = -500
+\topmargin 0pt
+\headheight 0pt
+\headsep 0pt
+\textheight 9in
+\parindent 0pt
+\topmargin 0in
+\oddsidemargin 0pt
+\evensidemargin 0pt
+\marginparwidth 0pt
+\parindent 0pt
+\parskip \baselineskip
+\setcounter{secnumdepth}{0}
+
+\def\@listI{\leftmargin\leftmargini
+\topsep 0pt
+\parskip 0pt
+\partopsep 2pt plus 2pt
+\parsep 2pt plus 2pt
+\itemsep \parsep}
+
+\pagestyle{empty}
+\let\section\@@section
+
+\makeatother
+
+
+\usepackage{comment}
+\usepackage{pifont}
+\usepackage[latin1]{inputenc}
+\usepackage{textcomp}
+\usepackage[inline]{enumitem}
+\usepackage{multicol}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\hyphenation{}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhf{}
+\renewcommand{\labelitemii}{$\circ$}
+
+\def\changemargin#1#2{\list{}{\rightmargin#2\leftmargin#1}\item[]}
+\let\endchangemargin=\endlist
+
+\newenvironment{list1}{
+  \begin{list}{\ding{113}}{%
+      \setlength{\itemsep}{0in}
+      \setlength{\parsep}{0in} \setlength{\parskip}{0in}
+      \setlength{\topsep}{0in} \setlength{\partopsep}{0in}
+      \setlength{\leftmargin}{0.17in}}}{\end{list}}
+\newenvironment{list2}{
+  \begin{list}{$\bullet$}{%
+      \setlength{\itemsep}{0in}
+      \setlength{\parsep}{0in} \setlength{\parskip}{0in}
+      \setlength{\topsep}{0in} \setlength{\partopsep}{0in}
+      \setlength{\leftmargin}{0.2in}}}{\end{list}}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% Name %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\name{\huge V P Z\vspace*{.1in}}
+\title{CV}
+\rfoot{{\footnotesize Curriculum Vitae, V P Z, \thepage}}
+
+%%%%%%%%%%%%%%% CV %%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{resume}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 1 Contact Information %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{\sc Contact Information}
+
+\vspace{.05in}
+\begin{tabular}{@{}p{2.75in}p{2in}}
+
+\vspace{0.1cm}
+
+Street, \newline
+City, \newline
+Province, \newline
+Country
+
+&
+
+Email:\newline \href{mailto:XXXXXXXX@gmail.com}{XXXXXXXX@gmail.com}
+\newline
+Mobile : +98 (999) 999 99 99 \newline
+Birth Date: Month Day, Year \newline
+\href{https://scholar.google.com/X}{Google Scholar},
+\href{https://www.researchgate.net/profile/X}{ResearchGate},
+\href{https://linkedin.com/in/X}{LinkedIn},
+\href{https://MyEngineeringWorld.com/in/X}{Personal Website}
+
+\end{tabular}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 2 Education %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+
+\begin{changemargin}{-2.2cm}{0.1cm}
+\section{\sc Education}
+\vspace{.08in}
+
+\begin{itemize}
+
+\item {\bf University}, City, Country
+\begin{list1}
+\item[] \textbf{M.Sc.}, Field, Program, 2024-2026
+\begin{itemize}
+\item Thesis Title: XXXXXXXXX.
+\item Advisor: XXXXX XXXXXX (Prof.)
+\item GPA: XX/XX
+\end{itemize}
+\end{list1}
+
+\vspace{+10pt}
+\item {\bf University}, City, Country
+\begin{list2}
+\item[] \textbf{B.Sc.}, Field, Program, 2020-2024
+\begin{itemize}
+\item Project Title: XXXXXXXXX.
+\item Advisor: XXXXX XXXXXX (Associate Prof.)
+\item GPA: XX/XX
+\end{itemize}
+\end{list2}
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 3 Research Interests %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Research Interests}
+
+\begin{multicols}{2}
+\begin{itemize}
+\vspace{-40pt}
+\item Research Interest 1
+\item Research Interest 2
+\item Research Interest 3
+\item Research Interest 4
+\end{itemize}
+\end{multicols}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 4 Publication %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Publications}
+
+\begin{itemize}
+\item {\bf Published} (Month., Year) \\\textit{Research 1} \href{https://doi.org/10.1016/j.tws.2022.110236}{\\https://doi.org/XXXXX/XXXXXX}
+\vspace{5pt}
+\item {\bf Under Review} (Month, Year) \\\textit{Research 2}
+\vspace{5pt}
+\item {\bf In Progress} \\\textit{Research 3}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 5 Academic Achievements %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Academic Achievements}
+
+\begin{itemize}
+\item {\bf 2026} \\Achivement 1.
+\item {\bf 2025} \\Achivement 2.
+\item {\bf 2024-2025} \\Achivement 3.
+\item {\bf 2023-2024} \\Achivement 4.
+\item {\bf 2023} \\Achivement 5.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 6 Selected Projects and Research %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Selected Projects and Research}
+
+\begin{itemize}
+\item {\bf Course 1,} University, 1st semester, 2025-2026, Lecturer: {\bf Lecturer 1}
+\begin{itemize}
+\setlength\itemsep{0em}
+\item project 1.
+\item project 2.
+\item project 3.
+\end{itemize}
+
+\item {\bf Course 2,} University, 2nd semester, 2024-2025, Lecturer: {\bf Lecturer 2}
+\begin{itemize}
+\setlength\itemsep{0em}
+\item project 1.
+\item project 2.
+\item project 3.
+\end{itemize}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 7 Activities And Experiences %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Activities And Experiences}
+
+\begin{itemize}
+\item {\bf{Research Center Name}} (Academic), City, Country\\
+\begin{tabular}{@{}p{4in}p{2in}}
+Position & \hspace{1.1in} 2021-present\\
+\end{tabular}\\
+
+\item {\bf{Company Name}}, City, Country\\
+\begin{tabular}{@{}p{4in}p{2in}}
+Position & \hspace{1.1in} 2021-2023\\
+\end{tabular}\\
+
+\item {\bf{Activity Title}}, City, Country\\
+\begin{tabular}{@{}p{4in}p{2in}}
+Position & \hspace{1.1in} 2017-2018\\
+\end{tabular}\\
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 8 International Tests %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\vspace{2pt}
+\section{\sc International Tests}
+
+\begin{itemize}
+\item {\bf Test Title 1:}
+\begin{tabular}{@{}p{4in}p{2in}}
+{\bf XX/XX} & Month. Day, Year\\
+\end{tabular}
+\setlength\itemsep{0em}
+\setlength\itemsep{0em}
+\vspace{-18pt}
+
+\begin{multicols}{2}
+\begin{itemize}
+  \item Skill 1: xx
+  \item Skill 2: xx
+  \item Skill 3: xx
+  \item Skill 4: xx
+\end{itemize}
+\end{multicols}
+
+\item {\bf Test Title 2:}
+\begin{tabular}{@{}p{4in}p{2in}}
+{\bf XX/XX} & \hspace{-0.15in} Month. Day, Year\\
+\end{tabular}
+\setlength\itemsep{0em}
+\vspace{-18pt}
+\begin{multicols}{2}
+\begin{itemize}
+  \item Skill 1: xx
+  \item Skill 2: xx
+  \item Skill 3: xx
+\end{itemize}
+\end{multicols}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 9 Computer Skills %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Computer Skills}
+
+\begin{itemize}
+  \item {\bf{Programming Languages}}
+  \vspace{-10pt}
+      \begin{multicols}{2}
+      \begin{itemize}
+      \item Skill 1
+      \item Skill 2
+      \item Skill 3
+      \end{itemize}
+      \end{multicols}
+
+  \item {\bf{Engineering Softwares}}
+  \vspace{-10pt}
+      \begin{multicols}{2}
+      \begin{itemize}
+      \item Skill 1
+      \item Skill 2
+      \item Skill 3
+      \end{itemize}
+      \end{multicols}
+
+  \item {\bf{Tools}}
+  \vspace{-10pt}
+      \begin{multicols}{2}
+      \begin{itemize}
+      \item Skill 1
+      \item Skill 2
+      \item Skill 3
+      \end{itemize}
+      \end{multicols}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 10 Interships %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Internships}
+
+\begin{itemize}
+\item {\bf{Company Name 1}}, City, Country\\
+\begin{tabular}{@{}p{4in}p{2in}}
+Activity. & \hspace{1.1in} Season Year\\
+\end{tabular}
+\setlength\itemsep{0em}
+\vspace{0.1in}
+
+\item {\bf{Company Name 2}}, City, Country\\
+\begin{tabular}{@{}p{4in}p{2in}}
+Activity. & \hspace{1.1in} Season Year\\
+\end{tabular}
+\setlength\itemsep{0em}
+\vspace{0.1in}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 11 Hobbies %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc Hobbies}
+
+\begin{itemize}
+\setlength\itemsep{0em}
+\item Hobby 1
+\item Hobby 2
+\item Hobby 3
+\item Hobby 4
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%% 12 References %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\rule{\textwidth}{0.5pt}
+\section{\sc References}
+
+\begin{itemize}
+\item {\bf Name Ref 1}, (\href{mailto:xxxx@xx.xx}{xxxx@xx.xx})\\
+Title\\
+Field, Department, University, City, Country.
+\vspace{10pt}
+
+\item {\bf Name Ref 2}, (\href{mailto:xxxx@xx.xx}{xxxx@xx.xx})\\
+Title\\
+Field, Department, University, City, Country.
+\vspace{10pt}
+
+\item {\bf Name Ref 3}, (\href{mailto:xxxx@xx.xx}{xxxx@xx.xx})\\
+Title\\
+Field, Department, University, City, Country.
+\vspace{10pt}
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{changemargin}
+
+\end{resume}
+
+\end{document}

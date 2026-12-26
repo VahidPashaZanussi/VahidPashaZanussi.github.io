@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NURBS Curve Degree Elevation | MATLAB Projects</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    padding: 22px 0;
+    border-bottom: 1px solid #263449;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: #38bdf8;
+    font-size: 1.15rem;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.back-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.back-link:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    padding: 75px 0 45px;
+}
+
+.section-label {
+    color: #38bdf8;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 22px;
+    color: #f8fafc;
+}
+
+h2 {
+    font-size: 1.65rem;
+    color: #f8fafc;
+    margin-bottom: 22px;
+}
+
+h3 {
+    font-size: 1.2rem;
+    color: #f8fafc;
+    margin-bottom: 12px;
+}
+
+p {
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+.hero-text {
+    max-width: 850px;
+    font-size: 1.05rem;
+}
+
+section {
+    padding: 45px 0;
+    border-top: 1px solid #263449;
+}
+
+.content-card {
+    background: #172338;
+    border: 1px solid #293950;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+ul, ol {
+    padding-left: 22px;
+    color: #cbd5e1;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.parameter-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.parameter-table th,
+.parameter-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+}
+
+.parameter-table th {
+    color: #38bdf8;
+    font-weight: bold;
+    background: #1e293b;
+}
+
+.parameter-table td {
+    color: #cbd5e1;
+}
+
+.parameter-table tr:last-child td {
+    border-bottom: none;
+}
+
+.code-card {
+    background: #111c2e;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px 17px;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+}
+
+.file-name {
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.code-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.code-actions button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 7px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.code-actions button:hover {
+    background: #1d4ed8;
+}
+
+.code-content {
+    padding: 18px;
+    overflow-x: auto;
+    max-height: 190px;
+    transition: max-height 0.25s ease;
+}
+
+.code-card.expanded .code-content {
+    max-height: none;
+}
+
+.code-content pre {
+    margin: 0;
+    white-space: pre;
+    color: #cbd5e1;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    tab-size: 4;
+}
+
+.code-content code {
+    font-family: inherit;
+}
+
+.code-note {
+    color: #94a3b8;
+    font-size: 0.82rem;
+    padding: 0 17px 13px;
+}
+
+.project-image {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    margin: 20px auto 5px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+}
+
+figure {
+    min-width: 0;
+}
+
+figcaption {
+    color: #cbd5e1;
+    font-size: 0.9rem;
+    margin-bottom: 18px;
+}
+
+.results-note {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-bottom: 22px;
+}
+
+footer {
+    border-top: 1px solid #263449;
+    padding: 25px 0;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+footer .back-link {
+    font-size: inherit;
+}
+
+@media (max-width: 700px) {
+    .hero {
+        padding-top: 50px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .code-header {
+        align-items: flex-start;
+    }
+
+    .parameter-table th,
+    .parameter-table td {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo">VAHID</a>
+            <a href="matlab.html" class="back-link">← Back to MATLAB Projects</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- PROJECT INTRODUCTION -->
+<div class="container">
+    <div class="hero">
+        <div class="section-label">MATLAB / NURBS</div>
+        <h1>NURBS Curve Degree Elevation Algorithm</h1>
+
+        <p class="hero-text">
+            This project presents a MATLAB implementation of a
+            degree elevation algorithm for NURBS curves.
+
+            The algorithm updates the control net and corresponding
+            weighting factors to represent the original curve
+            with a higher degree while preserving its geometric shape.
+        </p>
+    </div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+    <div class="container">
+        <div class="section-label">01 / PROJECT OVERVIEW</div>
+        <h2>Overview</h2>
+
+        <div class="content-card">
+            <p>
+                The project focuses on increasing the degree of a
+                NURBS curve by updating its control net and
+                associated weighting factors.
+            </p>
+
+            <p>
+                The implementation is designed as one component
+                of a larger NURBS framework. The knot vector and
+                other required curve information must be handled
+                externally before calling the function.
+            </p>
+
+            <p>
+                The main objective is to obtain a refined control
+                net that represents the same geometric curve
+                with an increased number of control points.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section id="methodology">
+    <div class="container">
+        <div class="section-label">02 / METHODOLOGY</div>
+        <h2>Degree Elevation Algorithm</h2>
+
+        <div class="content-card">
+            <h3>Iterative Degree Elevation</h3>
+
+            <p>
+                The algorithm performs degree elevation iteratively.
+                At each iteration, the control net and weighting
+                factors are updated to accommodate an increase
+                in the curve degree.
+            </p>
+
+            <p>
+                This process continues until the desired number
+                of control points is reached.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <h3>Geometric Shape Preservation</h3>
+
+            <p>
+                The updated control net and weighting factors
+                are calculated to preserve the original geometric
+                representation of the NURBS curve.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- INPUT PARAMETERS -->
+<section id="inputs">
+    <div class="container">
+        <div class="section-label">03 / INPUT PARAMETERS</div>
+        <h2>Function Inputs</h2>
+
+        <div class="content-card">
+            <p>
+                The function requires the original control net,
+                corresponding weighting factors, and the original
+                and desired numbers of control points.
+            </p>
+
+            <table class="parameter-table">
+                <thead>
+                    <tr>
+                        <th>Input</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>B</td>
+                        <td>
+                            Original control net, provided as a
+                            one-dimensional vector containing
+                            the coordinates of the 2D control points.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>WeightingFactors</td>
+                        <td>
+                            Weighting factors associated with
+                            the original control points.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>n</td>
+                        <td>
+                            Number of control points in the
+                            original curve.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Refinedn</td>
+                        <td>
+                            Desired number of control points
+                            after degree elevation.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- OUTPUT PARAMETERS -->
+<section id="outputs">
+    <div class="container">
+        <div class="section-label">04 / OUTPUT PARAMETERS</div>
+        <h2>Function Outputs</h2>
+
+        <div class="content-card">
+            <p>
+                The function returns the updated control net
+                and weighting factors corresponding to the
+                degree-elevated NURBS curve.
+            </p>
+
+            <table class="parameter-table">
+                <thead>
+                    <tr>
+                        <th>Output</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>RefinedControlNet</td>
+                        <td>
+                            Updated control net corresponding
+                            to the elevated-degree curve.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>RefinedWeightingFactors</td>
+                        <td>
+                            Updated weighting factors associated
+                            with the refined control points.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- MATLAB IMPLEMENTATION -->
+<section id="implementation">
+    <div class="container">
+        <div class="section-label">05 / MATLAB IMPLEMENTATION</div>
+        <h2>Source Code</h2>
+
+        <p>
+            The degree elevation algorithm is implemented
+            in the following MATLAB function.
+        </p>
+
+        <div class="code-card">
+            <div class="code-header">
+                <span class="file-name">
+                    Generating_Refined_ControlNet_And_Weights_RBSCDE.m
+                </span>
+
+                <div class="code-actions">
+                    <button class="expand-btn" onclick="toggleCode(this)">Expand</button>
+                    <button onclick="copyCode(this)">Copy</button>
+                </div>
+            </div>
+
+            <div class="code-content">
+                <pre><code>
+                  
+function [RefinedControlNet,RefinedWeightingFactors]=Generating_Refined_ControlNet_And_Weights_RBSCDE(B,WeightingFactors,n,Refinedn)
+
+ControlNet=zeros(n,2);
+for i=1:n
+    
+    ControlNet(i,:) = B((i-1)*2+1:i*2);
+    
+end
+
+
+while Refinedn-n~=0
+
+    RefinedB=zeros(n+1,2);
+    RefinedWeightingFactors=zeros(n+1,1);
+
+
+    RefinedB(1,:)=ControlNet(1,:);
+    RefinedWeightingFactors(1)=WeightingFactors(1);
+
+    for i=2:n
+
+        Alpha=(i-1)/n;
+
+        Numerator=Alpha*WeightingFactors(i-1)*ControlNet(i-1,:)+(1-Alpha)*WeightingFactors(i)*ControlNet(i,:);
+        Denominator=Alpha*WeightingFactors(i-1)+(1-Alpha)*WeightingFactors(i);
+        RefinedB(i,:)=Numerator/Denominator;
+
+        RefinedWeightingFactors(i)=Denominator;
+
+    end
+
+    RefinedB(n+1,:)=ControlNet(n,:);
+    RefinedWeightingFactors(n+1)=WeightingFactors(n);
+    
+    ControlNet=RefinedB;
+    WeightingFactors=RefinedWeightingFactors;
+    
+    [n,~]=size(ControlNet);
+
+end
+
+
+RefinedWeightingFactors=RefinedWeightingFactors';
+
+RefinedControlNet=zeros(1,2*Refinedn);
+for i=1:Refinedn
+    
+   RefinedControlNet((i-1)*2+1:i*2) = RefinedB(i,:);
+    
+end  
+                </code></pre>
+            </div>
+
+            <div class="code-note">MATLAB source code</div>
+        </div>
+    </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section id="requirements">
+    <div class="container">
+        <div class="section-label">06 / REQUIREMENTS</div>
+        <h2>Requirements and Limitations</h2>
+
+        <div class="content-card">
+            <p>
+                Before calling the function, the user must prepare
+                the original control net and its corresponding
+                weighting factors.
+            </p>
+
+            <ul>
+                <li>
+                    The implementation is designed for
+                    two-dimensional NURBS curves.
+                </li>
+
+                <li>
+                    The desired number of control points
+                    must be greater than the original number.
+                </li>
+
+                <li>
+                    The knot vector must be handled externally.
+                </li>
+
+                <li>
+                    The original curve degree must be handled
+                    externally.
+                </li>
+
+                <li>
+                    The user is responsible for determining
+                    the appropriate input parameters from
+                    the NURBS curve definition.
+                </li>
+            </ul>
+
+            <p style="margin-top: 18px;">
+                <strong>Note:</strong> This function is designed
+                as a component of a larger NURBS implementation
+                and does not independently handle the complete
+                curve definition.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- RUNNING THE CODE -->
+<section id="execution">
+    <div class="container">
+        <div class="section-label">07 / EXECUTION</div>
+        <h2>Running the Code</h2>
+
+        <div class="content-card">
+            <ol>
+                <li>
+                    Open
+                    <strong>
+                        Generating_Refined_ControlNet_And_Weights_RBSCDE.m
+                    </strong>
+                    in MATLAB.
+                </li>
+
+                <li>
+                    Prepare the original control net and its
+                    corresponding weighting factors.
+                </li>
+
+                <li>
+                    Determine the original and desired numbers
+                    of control points from the NURBS curve definition.
+                </li>
+
+                <li>
+                    Call the function with the required inputs
+                    to obtain the updated control net and
+                    weighting factors.
+                </li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+    <div class="container">
+        <div class="section-label">08 / RESULTS</div>
+        <h2>Degree Elevation Results</h2>
+
+        <p class="results-note">
+            The following figure compares the original NURBS
+            curve with its degree-elevated representation,
+            illustrating the preservation of the geometric shape.
+        </p>
+
+        <div class="content-card">
+            <h3>Original and Degree-Elevated NURBS Curve</h3>
+
+            <figure>
+                <img
+                    class="project-image"
+                    src="projects/matlab/nurbs-curve-degree-elevation/results/Degree-Elevation-Example.png"
+                    alt="Comparison of original and degree-elevated NURBS curves">
+
+                <figcaption>
+                    Comparison of the original NURBS curve
+                    and its degree-elevated representation.
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        MATLAB Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. |
+        <a href="matlab.html" class="back-link">← Back to MATLAB Projects</a>
+    </div>
+</footer>
+
+<script>
+function toggleCode(button) {
+    const card = button.closest(".code-card");
+    card.classList.toggle("expanded");
+
+    button.textContent = card.classList.contains("expanded")
+        ? "Collapse"
+        : "Expand";
+}
+
+async function copyCode(button) {
+    const card = button.closest(".code-card");
+    const code = card.querySelector("code").textContent;
+
+    try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+            button.textContent = "Copy";
+        }, 1500);
+    } catch (error) {
+        const textArea = document.createElement("textarea");
+        textArea.value = code;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        textArea.remove();
+
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+            button.textContent = "Copy";
+        }, 1500);
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,522 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANSYS Static Structural | VAHID</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      line-height: 1.7;
+    }
+
+    a {
+      color: #60a5fa;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #93c5fd;
+    }
+
+    header {
+      border-bottom: 1px solid #222;
+    }
+
+    .header-content {
+      max-width: 1100px;
+      margin: auto;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .back-link {
+      color: #93c5fd;
+      font-size: 14px;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: #60a5fa;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 45px 24px;
+    }
+
+    .page-title {
+      margin-bottom: 12px;
+      color: #f8fafc;
+      font-size: 32px;
+    }
+
+    .page-description {
+      color: #94a3b8;
+      max-width: 850px;
+      margin-bottom: 35px;
+    }
+
+    .project-card {
+      background: #172338;
+      border: 1px solid #293950;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 35px;
+    }
+
+    .project-card h2 {
+      color: #60a5fa;
+      font-size: 23px;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    .project-card h3 {
+      color: #e2e8f0;
+      font-size: 18px;
+      margin-top: 28px;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: #cbd5e1;
+    }
+
+    .software {
+      color: #94a3b8;
+      padding-left: 20px;
+    }
+
+    .geometry-image {
+      display: block;
+      width: 100%;
+      max-width: 375px;
+      height: auto;
+      margin: 18px auto;
+      border-radius: 8px;
+      border: 1px solid #293950;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      max-width: 425px;
+      margin: 18px auto;
+    }
+
+    .video-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: initial;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+    }
+
+    .video-frame video[hidden] {
+      display: none;
+    }
+
+    .video-caption {
+        color: #cbd5e1;
+        font-size: 14px;
+        text-align: center;
+        margin-top: 12px;
+    }
+
+    .video-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-top: 12px;
+    }
+    
+    .video-navigation button {
+        background: #2563eb;
+        color: #ffffff;
+        border: none;
+        padding: 9px 17px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background 0.2s ease;
+    }
+    
+    .video-navigation button:hover {
+        background: #1d4ed8;
+    }
+    
+    .video-navigation button:disabled {
+        background: #475569;
+        cursor: not-allowed;
+    }
+    
+    .video-counter {
+        color: #cbd5e1;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    footer {
+      border-top: 1px solid #222;
+      color: #666;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 650px) {
+      .header-content {
+        padding: 18px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .back-link {
+        font-size: 12px;
+      }
+
+      .container {
+        padding: 30px 16px;
+      }
+
+      .project-card {
+        padding: 20px;
+      }
+
+      .page-title {
+        font-size: 26px;
+      }
+
+      .project-card h2 {
+        font-size: 20px;
+      }
+
+      .video-navigation button {
+          padding: 8px 11px;
+          font-size: 12px;
+      }
+      
+      .video-caption {
+          font-size: 12px;
+      }
+      
+      .video-counter {
+          font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="logo">VAHID</div>
+    <a class="back-link" href="ansys.html">
+      ← Back to ANSYS Projects
+    </a>
+  </div>
+</header>
+
+<main class="container">
+
+  <h1 class="page-title">ANSYS Static Structural Analysis</h1>
+
+  <p class="page-description">
+    This page presents two static structural analysis projects performed
+    using ANSYS Workbench. The projects investigate the structural response
+    of mechanical components under static loading conditions, focusing on
+    deformation and stress distributions.
+  </p>
+
+  <!-- PROJECT 01 -->
+
+  <section class="project-card">
+
+    <h2>Project 01 – Gear-Shaft Assembly Under Torque</h2>
+
+    <p>
+      This project investigates the static structural response of an
+      assembled gear-shaft system subjected to an applied torque using
+      ANSYS Workbench. The analysis focuses on the resulting total
+      deformation and von Mises stress distribution in the assembly.
+    </p>
+
+    <h3>Model Geometry</h3>
+
+    <p>
+      The 3D geometry was modeled in SolidWorks and imported into
+      ANSYS Workbench for structural analysis.
+    </p>
+
+    <img
+      class="geometry-image"
+      src="projects/ansys/static-structural/Project_01/geometry.png"
+      alt="Gear-shaft assembly geometry"
+    >
+
+    <h3>Simulation Results</h3>
+
+    <div class="video-frame" id="gear-video-frame">
+
+      <video
+        controls
+        muted
+        playsinline
+        preload="auto"
+      >
+        <source
+          src="projects/ansys/static-structural/Project_01/total-deformation.mp4"
+          type="video/mp4"
+        >
+        Your browser does not support HTML video.
+      </video>
+
+      <video
+        controls
+        muted
+        playsinline
+        preload="auto"
+        hidden
+      >
+        <source
+          src="projects/ansys/static-structural/Project_01/von-mises-stress.mp4"
+          type="video/mp4"
+        >
+        Your browser does not support HTML video.
+      </video>
+
+      <div class="video-navigation">
+      
+          <button
+            type="button"
+            id="gear-previous"
+            onclick="changeVideo('gear', -1)"
+            disabled
+          >
+            ← Previous
+          </button>
+      
+          <span class="video-counter">
+            <span id="gear-counter">1 / 2</span>
+            &nbsp;–&nbsp;
+            <span id="gear-caption">Total Deformation</span>
+          </span>
+      
+          <button
+            type="button"
+            id="gear-next"
+            onclick="changeVideo('gear', 1)"
+          >
+            Next →
+          </button>
+      
+      </div>
+
+    </div>
+
+    <h3>Software</h3>
+
+    <ul class="software">
+      <li>ANSYS Workbench – Static Structural</li>
+      <li>SolidWorks – 3D Geometry Modeling</li>
+    </ul>
+
+  </section>
+
+
+  <!-- PROJECT 02 -->
+
+  <section class="project-card">
+
+    <h2>Project 02 – Wheel Rim Under Static Pressure</h2>
+
+    <p>
+      This project investigates the static structural response of a
+      wheel rim subjected to static pressure using ANSYS Workbench.
+      The analysis focuses on the resulting deformation of the wheel
+      rim under the applied pressure.
+    </p>
+
+    <h3>Model Geometry</h3>
+
+    <p>
+      The 3D geometry was modeled in ANSYS SpaceClaim and imported
+      into ANSYS Workbench for structural analysis.
+    </p>
+
+    <img
+      class="geometry-image"
+      src="projects/ansys/static-structural/Project_02/geometry.png"
+      alt="Automotive wheel rim geometry"
+    >
+
+    <h3>Simulation Results</h3>
+
+    <div class="video-frame" id="rim-video-frame">
+
+      <video
+        controls
+        muted
+        playsinline
+        preload="auto"
+      >
+        <source
+          src="projects/ansys/static-structural/Project_02/total-deformation-1.mp4"
+          type="video/mp4"
+        >
+        Your browser does not support HTML video.
+      </video>
+
+      <video
+        controls
+        muted
+        playsinline
+        preload="auto"
+        hidden
+      >
+        <source
+          src="projects/ansys/static-structural/Project_02/total-deformation-2.mp4"
+          type="video/mp4"
+        >
+        Your browser does not support HTML video.
+      </video>
+
+      <div class="video-navigation">
+      
+          <button
+            type="button"
+            id="rim-previous"
+            onclick="changeVideo('rim', -1)"
+            disabled
+          >
+            ← Previous
+          </button>
+      
+          <span class="video-counter">
+            <span id="rim-counter">1 / 2</span>
+            &nbsp;–&nbsp;
+            <span id="rim-caption">Total Deformation – Result 1</span>
+          </span>
+      
+          <button
+            type="button"
+            id="rim-next"
+            onclick="changeVideo('rim', 1)"
+          >
+            Next →
+          </button>
+      
+      </div>
+
+    </div>
+
+    <h3>Software</h3>
+
+    <ul class="software">
+      <li>ANSYS Workbench – Static Structural</li>
+      <li>ANSYS SpaceClaim – 3D Geometry Modeling</li>
+    </ul>
+
+  </section>
+
+</main>
+
+<footer>
+  ANSYS Simulation Projects | &copy; 2026 Vahid Pasha Zanussi. All Rights Reserved. |
+  <a href="ansys.html"
+     style="color: #93c5fd; text-decoration: none;"
+     onmouseover="this.style.color='#60a5fa'"
+     onmouseout="this.style.color='#93c5fd'">← Back to ANSYS Projects</a>
+</footer>
+
+<script>
+  const videoData = {
+    gear: {
+      current: 0,
+      captions: [
+        "Total Deformation",
+        "Von Mises Stress"
+      ]
+    },
+
+    rim: {
+      current: 0,
+      captions: [
+        "Total Deformation – Result 1",
+        "Total Deformation – Result 2"
+      ]
+    }
+  };
+
+  function changeVideo(project, direction) {
+    const data = videoData[project];
+
+    const frame = document.getElementById(project + "-video-frame");
+    const videos = frame.querySelectorAll("video");
+
+    const caption = document.getElementById(project + "-caption");
+    const counter = document.getElementById(project + "-counter");
+
+    const previousButton = document.getElementById(project + "-previous");
+    const nextButton = document.getElementById(project + "-next");
+
+    const currentIndex = Array.from(videos).findIndex(video => !video.hidden);
+
+    const nextIndex = currentIndex + direction;
+
+    if (nextIndex < 0 || nextIndex >= videos.length) {
+        return;
+    }
+
+    videos[currentIndex].pause();
+    videos[currentIndex].hidden = true;
+
+    videos[nextIndex].hidden = false;
+
+    data.current = nextIndex;
+
+    caption.textContent = data.captions[data.current];
+    counter.textContent =
+        (data.current + 1) + " / " + videos.length;
+
+    previousButton.disabled = data.current === 0;
+    nextButton.disabled = data.current === videos.length - 1;
+
+    // Play the newly selected video.
+    videos[nextIndex].play();
+  }
+</script>
+
+</body>
+</html>

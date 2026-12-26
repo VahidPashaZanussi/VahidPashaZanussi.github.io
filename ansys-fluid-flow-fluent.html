@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ANSYS Fluid Flow – Fluent Projects | VAHID</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.7;
+        }
+
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #93c5fd;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        header {
+            padding: 28px 0;
+            border-bottom: 1px solid #263449;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .back-link {
+            color: #93c5fd;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #60a5fa;
+        }
+
+        .page-intro {
+            padding: 55px 0 35px;
+        }
+
+        .page-intro h1 {
+            color: #ffffff;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .page-intro p {
+            color: #aab8ca;
+            max-width: 850px;
+        }
+
+        .project {
+            margin: 35px 0;
+            padding: 30px;
+            background: #172338;
+            border: 1px solid #293950;
+            border-radius: 12px;
+        }
+
+        .project h2 {
+            color: #60a5fa;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .project h3 {
+            color: #e2e8f0;
+            font-size: 17px;
+            margin: 25px 0 12px;
+        }
+
+        .project p {
+            color: #bdc9d8;
+            margin-bottom: 12px;
+        }
+
+        .geometry-image {
+            display: block;
+            width: 100%;
+            max-width: 375px;
+            aspect-ratio: 1 / 1;
+            height: auto;
+            object-fit: contain;
+            margin: 15px auto 25px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+        }
+
+        .video-container {
+            width: 100%;
+            max-width: 425px;
+            margin: 18px auto;
+        }
+
+        .video-frame {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            overflow: hidden;
+        }
+
+	.video-frame video {
+    	    display: block;
+    	    width: 100%;
+    	    height: 100%;
+    	    object-fit: cover;
+    	    background: transparent;
+    	    border: none;
+    	    border-radius: 0;
+	}
+
+        .video-caption {
+            color: #cbd5e1;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .software {
+            margin: 35px 0 55px;
+            padding: 25px 30px;
+            background: #172338;
+            border: 1px solid #293950;
+            border-radius: 12px;
+        }
+
+        .software h2 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+        }
+
+        .software ul {
+            padding-left: 22px;
+            color: #bdc9d8;
+        }
+
+        footer {
+            border-top: 1px solid #263449;
+            padding: 25px 0;
+            text-align: center;
+            color: #8292a8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .container {
+                width: 92%;
+            }
+
+            .project {
+                padding: 20px;
+            }
+
+            .page-intro h1 {
+                font-size: 26px;
+            }
+
+            .project h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">VAHID</div>
+
+            <a class="back-link" href="ansys.html">
+                &larr; Back to ANSYS Projects
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="page-intro">
+
+            <h1>ANSYS Fluid Flow – Fluent Projects</h1>
+
+            <p>
+                This section presents two computational fluid dynamics (CFD)
+                projects performed using ANSYS Fluent. The projects investigate
+                airflow around a twin-engine aircraft wing, focusing on flow
+                behavior and aerodynamic effects associated with the presence
+                or absence of winglets.
+            </p>
+
+        </section>
+
+        <!-- PROJECT 01 -->
+        <section class="project">
+
+            <h2>Project 01 – Twin-Engine Aircraft Wing with Winglets</h2>
+
+            <h3>Project Overview</h3>
+
+            <p>
+                This project investigates the airflow around a twin-engine
+                aircraft wing equipped with winglets using ANSYS Fluent.
+                The simulation visualizes the airflow behavior around the
+                wing and its winglet, providing insight into the flow
+                characteristics of the winglet-equipped configuration.
+            </p>
+
+            <h3>Geometry</h3>
+
+            <p>
+                The 3D geometry was modeled in ANSYS SpaceClaim and prepared
+                for the computational fluid dynamics (CFD) simulation.
+            </p>
+
+            <img
+                class="geometry-image"
+                src="projects/ansys/fluid-flow-fluent/Project_01/geometry.png"
+                alt="Twin-Engine Aircraft Wing with Winglets Geometry"
+                loading="lazy"
+            >
+
+            <h3>Simulation Results</h3>
+
+            <p>
+                The airflow behavior around the wing and winglet is presented
+                through the following animation.
+            </p>
+
+            <div class="video-container">
+
+                <div class="video-frame">
+
+                    <video
+                        src="projects/ansys/fluid-flow-fluent/Project_01/air-current.mp4"
+                        controls
+                        muted
+                        playsinline
+                        preload="auto"
+                    ></video>
+
+                </div>
+
+                <div class="video-caption">
+                    Airflow Visualization – Wing with Winglets
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECT 02 -->
+        <section class="project">
+
+            <h2>Project 02 – Twin-Engine Aircraft Wing without Winglets</h2>
+
+            <h3>Project Overview</h3>
+
+            <p>
+                This project investigates the airflow around a twin-engine
+                aircraft wing without a winglet using ANSYS Fluent.
+                The simulation visualizes the airflow behavior around the
+                wing without wingtip extensions, providing a reference
+                configuration for comparison with the winglet-equipped wing.
+            </p>
+
+            <h3>Geometry</h3>
+
+            <p>
+                The 3D geometry was modeled in ANSYS SpaceClaim and prepared
+                for the computational fluid dynamics (CFD) simulation.
+            </p>
+
+            <img
+                class="geometry-image"
+                src="projects/ansys/fluid-flow-fluent/Project_02/geometry.png"
+                alt="Twin-Engine Aircraft Wing without Winglets Geometry"
+                loading="lazy"
+            >
+
+            <h3>Simulation Results</h3>
+
+            <p>
+                The airflow behavior around the wing without winglets
+                is presented through the following animation.
+            </p>
+
+            <div class="video-container">
+
+                <div class="video-frame">
+
+                    <video
+                        src="projects/ansys/fluid-flow-fluent/Project_02/air-current.mp4"
+                        controls
+                        muted
+                        playsinline
+                        preload="auto"
+                    ></video>
+
+                </div>
+
+                <div class="video-caption">
+                    Airflow Visualization – Wing without Winglets
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SOFTWARE -->
+        <section class="software">
+
+            <h2>Software</h2>
+
+            <ul>
+                <li>ANSYS Workbench – Fluent</li>
+                <li>ANSYS SpaceClaim – 3D Geometry Modeling</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            ANSYS Simulation Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. | <a href="ansys.html"
+              style="color: #93c5fd; text-decoration: none;"
+              onmouseover="this.style.color='#60a5fa'"
+              onmouseout="this.style.color='#93c5fd'">← Back to ANSYS Projects</a>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,806 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machine Learning Functions | Python Projects</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    padding: 22px 0;
+    border-bottom: 1px solid #263449;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: #38bdf8;
+    font-size: 1.15rem;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.back-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.back-link:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    padding: 75px 0 45px;
+}
+
+.section-label {
+    color: #38bdf8;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 22px;
+    color: #f8fafc;
+}
+
+h2 {
+    font-size: 1.65rem;
+    color: #f8fafc;
+    margin-bottom: 22px;
+}
+
+h3 {
+    font-size: 1.2rem;
+    color: #f8fafc;
+    margin-bottom: 12px;
+}
+
+p {
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+.hero-text {
+    max-width: 850px;
+    font-size: 1.05rem;
+}
+
+section {
+    padding: 45px 0;
+    border-top: 1px solid #263449;
+}
+
+.content-card {
+    background: #172338;
+    border: 1px solid #293950;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+ul, ol {
+    padding-left: 22px;
+    color: #cbd5e1;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.parameter-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.parameter-table th,
+.parameter-table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+}
+
+.parameter-table th {
+    color: #38bdf8;
+    font-weight: bold;
+    background: #1e293b;
+}
+
+.parameter-table td {
+    color: #cbd5e1;
+}
+
+.parameter-table tr:last-child td {
+    border-bottom: none;
+}
+
+.code-card {
+    background: #111c2e;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px 17px;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+}
+
+.file-name {
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.code-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.code-actions button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 7px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.code-actions button:hover {
+    background: #1d4ed8;
+}
+
+.code-content {
+    padding: 18px;
+    overflow-x: auto;
+    max-height: 190px;
+    transition: max-height 0.25s ease;
+}
+
+.code-card.expanded .code-content {
+    max-height: none;
+}
+
+.code-content pre {
+    margin: 0;
+    white-space: pre;
+    color: #cbd5e1;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    tab-size: 4;
+}
+
+.code-content code {
+    font-family: inherit;
+}
+
+.code-note {
+    color: #94a3b8;
+    font-size: 0.82rem;
+    padding: 0 17px 13px;
+}
+
+footer {
+    border-top: 1px solid #263449;
+    padding: 25px 0;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+footer .back-link {
+    font-size: inherit;
+}
+
+@media (max-width: 700px) {
+    .hero {
+        padding-top: 50px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .code-header {
+        align-items: flex-start;
+    }
+
+    .parameter-table th,
+    .parameter-table td {
+        padding: 10px 8px;
+        font-size: 0.9rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo">VAHID</a>
+            <a href="python.html" class="back-link">← Back to Python Projects</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- PROJECT INTRODUCTION -->
+<div class="container">
+    <div class="hero">
+        <div class="section-label">PYTHON / MACHINE LEARNING</div>
+        <h1>Machine Learning Functions</h1>
+
+        <p class="hero-text">
+            This project presents selected Python function implementations
+            of machine learning algorithms for nonlinear regression and
+            classification tasks using Scikit-learn.
+
+            The functions provide model selection, training, and prediction
+            capabilities for training and test datasets.
+        </p>
+    </div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+    <div class="container">
+        <div class="section-label">01 / PROJECT OVERVIEW</div>
+        <h2>Overview</h2>
+
+        <div class="content-card">
+            <p>
+                This collection contains two machine learning function
+                implementations designed for regression and classification
+                problems.
+            </p>
+
+            <p>
+                The Multiple Nonlinear Regression function provides
+                Decision Tree Regression and Polynomial Regression
+                model options.
+            </p>
+
+            <p>
+                The Support Vector Machine function implements
+                classification using different selectable kernel types.
+            </p>
+
+            <p>
+                Both functions train the selected model and generate
+                predictions for the training and test datasets.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- METHODS -->
+<section id="methods">
+    <div class="container">
+        <div class="section-label">02 / METHODS</div>
+        <h2>Implemented Algorithms</h2>
+
+        <div class="content-card">
+            <h3>1. Multiple Nonlinear Regression</h3>
+
+            <p>
+                Implements a nonlinear regression function with two
+                selectable model options.
+            </p>
+
+            <ul>
+                <li>
+                    <strong>Decision Tree Regression:</strong>
+                    Uses Scikit-learn's DecisionTreeRegressor
+                    with a user-defined maximum depth.
+                </li>
+
+                <li>
+                    <strong>Polynomial Regression:</strong>
+                    Combines PolynomialFeatures and LinearRegression
+                    to construct a polynomial regression model.
+                </li>
+            </ul>
+
+            <p style="margin-top: 15px;">
+                The function trains the selected model, predicts
+                training and test data, and generates 3D plots
+                comparing actual and predicted values.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <h3>2. Support Vector Machine (SVM)</h3>
+
+            <p>
+                Implements a Support Vector Machine classifier
+                using Scikit-learn's SVC class.
+            </p>
+
+            <p>The user can select the desired kernel:</p>
+
+            <ul>
+                <li>RBF</li>
+                <li>Polynomial</li>
+                <li>Linear</li>
+                <li>Sigmoid</li>
+                <li>Precomputed</li>
+            </ul>
+
+            <p style="margin-top: 15px;">
+                The function trains the selected SVM model and
+                generates predictions for the training and
+                test datasets.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- INPUT PARAMETERS -->
+<section id="inputs">
+    <div class="container">
+        <div class="section-label">03 / INPUT PARAMETERS</div>
+        <h2>Function Inputs</h2>
+
+        <div class="content-card">
+            <h3>Multiple Nonlinear Regression Function</h3>
+
+            <table class="parameter-table">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>X_Train</td>
+                        <td>Training input features.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Y_Train</td>
+                        <td>Training target values.</td>
+                    </tr>
+
+                    <tr>
+                        <td>X_Test</td>
+                        <td>Test input features.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Y_Test</td>
+                        <td>Test target values.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Directory</td>
+                        <td>
+                            Directory information used to determine
+                            the figure save path.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="content-card">
+            <h3>Support Vector Machine Function</h3>
+
+            <table class="parameter-table">
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>X_Train</td>
+                        <td>Training input features.</td>
+                    </tr>
+
+                    <tr>
+                        <td>Y_Train</td>
+                        <td>Training class labels.</td>
+                    </tr>
+
+                    <tr>
+                        <td>X_Test</td>
+                        <td>Test input features.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- OUTPUT PARAMETERS -->
+<section id="outputs">
+    <div class="container">
+        <div class="section-label">04 / OUTPUT PARAMETERS</div>
+        <h2>Function Outputs</h2>
+
+        <div class="content-card">
+            <h3>Multiple Nonlinear Regression Function</h3>
+
+            <ul>
+                <li>
+                    <strong>Y_Train_pred:</strong>
+                    Training data predictions.
+                </li>
+
+                <li>
+                    <strong>Y_Test_pred:</strong>
+                    Test data predictions.
+                </li>
+
+                <li>Model description.</li>
+
+                <li>Selected model configuration.</li>
+            </ul>
+        </div>
+
+        <div class="content-card">
+            <h3>Support Vector Machine Function</h3>
+
+            <ul>
+                <li>
+                    <strong>Y_Train_pred:</strong>
+                    Training data predictions.
+                </li>
+
+                <li>
+                    <strong>Y_Test_pred:</strong>
+                    Test data predictions.
+                </li>
+
+                <li>Algorithm name.</li>
+
+                <li>Selected kernel configuration.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- PYTHON IMPLEMENTATION -->
+<section id="implementation">
+    <div class="container">
+        <div class="section-label">05 / PYTHON IMPLEMENTATION</div>
+        <h2>Source Code</h2>
+
+        <p>
+            The machine learning algorithms are implemented
+            in the following Python source files.
+        </p>
+
+        <!-- MULTIPLE NONLINEAR REGRESSION -->
+        <div class="code-card">
+            <div class="code-header">
+                <span class="file-name">
+                    NonlinMultiReg.py
+                </span>
+
+                <div class="code-actions">
+                    <button class="expand-btn" onclick="toggleCode(this)">
+                        Expand
+                    </button>
+
+                    <button onclick="copyCode(this)">
+                        Copy
+                    </button>
+                </div>
+            </div>
+
+            <div class="code-content">
+                <pre><code>
+                
+def NonlinMultiReg (X_Train, Y_Train, X_Test, Y_Test, Directory):
+
+    # Step 1: import necessary libs 
+    import os
+    import matplotlib.pyplot as plt
+    from sklearn.preprocessing import PolynomialFeatures  
+    from sklearn. tree import DecisionTreeRegressor   
+    from sklearn.linear_model import LinearRegression  
+    from sklearn.pipeline import make_pipeline
+        
+    # Step 2: determine the model by user 
+    print ('\n\n Model ---------------------------------------------------- \n')
+    model = int (input ("Please determine your desired model by entering its corresponding number: \n\t1. DecisionTreeRegressor\n\t2. Polynomial\n\n\t\tYour choice: "))
+    print ('\n ---------------------------------------------------- \n')  
+
+    if model == 1:
+        print ('\n\n Maximum Depth ---------------------------------------------------- \n')
+        MaxDepthInp = input ("Please enter an integer value for the Maximum Depth in the interval [1, inf] (Default: None): ")
+        print ('\n ---------------------------------------------------- \n')
+
+        if MaxDepthInp == 'None':
+            MaxDepth = None
+        else:
+            MaxDepth = int (MaxDepthInp)
+
+        NonLinear_Model = DecisionTreeRegressor (max_depth = MaxDepth)
+        Model = 'DecisionTreeRegressor(max_depth='+MaxDepthInp+')'
+
+    elif model == 2:    
+        print ('\n\n Degree of the Polynomial ---------------------------------------------------- \n')
+        Degree = input ("Please enter the degree of the polynomial: ")
+        print ('\n ---------------------------------------------------- \n')
+        NonLinear_Model = make_pipeline (PolynomialFeatures(int (Degree)), LinearRegression()) 
+        Model = 'make_pipeline(PolynomialFeatures(degree='+Degree+'), '+'LinearRegression())'
+
+    # Step 3: train the model  
+    NonLinear_Model.fit(X_Train, Y_Train)  
+
+    # Step 4: model's predictions 
+    Y_Train_pred = NonLinear_Model.predict(X_Train)  
+    Y_Test_pred = NonLinear_Model.predict(X_Test)   
+
+    # Create a single figure with two 3D subplots side by side
+    fig, axes = plt.subplots(1, 2, subplot_kw={'projection': '3d'}, figsize=(15, 10))
+
+    # First plot: Training data
+    axes[0].scatter(X_Train[:, 0], X_Train[:, 1], Y_Train, color='blue', label='Actual Values', marker='o')
+    axes[0].scatter(X_Train[:, 0], X_Train[:, 1], Y_Train_pred, color='red', label='Predicted Values', marker='x')
+    #axes[0].plot(X_Train[:, 0], X_Train[:, 1], Y_Train, 'b--', label='True 3D Curve', linewidth=2)
+    #axes[0].plot(X_Train[:, 0], X_Train[:, 1], Y_Train_pred, 'r-.', label='Predicted 3D Curve', linewidth=2)
+    axes[0].set_xlabel('X_Train [:, 0]', fontsize=18)
+    axes[0].set_ylabel('X_Train [:, 1]', fontsize=18)
+    axes[0].set_zlabel('Actual & Precited Y_Train', fontsize=18)
+    axes[0].set_title('Actual vs Predicted Train Data', fontsize=25)
+    axes[0].legend(fontsize=14)
+
+    # Second plot: Test data
+    axes[1].scatter(X_Test[:, 0], X_Test[:, 1], Y_Test, color='blue', label='Actual Values', marker='o')
+    axes[1].scatter(X_Test[:, 0], X_Test[:, 1], Y_Test_pred, color='red', label='Predicted Values', marker='x')
+    #axes[1].plot(X_Test[:, 0], X_Test[:, 1], Y_Test, 'b--', label='True 3D Curve', linewidth=2)
+    #axes[1].plot(X_Test[:, 0], X_Test[:, 1], Y_Test_pred, 'r-.', label='Predicted 3D Curve', linewidth=2)
+    axes[1].set_xlabel('X_Test [:, 0]', fontsize=18)
+    axes[1].set_ylabel('X_Test [:, 1]', fontsize=18)
+    axes[1].set_zlabel('Actual & Precited Y_Test', fontsize=18)
+    axes[1].set_title('Actual vs Predicted Test Data', fontsize=25)
+    axes[1].legend(fontsize=14) 
+
+    Path = os.path.dirname(Directory)
+    Dir = os.path.dirname(Path)
+    directory = str (Dir)
+
+    SaveFigPath = directory + '\Figures and Reports\\Multiple Nonlinear Regression.png'
+    plt.savefig(SaveFigPath)
+
+    plt.tight_layout()
+    #plt.show()
+
+    return Y_Train_pred, Y_Test_pred, 'Multiple Nonlinear Regression (MNR)', Model  
+                </code></pre>
+            </div>
+
+            <div class="code-note">
+                Python source code – Multiple Nonlinear Regression
+            </div>
+        </div>
+
+        <!-- SUPPORT VECTOR MACHINE -->
+        <div class="code-card">
+            <div class="code-header">
+                <span class="file-name">
+                    SupportVectorMachine.py
+                </span>
+
+                <div class="code-actions">
+                    <button class="expand-btn" onclick="toggleCode(this)">
+                        Expand
+                    </button>
+
+                    <button onclick="copyCode(this)">
+                        Copy
+                    </button>
+                </div>
+            </div>
+
+            <div class="code-content">
+                <pre><code>
+                
+def SupportVectorMachine (X_Train, Y_Train, X_Test):
+    # Step 1: import necessary lib
+    from sklearn import svm
+
+    # Step 2: create a model 
+    print ('\n\n Kernel ---------------------------------------------------- \n')
+    KernelNo = int (input ("Using the list below, please determine your desired kernel by entering its corresponding number:\n\n\t1. rbf (radius-based function)  <----  Default\n\t2. poly\n\t3. linear\n\t4. sigmoid\n\t5. precomputed (only usable for square matrix)\n\n\t\t\t\t Your choice: ")) 
+    print ('\n ---------------------------------------------------- \n')  
+
+    if KernelNo == 1:
+        Kernel = 'rbf'
+    elif KernelNo == 2:
+        Kernel = 'poly'
+    elif KernelNo == 3:
+        Kernel = 'linear'
+    elif KernelNo == 4:
+        Kernel = 'sigmoid'
+    elif KernelNo == 5:
+        Kernel = 'precomputed'
+    else:
+        print ("Error! Please enter a correct number!")
+
+    SVM_Model = svm. SVC (kernel=Kernel)
+    Model = 'svm.SVC(kernel=\''+str(Kernel)+'\')'
+
+    # Step 3: train the model
+    SVM_Model. fit (X_Train, Y_Train)
+
+    # Step 4: model's predictions
+    Y_Train_pred = SVM_Model. predict (X_Train)
+    Y_Test_pred = SVM_Model. predict (X_Test)
+
+    return Y_Train_pred, Y_Test_pred, 'Support Vector Machine (SVM)', Model  
+                </code></pre>
+            </div>
+
+            <div class="code-note">
+                Python source code – Support Vector Machine
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section id="requirements">
+    <div class="container">
+        <div class="section-label">06 / REQUIREMENTS</div>
+        <h2>Requirements</h2>
+
+        <div class="content-card">
+            <p>
+                The following software and libraries are required
+                to use the implemented functions:
+            </p>
+
+            <ul>
+                <li>Python 3</li>
+                <li>NumPy</li>
+                <li>Matplotlib</li>
+                <li>Scikit-learn</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- RUNNING THE CODE -->
+<section id="execution">
+    <div class="container">
+        <div class="section-label">07 / EXECUTION</div>
+        <h2>Running the Code</h2>
+
+        <div class="content-card">
+            <p>
+                The functions can be imported into a Python script
+                and used with prepared training and test datasets.
+            </p>
+
+            <ol>
+                <li>
+                    Import the desired function into your Python script.
+                </li>
+
+                <li>
+                    Prepare the required training and test datasets.
+                </li>
+
+                <li>
+                    Provide the required input arguments.
+                </li>
+
+                <li>
+                    Select the desired model configuration
+                    interactively during execution.
+                </li>
+
+                <li>
+                    Run the function to train the selected model
+                    and generate predictions.
+                </li>
+            </ol>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        Python Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. |
+        <a href="python.html" class="back-link">← Back to Python Projects</a>
+    </div>
+</footer>
+
+<script>
+function toggleCode(button) {
+    const card = button.closest(".code-card");
+    card.classList.toggle("expanded");
+
+    button.textContent = card.classList.contains("expanded")
+        ? "Collapse"
+        : "Expand";
+}
+
+async function copyCode(button) {
+    const card = button.closest(".code-card");
+    const code = card.querySelector("code").textContent;
+
+    try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+            button.textContent = "Copy";
+        }, 1500);
+
+    } catch (error) {
+        const textArea = document.createElement("textarea");
+        textArea.value = code;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        textArea.remove();
+
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+            button.textContent = "Copy";
+        }, 1500);
+    }
+}
+</script>
+
+</body>
+</html>

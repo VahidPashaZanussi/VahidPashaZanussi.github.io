@@ -1,0 +1,943 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Learning Projects | Python</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    padding: 22px 0;
+    border-bottom: 1px solid #263449;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: #38bdf8;
+    font-size: 1.15rem;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.back-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.back-link:hover {
+    color: #38bdf8;
+}
+
+.hero {
+    padding: 75px 0 45px;
+}
+
+.section-label {
+    color: #38bdf8;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 22px;
+    color: #f8fafc;
+}
+
+h2 {
+    font-size: 1.65rem;
+    color: #f8fafc;
+    margin-bottom: 22px;
+}
+
+h3 {
+    font-size: 1.2rem;
+    color: #f8fafc;
+    margin-bottom: 12px;
+}
+
+p {
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+.hero-text {
+    max-width: 850px;
+    font-size: 1.05rem;
+}
+
+section {
+    padding: 45px 0;
+    border-top: 1px solid #263449;
+}
+
+.content-card {
+    background: #172338;
+    border: 1px solid #293950;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+ul, ol {
+    padding-left: 22px;
+    color: #cbd5e1;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.result-image {
+    display: block;
+    width: 100%;
+    max-width: 50%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    margin: 14px auto 22px;
+}
+
+.image-caption {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-top: -12px;
+    margin-bottom: 20px;
+}
+
+.code-card {
+    background: #111c2e;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.code-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 13px 17px;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+}
+
+.file-name {
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.code-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.code-actions button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 7px 13px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.code-actions button:hover {
+    background: #1d4ed8;
+}
+
+.code-content {
+    padding: 18px;
+    overflow-x: auto;
+    max-height: 190px;
+    transition: max-height 0.25s ease;
+}
+
+.code-card.expanded .code-content {
+    max-height: none;
+}
+
+.code-content pre {
+    margin: 0;
+    white-space: pre;
+    color: #cbd5e1;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    tab-size: 4;
+}
+
+.code-content code {
+    font-family: inherit;
+}
+
+.code-note {
+    color: #94a3b8;
+    font-size: 0.82rem;
+    padding: 0 17px 13px;
+}
+
+.project-divider {
+    margin: 35px 0;
+    border: none;
+    border-top: 1px solid #334155;
+}
+
+footer {
+    border-top: 1px solid #263449;
+    padding: 25px 0;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.85rem;
+}
+
+footer .back-link {
+    font-size: inherit;
+}
+
+@media (max-width: 700px) {
+    .hero {
+        padding-top: 50px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .code-header {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="index.html" class="logo">VAHID</a>
+            <a href="python.html" class="back-link">
+                ← Back to Python Projects
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- INTRODUCTION -->
+<div class="container">
+    <div class="hero">
+        <div class="section-label">PYTHON / DEEP LEARNING</div>
+
+        <h1>Deep Learning Projects</h1>
+
+        <p class="hero-text">
+            This section presents deep learning projects implemented
+            using Python, focusing on neural network applications
+            in classification and nonlinear regression.
+        </p>
+    </div>
+</div>
+
+<!-- PROJECT 01 -->
+<section id="multiclass-digits">
+    <div class="container">
+
+        <div class="section-label">01 / PROJECT</div>
+        <h2>Multiclass Digit Classification</h2>
+
+        <div class="content-card">
+            <h3>Overview</h3>
+
+            <p>
+                This project presents a multi-class classification
+                model developed using Deep Learning to recognize
+                handwritten digits.
+            </p>
+
+            <p>
+                The model is trained and evaluated using the MNIST
+                dataset, which contains grayscale images of
+                handwritten digits from 0 to 9.
+            </p>
+        </div>
+
+        <!-- METHOD -->
+        <div class="content-card">
+            <h3>Method</h3>
+
+            <p>
+                A sequential neural network is implemented using
+                TensorFlow and Keras. The model consists of:
+            </p>
+
+            <ul>
+                <li>
+                    A Flatten layer to convert input images into
+                    a one-dimensional representation.
+                </li>
+
+                <li>
+                    Two hidden Dense layers, each containing
+                    128 neurons with ReLU activation.
+                </li>
+
+                <li>
+                    An output Dense layer with 10 neurons and
+                    Softmax activation for multi-class classification.
+                </li>
+            </ul>
+
+            <p style="margin-top: 15px;">
+                The model is compiled using the Adam optimizer
+                and sparse categorical cross-entropy loss function.
+            </p>
+
+            <p>
+                Training and validation performance are monitored
+                through accuracy and loss histories.
+            </p>
+        </div>
+
+        <!-- INPUTS -->
+        <div class="content-card">
+            <h3>Inputs</h3>
+
+            <p>
+                The MNIST dataset is loaded directly through
+                the Keras datasets API.
+            </p>
+
+            <ul>
+                <li>
+                    <strong>MNIST Dataset:</strong>
+                    Handwritten digit images and their corresponding labels.
+                </li>
+
+                <li>
+                    <strong>Training Features:</strong>
+                    Training images with dimensions 28 × 28.
+                </li>
+
+                <li>
+                    <strong>Training Labels:</strong>
+                    Corresponding digit labels (0–9).
+                </li>
+
+                <li>
+                    <strong>Test Features:</strong>
+                    Test images with dimensions 28 × 28.
+                </li>
+
+                <li>
+                    <strong>Test Labels:</strong>
+                    Corresponding test labels.
+                </li>
+            </ul>
+        </div>
+
+        <!-- OUTPUTS -->
+        <div class="content-card">
+            <h3>Outputs</h3>
+
+            <ul>
+                <li>Trained neural network model.</li>
+                <li>Predicted digit probabilities for a selected test image.</li>
+                <li>Training and validation accuracy histories.</li>
+                <li>Training and validation loss histories.</li>
+                <li>Visualization of a sample input digit and its prediction.</li>
+            </ul>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="content-card">
+            <h3>Results</h3>
+
+            <h3>Network Architecture</h3>
+            <img
+                class="result-image"
+                src="projects/python/deep-learning/multiclass-digits/results/Network-Architecture.png"
+                alt="Network Architecture"
+                loading="lazy"
+            >
+
+            <h3>Training and Validation Loss</h3>
+            <img
+                class="result-image"
+                src="projects/python/deep-learning/multiclass-digits/results/Loss-History.png"
+                alt="Training and Validation Loss"
+                loading="lazy"
+            >
+
+            <h3>Training and Validation Accuracy</h3>
+            <img
+                class="result-image"
+                src="projects/python/deep-learning/multiclass-digits/results/Accuracy-History.png"
+                alt="Training and Validation Accuracy"
+                loading="lazy"
+            >
+
+            <h3>Sample Input Digit</h3>
+            <img
+                class="result-image"
+                src="projects/python/deep-learning/multiclass-digits/results/Sample-Input-Digit.png"
+                alt="Sample Input Digit"
+                loading="lazy"
+            >
+
+            <h3>Digit Prediction Result</h3>
+            <img
+                class="result-image"
+                src="projects/python/deep-learning/multiclass-digits/results/Digit-Prediction.png"
+                alt="Digit Prediction Result"
+                loading="lazy"
+            >
+        </div>
+
+        <!-- REQUIREMENTS -->
+        <div class="content-card">
+            <h3>Requirements</h3>
+
+            <ul>
+                <li>Python 3</li>
+                <li>TensorFlow</li>
+                <li>Keras</li>
+                <li>NumPy</li>
+                <li>Matplotlib</li>
+            </ul>
+        </div>
+
+        <!-- EXECUTION -->
+        <div class="content-card">
+            <h3>Running the Code</h3>
+
+            <ol>
+                <li>Install the required Python libraries.</li>
+                <li>Run <code>MultiClass_Digits.py</code>.</li>
+                <li>The MNIST dataset is loaded automatically.</li>
+                <li>
+                    The model is trained and its performance is
+                    evaluated using the test dataset.
+                </li>
+                <li>
+                    Training histories and sample prediction
+                    results are generated.
+                </li>
+            </ol>
+        </div>
+
+        <!-- SOURCE CODE -->
+        <div class="content-card">
+            <h3>Source Code</h3>
+
+            <p>
+                The Python implementation of the multiclass
+                digit classification model is provided below.
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="file-name">MultiClass_Digits.py</span>
+
+                    <div class="code-actions">
+                        <button class="expand-btn" onclick="toggleCode(this)">
+                            Expand
+                        </button>
+
+                        <button onclick="copyCode(this)">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="code-content">
+                    <pre><code>
+# Step 1: import necessary libs
+import tensorflow as tf
+from tensorflow import keras
+from keras.utils import to_categorical
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Step 2: generate the dataset
+MNIST_Dataset = keras.datasets.mnist
+
+# Step 3: split the dataset into Train and Test data
+(Train_Features, Train_Labels), (Test_Features, Test_Labels) = MNIST_Dataset. load_data()
+
+# Step 5: normalize the MNIST dataset
+Difference = Max_Value - Min_Value
+
+Train_Features = Train_Features / float (Difference)     # We use 255.0 not 255 to get float values for Train_Features
+Test_Features = Test_Features / float (Difference)       # We use 255.0 not 255 to get float values for Test_Features
+
+# Step 6: define the model: with the second way
+MNIST_Model = keras.Sequential ()
+
+MNIST_Model.add(keras.layers.Flatten())   # Flattening dataset after the model's definition
+
+MNIST_Model.add(keras.layers.Dense(units=128, input_shape =[1], activation='relu'))   # 1st layer with 128 neurons and one input layer
+
+MNIST_Model.add(keras.layers.Dense(units=128, activation='relu'))   # 2nd layer with 128 neurons
+
+MNIST_Model.add(keras.layers.Dense(units=10, activation='softmax'))   # Output layer with 10 neurons since we have 10 classes (0, 1, ..., 9)
+
+# Step 7: compile the model
+MNIST_Model. compile (optimizer=tf.optimizers.Adam(), loss=tf.losses.sparse_categorical_crossentropy, metrics=['accuracy'])
+
+# Step 8: build the model
+MNIST_Model. build (input_shape=(None, 28, 28))
+
+# See the summary of the model
+MNIST_Model. summary ()
+
+# Step 9: train the model
+Hist = MNIST_Model. fit (Train_Features, Train_Labels, epochs=100, batch_size=256, validation_data=(Test_Features, Test_Labels))
+
+# Step 10: plot a sample
+Index = 100
+
+print (f"\nThe label of sample {100}: {Test_Labels [Index]}\n")
+
+Image = Test_Features [Index]
+plt. gray()
+plt. imshow(Image)
+plt. show()
+
+# reshape the sample and model's prediction
+Sample = np. reshape (Image, (-1, 28, 28))
+MNIST_Model. predict (Sample)
+
+# Step 11: plot the accuracies
+Labels = ['Train', 'Test (Validation Data)']
+
+Acc_Train = Hist.history['accuracy']
+plt. plot (Acc_Train, color='b', label=Labels[0])
+
+Acc_Test = Hist.history['val_accuracy']
+plt. plot (Acc_Test, color='r', label=Labels[1])
+
+plt. xlabel('Iteration')
+plt. ylabel('Accuracy')
+plt. title('Accuracy History')
+
+plt. legend()
+plt. show()
+
+# Step 11: plot the losses
+
+Loss_Train = Hist. history ['loss']
+plt. plot (Loss_Train, color='b', label=Labels[0])
+
+Loss_Test = Hist. history ['val_loss']
+plt. plot (Loss_Test, color='r', label=Labels[1])
+
+plt. xlabel('Iteration')
+plt. ylabel('Loss')
+plt. title('Loss History')
+
+plt. legend()
+plt. show()
+  
+                    </code></pre>
+                </div>
+
+                <div class="code-note">
+                    Python source code – Multiclass Digit Classification
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECT 02 -->
+<section id="nonlinear-regression">
+    <div class="container">
+
+        <div class="section-label">02 / PROJECT</div>
+        <h2>Nonlinear Regression Using Neural Network Layers</h2>
+
+        <!-- OVERVIEW -->
+        <div class="content-card">
+            <h3>Overview</h3>
+
+            <p>
+                This project implements and compares two neural
+                network architectures for a nonlinear regression
+                problem using a two-dimensional dataset.
+            </p>
+
+            <p>
+                Both models are developed using TensorFlow and Keras,
+                with different numbers of hidden layers.
+            </p>
+        </div>
+
+        <!-- METHOD -->
+        <div class="content-card">
+            <h3>Method</h3>
+
+            <p>
+                The dataset is generated using the following
+                nonlinear function:
+            </p>
+
+            <p style="text-align: center; font-size: 1.25rem;
+                      color: #38bdf8; margin: 25px 0;">
+                Y = X² + 5X + 3
+            </p>
+
+            <p>
+                The dataset is divided into training and testing subsets.
+            </p>
+
+            <p>Two neural network architectures are implemented:</p>
+
+            <ol>
+                <li>
+                    <strong>Model 1 – Single Hidden Layer:</strong>
+                    Consists of one hidden layer with 1024 neurons
+                    and ReLU activation.
+                </li>
+
+                <li>
+                    <strong>Model 2 – Four Hidden Layers:</strong>
+                    Consists of four hidden layers, each containing
+                    256 neurons with ReLU activation.
+                </li>
+            </ol>
+
+            <p style="margin-top: 15px;">
+                Both models are compiled using the Adam optimizer
+                and Mean Squared Error (MSE) loss function.
+            </p>
+
+            <p>
+                The models are trained for 1000 epochs with
+                a batch size of 64.
+            </p>
+
+            <p>
+                Their predictions and validation loss histories
+                are compared to investigate the effect of network
+                depth on nonlinear regression performance.
+            </p>
+        </div>
+
+        <!-- INPUTS -->
+        <div class="content-card">
+            <h3>Inputs</h3>
+
+            <p>
+                No external dataset is required. The input dataset
+                is generated directly within the Python script.
+            </p>
+        </div>
+
+        <!-- OUTPUTS -->
+        <div class="content-card">
+            <h3>Outputs</h3>
+
+            <ul>
+                <li>Predictions of both models on the test dataset.</li>
+                <li>Comparison of actual data and predicted values.</li>
+                <li>Comparison of model training histories using validation loss.</li>
+                <li>Comparison of the final 200 epochs of validation loss histories.</li>
+            </ul>
+        </div>
+
+        <!-- RESULTS -->
+        <div class="content-card">
+            <h3>Results</h3>
+
+            <h3>Model Architecture Comparison</h3>
+            <img
+                class="result-image"
+                src="projects/python/deep-learning/nonlinear-regression-layers/results/Model-Architecture-Comparison.png"
+                alt="Model Architecture Comparison"
+                loading="lazy"
+            >
+
+            <h3>Performance Metrics Comparison</h3>
+            <img
+                class="result-image"
+                src="projects/python/deep-learning/nonlinear-regression-layers/results/Performance-Metrics.png"
+                alt="Performance Metrics Comparison"
+                loading="lazy"
+            >
+
+            <h3>Test History</h3>
+            <img
+                class="result-image"
+                src="projects/python/deep-learning/nonlinear-regression-layers/results/Test-History.png"
+                alt="Test History"
+                loading="lazy"
+            >
+
+            <h3>Training History</h3>
+            <img
+                class="result-image"
+                src="projects/python/deep-learning/nonlinear-regression-layers/results/Training-History.png"
+                alt="Training History"
+                loading="lazy"
+            >
+
+            <h3>Prediction Comparison</h3>
+            <img
+                class="result-image"
+                src="projects/python/deep-learning/nonlinear-regression-layers/results/Prediction-Comparison.png"
+                alt="Prediction Comparison"
+                loading="lazy"
+            >
+        </div>
+
+        <!-- REQUIREMENTS -->
+        <div class="content-card">
+            <h3>Requirements</h3>
+
+            <ul>
+                <li>Python 3</li>
+                <li>TensorFlow / Keras</li>
+                <li>NumPy</li>
+                <li>Matplotlib</li>
+                <li>Scikit-learn</li>
+            </ul>
+        </div>
+
+        <!-- EXECUTION -->
+        <div class="content-card">
+            <h3>Running the Code</h3>
+
+            <p>
+                Run <code>NonlinReg_Layers.py</code> in a Python
+                environment with the required libraries installed.
+            </p>
+
+            <p>
+                Dataset generation, model definition, training,
+                prediction, and result visualization are performed
+                within the script.
+            </p>
+        </div>
+
+        <!-- SOURCE CODE -->
+        <div class="content-card">
+            <h3>Source Code</h3>
+
+            <p>
+                The Python implementation for comparing the
+                nonlinear regression neural network architectures
+                is provided below.
+            </p>
+
+            <div class="code-card">
+                <div class="code-header">
+                    <span class="file-name">NonlinReg_Layers.py</span>
+
+                    <div class="code-actions">
+                        <button class="expand-btn" onclick="toggleCode(this)">
+                            Expand
+                        </button>
+
+                        <button onclick="copyCode(this)">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="code-content">
+                    <pre><code>
+# Step 1: import necessary libs
+import tensorflow as tf
+from tensorflow import keras
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn. model_selection import train_test_split
+
+# Step 2: generate the dataset
+X = np.arange (-80, 80.5, 0.5)
+Y = X ** 2 + 5 * X + 3
+
+# Step 3: split the dataset into Train and Test data
+X_Train, X_Test, Y_Train, Y_Test = train_test_split (X, Y, test_size=0.2)
+X_Train.shape, X_Test.shape
+
+# Step 4: define the models
+# First way
+Model_1 = keras.Sequential([
+    keras.layers.Dense(units=1024, activation='relu', input_shape =[1]),  # one hidden layer with 1024 neurons and one input layer
+    keras.layers.Dense(units=1)                                           # output layer with 1 neuron and linear activation
+])
+
+Model_2 = keras.Sequential([
+    keras.layers.Dense(units=256, activation='relu', input_shape =[1]),   # 1st hidden layer with 256 neurons and one input layer
+    keras.layers.Dense(units=256, activation='relu'),                     # 2nd hidden layer with 256 neurons
+    keras.layers.Dense(units=256, activation='relu'),                     # 3rd hidden layer with 256 neurons
+    keras.layers.Dense(units=256, activation='relu'),                     # 4th hidden layer with 256 neurons
+    keras.layers.Dense(units=1, activation='relu'),                       # output layer with 1 neuron and linear activation
+])
+
+# Second way
+#Model_1 = keras.Sequential()
+#Model_1.add(keras.layers.Dense(units=1024, input_shape =[1], activation='relu'))  # one hidden layer with 1024 neurons and one input layer
+#Model_1.add(keras.layers.Dense(units=1))                                          # output layer with 1 neuron and linear activation
+
+#Model_2 = keras.Sequential()
+#Model_2.add(keras.layers.Dense(units=256, input_shape =[1], activation='relu'))   # 1st hidden layer with 256 neurons and one input layer
+#Model_2.add(keras.layers.Dense(units=256, activation='relu'))                     # 2nd hidden layer with 256 neurons
+#Model_2.add(keras.layers.Dense(units=256, activation='relu'))                     # 3rd hidden layer with 256 neurons
+#Model_2.add(keras.layers.Dense(units=256, activation='relu'))                     # 4th hidden layer with 256 neurons
+#Model_2.add(keras.layers.Dense(units=1))                                          # output layer with 1 neuron and linear activation
+
+# Step 5: compile the models
+Model_1. compile (optimizer='adam', loss='mean_squared_error')
+Model_1.summary()
+
+Model_2. compile (optimizer='adam', loss='mean_squared_error')
+Model_2.summary()
+
+# Step 6: train the models
+Hist_1 = Model_1.fit (X_Train, Y_Train, batch_size=64, epochs=1000, validation_data=(X_Test, Y_Test))
+
+Hist_2 = Model_2. fit (X_Train, Y_Train, batch_size=64, epochs=1000, validation_data =(X_Test, Y_Test))
+
+# Step 7: model predictions
+Y_Pred_1 = Model_1. predict (X_Test)
+
+Y_Pred_2 = Model_2. predict (X_Test)
+
+# Step 8: plot the results
+plt. scatter (X_Test, Y_Test, color='g', label='Actual Data', linewidths=6)
+plt. scatter (X_Test, Y_Pred_1, color='b', label='Model 1 Prediction', linewidths=1)
+plt. scatter (X_Test, Y_Pred_2, color='r', label='Model 2 Prediction', linewidths=1)
+
+plt. xlabel('X_Test')
+plt. ylabel('Y_Test/Y_Pred')
+plt. title ('Comparison of Model_1 and Model_2')
+
+plt. legend()
+plt. show()
+
+# Step 9: plot models entire history (val_loss)
+plt. plot (Hist_1. history ['val_loss'], linewidth=0.5, color='b', label='Hist. of Model 1')
+plt. plot (Hist_2. history ['val_loss'], linewidth=0.5, color='r', label='Hist. of Model 2')
+
+plt. xlabel ('Iteration')
+plt. ylabel ('loss')
+plt. title ('Complete History Comparison of Model 1 and Model 2')
+
+plt. legend()
+plt. show()
+
+# Step 10: plot models last 200 history iterations (val_loss)
+plt. plot (Hist_1. history ['val_loss'][800:], linewidth=0.5, color='b', label='Hist. of Model 1')
+plt. plot (Hist_2. history ['val_loss'][800:], linewidth=0.5, color='r', label='Hist. of Model 2')
+
+plt. xlabel ('Iteration')
+plt. ylabel ('loss')
+plt. title ('Comparison of the Last 200 Iterations of Model 1 and Model 2')
+
+plt. legend()
+plt. show()  
+                    </code></pre>
+                </div>
+
+                <div class="code-note">
+                    Python source code – Nonlinear Regression Using Neural Network Layers
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        Python Projects | © 2026 Vahid Pasha Zanussi. All Rights Reserved. |
+        <a href="python.html" class="back-link">← Back to Python Projects</a>
+    </div>
+</footer>
+
+<script>
+function toggleCode(button) {
+    const card = button.closest(".code-card");
+    card.classList.toggle("expanded");
+
+    button.textContent = card.classList.contains("expanded")
+        ? "Collapse"
+        : "Expand";
+}
+
+async function copyCode(button) {
+    const card = button.closest(".code-card");
+    const code = card.querySelector("code").textContent;
+
+    try {
+        await navigator.clipboard.writeText(code);
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+            button.textContent = "Copy";
+        }, 1500);
+
+    } catch (error) {
+        const textArea = document.createElement("textarea");
+        textArea.value = code;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand("copy");
+        textArea.remove();
+
+        button.textContent = "Copied!";
+
+        setTimeout(() => {
+            button.textContent = "Copy";
+        }, 1500);
+    }
+}
+</script>
+
+</body>
+</html>
